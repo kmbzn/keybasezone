@@ -1,6 +1,6 @@
 ---
 title: "Claude Opus 5.5 출시, 긴 작업의 효율을 높이다"
-cover: "/images/article-covers/ai-claude-opus-5-5.jpg"
+cover: "/images/article-covers/ai-claude-opus-5-5.webp"
 description: 'Claude Opus 5.5가 긴 코딩과 전문 업무를 어떻게 겨냥했는지 성능·가격·이용 범위로 살펴봅니다.'
 ---
 

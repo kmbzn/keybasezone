@@ -1,6 +1,6 @@
 ---
 title: "Gemini 4 Argon 출시, 복잡한 작업을 끝까지 해결하는 AI"
-cover: "/images/article-covers/ai-gemini-4-argon.png"
+cover: "/images/article-covers/ai-gemini-4-argon.webp"
 description: 'Google이 새롭게 공개한 Gemini 4 Argon의 추론·코딩 성능과 실제 활용 사례, API 가격 및 이용 범위를 살펴봅니다.'
 ---
 

@@ -1,5 +1,5 @@
 ---
-cover: "/images/article-covers/ai-core.png"
+cover: "/images/article-covers/ai-core.webp"
 description: '"핵심 역량", "핵심 경험", "문제의 핵심", "핵심적인 역할". 언제부터 한국인들이 이렇게 "핵심"이라는 말을 많이 썼던가. AI 특유의 문체를 파고들어 본다.'
 ---
 

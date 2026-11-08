@@ -1,6 +1,6 @@
 ---
 title: "테슬라 로드스터 공개, 하늘을 나는 스포츠카의 등장"
-cover: "/images/article-covers/products-tesla-roadster.jpg"
+cover: "/images/article-covers/products-tesla-roadster.webp"
 description: '테슬라가 스페이스X의 추진 기술을 적용한 신형 로드스터를 공개했습니다. 공중 비행 시연과 가속 성능, 출시 계획을 살펴봅니다.'
 ---
 

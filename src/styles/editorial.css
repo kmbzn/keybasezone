@@ -347,8 +347,8 @@ a{color:inherit}
 .article-reading .markdown-content .custom-container-details>.custom-container-title{text-transform:none;letter-spacing:0;cursor:pointer}
 @media(max-width:900px){.article-cover-copy{padding:clamp(34px,5vw,60px)}.article-cover-copy h1{font-size:clamp(40px,6vw,64px)}.article-reading .docs-layout{grid-template-columns:170px minmax(0,1fr);gap:32px;padding-left:30px;padding-right:30px}}
 @media(max-width:680px){
-  .article-cover{min-height:0;grid-template-columns:1fr;grid-template-rows:minmax(250px,39svh) auto}
-  .article-cover-visual{min-height:250px}
+  .article-cover{min-height:0;grid-template-columns:1fr;grid-template-rows:auto auto}
+  .article-cover-visual{width:100%;min-height:0;aspect-ratio:1/1}
   .article-cover-copy{min-height:420px;padding:34px 25px 30px}
   .article-cover-kicker{margin-bottom:22px;font-size:12px}
   .article-cover-copy h1{max-width:none;font-size:clamp(38px,10vw,58px)}

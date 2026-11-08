@@ -9,7 +9,7 @@ import rehypeSourceAlias from './src/lib/rehype-source-alias.mjs';
 export default defineConfig({
   site: 'https://kmbzn.com',
   base: '/',
-  trailingSlash: 'never',
+  trailingSlash: 'ignore',
   markdown: {
     remarkPlugins: [remarkDirective, remarkMath, remarkBlogMarkdown],
     rehypePlugins: [rehypeKatex, rehypeSourceAlias],

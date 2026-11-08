@@ -1,7 +1,7 @@
 ---
 title: "PHP2Shell, AI가 찾아낸 치명적인 PHP 취약점"
 description: "AI를 활용해 발견한 PHP2Shell 취약점 두 건과 실제 공격 동향, 긴급 보안 업데이트를 정리합니다."
-cover: "/images/article-covers/ai-php2shell-cover.png"
+cover: "/images/article-covers/ai-php2shell-cover.webp"
 published: "2026-10-22"
 ---
 
