@@ -30,7 +30,7 @@ const sections: SidebarSection[] = [
     entries: [
       { path: "/ai/riemann-hypothesis" },
       { path: "/ai/php2shell" },
-      { path: "/ai/gemini-4-argon" },
+      { path: "/ai/gemini-4" },
       { path: "/ai/ai-core" },
       { path: "/ai/si-executive-order" },
       { path: "/ai/gpt-6-1-sol" },
