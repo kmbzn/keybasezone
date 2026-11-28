@@ -101,6 +101,7 @@ a{color:inherit}
 .journal-image{position:relative;width:100%;height:100%;background:#e4e1d8;overflow:hidden;isolation:isolate;border-radius:var(--radius)}
 .journal-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .journal-image::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(180deg,transparent,#090a0bd9);pointer-events:none}
+.journal-card:first-child .journal-image::after{top:55%}
 .journal-pattern{position:absolute;inset:0;background:#d8d5cc}
 .journal-category{position:absolute;z-index:2;top:16px;left:16px;padding:5px 9px;border-radius:var(--radius);background:#181916cc;color:#fff;font-size:var(--minimum-text-size);font-weight:650;letter-spacing:0}
 .journal-image-arrow{position:absolute;z-index:2;top:14px;right:14px;display:grid;width:32px;height:32px;place-items:center;border-radius:var(--radius);background:#ffffffe6;color:var(--ink);font-size:var(--minimum-text-size);transition:background .2s,color .2s}
