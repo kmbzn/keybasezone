@@ -65,6 +65,7 @@ a{color:inherit}
 .market-change-up{color:#c34732}
 .market-change-down{color:#3977a8}
 .market-change-flat{color:#777970}
+.market-glance-status:empty{display:none}
 .market-glance-status{margin:2px 0 0;text-align:right;color:#898a82;font-size:var(--minimum-text-size)}
 
 /* Editorial story cards (card layout preserved for posts, flat & 4px radius) */
@@ -371,6 +372,7 @@ html[data-scroll-ready="1"] .brand-color-temper{
   }
 }
 @media(width < 769px){
+  .home-main .home-heading{font-size:clamp(2rem,8vw,2.4rem)}
   .mindscape-runway .mindscape-preview{
     height:100dvh;
     min-height:0;
@@ -468,7 +470,7 @@ html[data-scroll-ready="1"] .brand-color-temper{
   .market-glance-rates .market-glance-item :is(span,strong){
     max-width:100%;
     overflow-wrap:anywhere;
-    font-size:clamp(.95rem,4.4vw,1.2rem);
+    font-size:clamp(1rem,4.5vw,1.25rem);
     line-height:1.2;
   }
   .market-glance-reading{
@@ -481,7 +483,7 @@ html[data-scroll-ready="1"] .brand-color-temper{
   }
   .intro{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:0;padding:0}
   .intro-visual{grid-column:1;grid-row:1;width:100%;height:auto;min-width:0;min-height:0}
-  .intro-details{grid-column:1;grid-row:2;gap:24px;width:100%;min-width:0;padding:32px 20px 48px}
+  .intro-details{--intro-inline-padding:20px;grid-column:1;grid-row:2;gap:24px;width:100%;min-width:0;padding:32px var(--intro-inline-padding) 48px}
   .intro-profile{width:100%;min-width:0;padding:0}
   .intro-visual img{position:static;width:100%;height:auto;max-width:none;object-fit:contain;object-position:left top}
   .intro-profile>p{line-height:1.8}
@@ -509,6 +511,12 @@ html[data-scroll-ready="1"] .brand-color-temper{
   .article-reading .markdown-content{padding-top:36px;font-size:var(--minimum-text-size)}
   .article-reading .markdown-content table{font-size:var(--minimum-text-size)}
   .article-reading .markdown-content th,.article-reading .markdown-content td{padding:4px 6px;line-height:1.45}
+}
+@media(width < 769px) and (orientation:portrait){
+  .profile-stats{margin-inline:calc(-1 * var(--intro-inline-padding))}
+  .github-contributions,.solvedac-stats{max-width:none}
+  .github-contributions-chart{padding-inline:0}
+  .github-contributions-chart,.solvedac-stats-card,.solvedac-stats-card img{border-radius:0}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

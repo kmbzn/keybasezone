@@ -79,7 +79,7 @@ const topics = [
             </div>
           </div>
         </div>
-        <p class="market-glance-status" data-market-status role="status" aria-live="polite">실시간 정보 불러오는 중</p>
+        <p class="market-glance-status" data-market-status role="status" aria-live="polite"></p>
       </section>
     </div>
 
@@ -305,7 +305,7 @@ const topics = [
             element.classList.toggle('market-change-flat', quote.change === 0);
           }
         });
-        if (marketStatus && ['실시간 정보 불러오는 중', '시세 정보를 불러오지 못했습니다'].includes(marketStatus.textContent ?? '')) {
+        if (marketStatus?.textContent === '시세 정보를 불러오지 못했습니다') {
           marketStatus.textContent = '';
         }
       } catch (error) {
@@ -343,7 +343,7 @@ const topics = [
         setValue('[data-weather-humidity]', `${Math.round(current.relative_humidity_2m)}%`);
         setValue('[data-weather-pm25]', `${Math.round(particulateMatter)} µg/m³`);
         setValue('[data-air-quality-status]', getAirQualityStatus(particulateMatter));
-        if (marketStatus && ['실시간 정보 불러오는 중', '날씨 정보를 불러오지 못했습니다'].includes(marketStatus.textContent ?? '')) {
+        if (marketStatus?.textContent === '날씨 정보를 불러오지 못했습니다') {
           marketStatus.textContent = '';
         }
       } catch (error) {
