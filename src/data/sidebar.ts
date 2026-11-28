@@ -14,9 +14,10 @@ const sections: SidebarSection[] = [
     ],
   },
   {
-    label: "Ubuntu",
+    label: "Projects",
     collapsible: false,
     entries: [
+      { path: "/projects/adb-mono-screen" },
       { path: "/os/winemoji" },
       { path: "/os/dunggeunmo" },
       { path: "/os/ubuntu_thumbnails" },
@@ -47,7 +48,6 @@ const sections: SidebarSection[] = [
       { path: "/wellness/nasal-irrigation" },
       { path: "/wellness/ht08" },
       { path: "/wellness/melatonin" },
-      { path: "/wellness/adb-mono-screen" },
       { path: "/wellness/cervical-abrasion" },
       { path: "/wellness/barbell-squat" },
     ],

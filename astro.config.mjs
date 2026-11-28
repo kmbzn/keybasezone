@@ -10,6 +10,9 @@ export default defineConfig({
   site: 'https://kmbzn.com',
   base: '/',
   trailingSlash: 'ignore',
+  redirects: {
+    '/wellness/adb-mono-screen': { destination: '/projects/adb-mono-screen', status: 301 },
+  },
   markdown: {
     remarkPlugins: [remarkDirective, remarkMath, remarkBlogMarkdown],
     rehypePlugins: [rehypeKatex, rehypeSourceAlias],
