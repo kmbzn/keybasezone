@@ -326,7 +326,7 @@ html[data-scroll-ready="1"] [data-scroll-pop]{
   .topics-runway .topics{position:sticky;top:0;min-height:var(--scene-height);display:flex;flex-direction:column;justify-content:center}
   /* Article cover parallax */
   html[data-scroll-ready="1"] .article-cover[data-scroll-scene="article-cover"] .article-cover-visual>img{
-    transform:translate3d(0,calc(var(--progress,0) * 8%),0) scale(calc(1 + var(--progress,0) * .06));
+    transform:translate3d(0,calc(var(--progress,0) * 3%),0) scale(calc(1 + var(--progress,0) * .06));
   }
 }
 
