@@ -175,7 +175,7 @@ a{color:inherit}
 .brand-color-copy h3{margin:24px 0 8px;font-size:clamp(22px,2vw,30px);font-weight:700}
 .brand-color-copy h3+p{max-width:38ch;font-size:clamp(max(var(--minimum-text-size),16px),1.35vw,20px);line-height:1.65}
 
-.home-main .home-heading{font-size:clamp(1.75rem,4.8vw,3.75rem);letter-spacing:-.015em}
+.home-main .home-heading{font-size:clamp(2rem,5.5vw,4.3rem);letter-spacing:-.015em}
 
 .button-outline{gap:20px;padding:15px 22px;border:1px solid #fff;border-radius:var(--radius);background:transparent;color:#fff;text-decoration:none}
 .button-outline:is(:hover,:focus-visible){background:#fff;color:#111}
