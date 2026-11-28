@@ -100,7 +100,7 @@ a{color:inherit}
 .journal-card:first-child{grid-column:span 2;grid-row:span 2}
 .journal-image{position:relative;width:100%;height:100%;background:#e4e1d8;overflow:hidden;isolation:isolate;border-radius:var(--radius)}
 .journal-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
-.journal-image::after{--shadow-start:50%;content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent var(--shadow-start),#090a0bd9 calc(var(--shadow-start) + 18%));pointer-events:none}
+.journal-image::after{--shadow-start:50%;content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent var(--shadow-start),#090a0bad calc(var(--shadow-start) + 18%));pointer-events:none}
 .journal-card:first-child .journal-image::after{--shadow-start:70%}
 .journal-pattern{position:absolute;inset:0;background:#d8d5cc}
 .journal-category{position:absolute;z-index:2;top:16px;left:16px;padding:5px 9px;border-radius:var(--radius);background:#181916cc;color:#fff;font-size:var(--minimum-text-size);font-weight:650;letter-spacing:0}
