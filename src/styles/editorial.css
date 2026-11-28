@@ -372,7 +372,7 @@ html[data-scroll-ready="1"] .brand-color-temper{
   }
 }
 @media(width < 769px){
-  .home-main .home-heading{font-size:clamp(3rem,12vw,3.6rem);overflow-wrap:anywhere}
+  .home-main .home-heading{font-size:clamp(4rem,16vw,4.8rem);overflow-wrap:anywhere}
   .mindscape-runway .mindscape-preview{
     height:100dvh;
     min-height:0;
