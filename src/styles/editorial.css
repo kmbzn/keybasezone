@@ -388,7 +388,15 @@ html[data-scroll-ready="1"] .brand-color-temper{
   .site-header{width:100%;min-height:0;padding:0 20px;row-gap:0;flex-wrap:nowrap}
   .brand img{width:128px}
   .header-github{display:inline-flex}
-  .hero{padding:54px 22px 64px}
+  .home-lead{
+    display:grid;
+    min-height:calc(100svh - var(--site-header-height));
+    grid-template-rows:1fr auto;
+  }
+  .home-lead .hero{
+    min-height:0;
+    padding:clamp(16px,8svh,54px) 22px clamp(16px,9.5svh,64px);
+  }
   .hero h1{line-height:1.08}
   .hero-description{font-size:var(--minimum-text-size)}
   .hero-actions{align-items:center;justify-content:center}

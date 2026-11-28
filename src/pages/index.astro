@@ -44,16 +44,16 @@ const topics = [
 <Layout title="KeyBaseZone">
   <Header />
   <main class="home-main">
-    <section class="hero" id="top">
-      <div class="hero-copy">
-        <h1><span class="flame-highlight"><strong>배우고</strong>, <strong>만들고</strong>,</span><br /><span class="temper-highlight"><strong>기록한</strong></span> <span class="hero-highlight-white"><strong>것들.</strong></span></h1>
-        <p class="hero-description">컴퓨터 과학부터 디자인과 일상까지.<br />직접 익히고 써 본 것들을 한곳에 모았습니다.</p>
-        <div class="hero-actions"><a class="button button-outline" href={`${base}contents/`}>콘텐츠 둘러보기 <span>↗</span></a></div>
-      </div>
-      <div class="hero-image"><img src={`${base}images/wide.webp`} alt="" /></div>
-    </section>
+    <div class="home-lead">
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <h1><span class="flame-highlight"><strong>배우고</strong>, <strong>만들고</strong>,</span><br /><span class="temper-highlight"><strong>기록한</strong></span> <span class="hero-highlight-white"><strong>것들.</strong></span></h1>
+          <p class="hero-description">컴퓨터 과학부터 디자인과 일상까지.<br />직접 익히고 써 본 것들을 한곳에 모았습니다.</p>
+          <div class="hero-actions"><a class="button button-outline" href={`${base}contents/`}>콘텐츠 둘러보기 <span>↗</span></a></div>
+        </div>
+        <div class="hero-image"><img src={`${base}images/wide.webp`} alt="" /></div>
+      </section>
 
-    <div class="hero-curtain-layer">
       <section class="market-glance" aria-label="서울 날씨, 주요 시장 시세와 기준금리">
         <div class="market-glance-viewport">
           <div class="market-glance-track" data-market-track>
@@ -81,7 +81,9 @@ const topics = [
         </div>
         <p class="market-glance-status" data-market-status role="status" aria-live="polite">실시간 정보 불러오는 중</p>
       </section>
+    </div>
 
+    <div class="hero-curtain-layer">
       <section class="journal-section" id="latest" data-scroll-scene="journal">
         <div class="editorial-heading" data-scroll-pop data-pop-order="0"><div><h2>최근 <strong>기록</strong></h2></div><a href={`${base}contents/`}>전체 글 보기 <span>↗</span></a></div>
         <div class="journal-grid">
