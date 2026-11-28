@@ -11,7 +11,7 @@ const sections: SidebarSection[] = [
     label: "Projects",
     collapsible: false,
     entries: [
-      { path: "/projects/adb-mono-screen" },
+      { path: "/projects/monoscreen" },
       { path: "/projects/winemoji" },
       { path: "/projects/dunggeunmo" },
       { path: "/projects/ubuntu_thumbnails" },
@@ -23,7 +23,7 @@ const sections: SidebarSection[] = [
   {
     label: "AI",
     entries: [
-      { path: "/ai/riemann-hypothesis" },
+      { path: "/ai/riemann" },
       { path: "/ai/php2shell" },
       { path: "/ai/gemini-4" },
       { path: "/ai/ai-core" },
@@ -37,7 +37,7 @@ const sections: SidebarSection[] = [
   {
     label: "Wellness",
     entries: [
-      { path: "/wellness/psyllium-husk" },
+      { path: "/wellness/psyllium" },
       { path: "/wellness/olive-oil" },
       { path: "/wellness/nasal-irrigation" },
       { path: "/wellness/ht08" },
@@ -51,9 +51,9 @@ const sections: SidebarSection[] = [
     entries: [
       { path: "/humanities/nobel-2026" },
       { path: "/humanities/nordvik" },
-      { path: "/humanities/north-sentinel-island" },
+      { path: "/humanities/north-sentinel" },
       { path: "/humanities/rongorongo" },
-      { path: "/humanities/baroque-music" },
+      { path: "/humanities/baroque" },
     ],
   },
   {
@@ -68,7 +68,7 @@ const sections: SidebarSection[] = [
   {
     label: "Brands",
     entries: [
-      { path: "/brands/nomos-glashutte" },
+      { path: "/brands/nomos" },
       { path: "/brands/frederique-constant" },
       { path: "/brands/kz" },
       { path: "/brands/aestrua" },
@@ -79,11 +79,11 @@ const sections: SidebarSection[] = [
   {
     label: "Finance",
     entries: [
-      { path: "/finance/hyundai-card-zero" },
-      { path: "/finance/shinhan-card-cheum" },
+      { path: "/finance/hyundai-zero" },
+      { path: "/finance/shinhan-cheum" },
       { path: "/finance/sp500-etf" },
       { path: "/finance/parking-cma" },
-      { path: "/finance/berkshire-hathaway" },
+      { path: "/finance/berkshire" },
       { path: "/finance/bitcoin" },
     ],
   },
@@ -92,15 +92,15 @@ const sections: SidebarSection[] = [
     entries: [
       { path: "/products/tweek" },
       { path: "/products/simplenote" },
-      { path: "/products/tesla-roadster" },
+      { path: "/products/roadster" },
       { path: "/products/audio-interface" },
       { path: "/products/pinta" },
       { path: "/products/kurutoga" },
-      { path: "/products/cx31993-dac" },
+      { path: "/products/cx31993" },
       { path: "/products/cleansing-milk" },
-      { path: "/products/fidget-toy" },
+      { path: "/products/fidget" },
       { path: "/products/thinkpad" },
-      { path: "/products/aeron-chair" },
+      { path: "/products/aeron" },
     ],
   },
 ];
