@@ -117,19 +117,19 @@ a{color:inherit}
 .journal-card-overlay>p{display:-webkit-box;max-width:52ch;margin:7px 0 0;overflow:hidden;color:#ffffffd9;font-size:var(--minimum-text-size);line-height:1.55;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 
 /* Profile (edge-to-edge pinned portrait + divider-led stats) */
-.intro{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,min(54%,620px)) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0;align-items:stretch;padding:0;background:#eeede7;border-top:0;overflow:clip}
+.intro{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,min(54%,720px)) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0;align-items:stretch;padding:0;background:#eeede7;border-top:0;overflow:clip}
 .intro-visual{position:relative;grid-column:1;grid-row:1;min-width:0;min-height:0;align-self:stretch;padding:0;overflow:hidden}
-.intro-visual::before{content:"";display:block;aspect-ratio:9/16}
+.intro-visual::before{content:"";display:block;aspect-ratio:3/4}
 .intro-visual img{position:absolute;inset:0;display:block;width:100%;max-width:none;height:100%;margin:0;object-fit:cover;border-radius:0}
-.intro-details{grid-column:2;grid-row:1;display:flex;min-width:0;flex-direction:column;gap:clamp(20px,2.5vw,32px);padding:clamp(28px,4.8vw,64px) clamp(20px,4vw,56px)}
+.intro-details{grid-column:2;grid-row:1;display:flex;min-width:0;flex-direction:column;justify-content:center;gap:clamp(18px,2vw,24px);padding:clamp(24px,3.2vw,44px) clamp(20px,4vw,56px)}
 .intro-profile{min-width:0}
 .intro-profile>p{max-width:680px;margin:0;color:#4a4b44;font-size:var(--minimum-text-size);line-height:1.85}
-.profile-specs{width:100%;max-width:680px;margin-top:34px;border-collapse:collapse;border-top:1px solid #cfccc3;font-size:var(--minimum-text-size);table-layout:fixed}
-.profile-specs th,.profile-specs td{padding:12px 0;border-bottom:1px solid var(--line);text-align:left}
+.profile-specs{width:100%;max-width:680px;margin-top:24px;border-collapse:collapse;border-top:1px solid #cfccc3;font-size:var(--minimum-text-size);table-layout:fixed}
+.profile-specs th,.profile-specs td{padding:11px 0;border-bottom:1px solid var(--line);text-align:left}
 .profile-specs th{width:120px;color:#777970;font-size:var(--minimum-text-size);font-weight:550;letter-spacing:0}
 .profile-specs td{color:#262722;font-weight:550}
 .intro .profile-specs a[href*="github.com"],.intro .profile-specs a[href*="instagram.com"],.intro .github-contributions-heading a[href*="github.com"],.site-footer .copyright a[href*="/LICENSE"]{color:var(--accent);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.profile-stats{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;min-width:0;padding-top:8px}
+.profile-stats{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0;padding-top:0}
 .github-contributions,.solvedac-stats{min-width:0;max-width:680px;margin-top:0;padding-top:20px;border-top:1px solid var(--line)}
 .github-contributions-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:14px}
 .github-contributions-heading h2{max-width:none;margin:0;color:#5d5f58;font-size:var(--minimum-text-size);font-weight:700;letter-spacing:0;white-space:nowrap}

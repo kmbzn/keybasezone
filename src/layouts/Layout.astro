@@ -116,10 +116,7 @@ const rssUrl = new URL('/rss.xml', siteUrl).href;
       }
     };
 
-    let isSmoothAnimating = false;
-
     const scheduleScenes = () => {
-      if (isSmoothAnimating) return;
       if (!sceneRaf) sceneRaf = window.requestAnimationFrame(updateScenes);
     };
 
@@ -127,7 +124,6 @@ const rssUrl = new URL('/rss.xml', siteUrl).href;
       const nextWidth = window.innerWidth;
       if (isTouchViewport && nextWidth === lastWidth) return;
       lastWidth = nextWidth;
-      stableVh = window.innerHeight || 1;
       refreshPopMeta();
       scheduleScenes();
     };
@@ -139,99 +135,5 @@ const rssUrl = new URL('/rss.xml', siteUrl).href;
       window.addEventListener('scroll', scheduleScenes, { passive: true });
       window.addEventListener('resize', handleResize, { passive: true });
     }
-
-    // Smooth wheel scrolling for desktop (PC)
-    const isDesktop = window.matchMedia('(min-width: 769px) and (any-pointer: fine)').matches;
-    if (!isDesktop) return;
-
-    let currentY = window.scrollY;
-    let targetY = window.scrollY;
-    let smoothRaf = 0;
-    let lastTime = 0;
-
-    const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-
-    const canInnerScroll = (target: EventTarget | null, deltaY: number) => {
-      let node = target instanceof Element ? target : null;
-      while (node && node !== document.body && node !== document.documentElement) {
-        const style = window.getComputedStyle(node);
-        const overflowY = style.overflowY;
-        if ((overflowY === 'auto' || overflowY === 'scroll') && node.scrollHeight > node.clientHeight + 1) {
-          const atTop = node.scrollTop <= 0;
-          const atBottom = node.scrollTop + node.clientHeight >= node.scrollHeight - 1;
-          if ((deltaY < 0 && !atTop) || (deltaY > 0 && !atBottom)) return true;
-        }
-        node = node.parentElement;
-      }
-      return false;
-    };
-
-    const stopSmooth = () => {
-      if (smoothRaf) {
-        window.cancelAnimationFrame(smoothRaf);
-        smoothRaf = 0;
-      }
-      isSmoothAnimating = false;
-      currentY = window.scrollY;
-      targetY = window.scrollY;
-      document.documentElement.style.scrollBehavior = '';
-    };
-
-    const stepSmooth = (now: number) => {
-      const dt = lastTime ? Math.min(1 / 30, Math.max(1 / 240, (now - lastTime) / 1000)) : 1 / 60;
-      lastTime = now;
-      const factor = 1 - Math.exp(-9 * dt);
-      currentY += (targetY - currentY) * factor;
-
-      if (Math.abs(targetY - currentY) < 0.5) {
-        currentY = targetY;
-        document.documentElement.scrollTop = Math.round(currentY);
-        updateScenes();
-        smoothRaf = 0;
-        isSmoothAnimating = false;
-        document.documentElement.style.scrollBehavior = '';
-        return;
-      }
-
-      const nextScrollTop = Math.round(currentY);
-      if (document.documentElement.scrollTop !== nextScrollTop) {
-        document.documentElement.scrollTop = nextScrollTop;
-        updateScenes();
-      }
-      smoothRaf = window.requestAnimationFrame(stepSmooth);
-    };
-
-    window.addEventListener(
-      'wheel',
-      (event: WheelEvent) => {
-        if (event.ctrlKey || event.metaKey || event.defaultPrevented) return;
-        if (Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
-        if (canInnerScroll(event.target, event.deltaY)) return;
-
-        event.preventDefault();
-        const lineHeight = event.deltaMode === 1 ? 36 : event.deltaMode === 2 ? window.innerHeight : 1;
-        const delta = event.deltaY * lineHeight;
-
-        if (!isSmoothAnimating) {
-          currentY = window.scrollY;
-          targetY = currentY;
-          lastTime = 0;
-          isSmoothAnimating = true;
-          document.documentElement.style.scrollBehavior = 'auto';
-        }
-
-        targetY = Math.min(maxScroll(), Math.max(0, targetY + delta));
-        if (!smoothRaf) smoothRaf = window.requestAnimationFrame(stepSmooth);
-      },
-      { passive: false }
-    );
-
-    window.addEventListener('pointerdown', stopSmooth, { passive: true });
-    window.addEventListener('keydown', (event: KeyboardEvent) => {
-      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) {
-        stopSmooth();
-      }
-    }, { passive: true });
-    window.addEventListener('hashchange', stopSmooth, { passive: true });
   })();
 </script></body></html>
