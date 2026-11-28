@@ -1,35 +1,24 @@
 ---
 title: "테슬라 로드스터 공개, 하늘을 나는 스포츠카의 등장"
 cover: "/images/article-covers/products-tesla-roadster.webp"
-description: '테슬라가 스페이스X의 추진 기술을 적용한 신형 로드스터를 공개했습니다. 공중 비행 시연과 가속 성능, 출시 계획을 살펴봅니다.'
+description: 'SpaceX의 추진 기술을 적용한 신형 전기 스포츠카의 비행 시연과 국내 반응'
 ---
 
-# 테슬라 로드스터 공개, 하늘을 나는 스포츠카의 등장
+2026년 10월 15일, Tesla가 미국 텍사스주 시험장에서 차세대 전기 스포츠카 Roadster를 공개했습니다. 2017년 2세대 모델을 처음 발표한 뒤 약 9년 만인데요, 이번 행사에서는 SpaceX와 공동 개발한 추진 기술로 차체가 공중으로 떠올라 회전한 뒤 착지하는 장면을 선보였습니다.
 
-테슬라가 스페이스X의 추진 기술을 적용한 신형 로드스터를 공개했습니다. 공중 비행 시연과 가속 성능, 출시 계획을 살펴봅니다.
+안전을 고려해 운전자 없이 진행한 이번 시연에서는 차체 하부의 흡입 장치로 경사로를 거꾸로 오르고, 압축공기 추진기를 분사해 공중에서 회전한 뒤 착지했습니다. 이어 자사 차량 여러 대를 한 번에 뛰어넘기도 했죠. 일반 도로 주행용부터 공중 비행 기능을 갖춘 모델까지 몇 가지 구성으로 나뉘며, Tesla는 2028년부터 양산에 들어갈 계획이라고 밝혔습니다.
 
----
+![신형 테슬라 로드스터](/images/articles/teslaroadster.webp)
 
-테슬라는 2026년 10월 15일 미국 텍사스주 스페이스X 시험장에서 차세대 전기 스포츠카인 로드스터(Roadster)를 공개했습니다. 2017년 처음 발표한 2세대 로드스터가 약 9년 만에 새로운 모습으로 등장한 것입니다. 이번 행사에서는 스페이스X와 공동 개발한 추진 기술을 이용해 차량이 공중으로 떠오르고 회전한 뒤 착륙하는 장면을 선보였습니다. [Reuters](https://www.reuters.com/business/autos-transportation/tesla-set-unveil-next-generation-roadster-sports-ev-after-years-delay-2026-10-15/)
+*이미지 출처 [Hypebeast](https://hypebeast.com/2026/10/tesla-roadster-unveils-second-gen-flying-car-spacex-thrusters-revealed)*
 
-![흰색 차체의 신형 테슬라 로드스터 외관](/images/article-covers/products-tesla-roadster.jpg)
+이 영상을 본 한국 사용자들은 곧바로 재치 있는 반응을 내놓았습니다. 해외에서 혁신인지 전시용 쇼인지를 두고 논쟁할 때, 국내 온라인에서는 차가 하늘에서 떨어지면 과실 비율을 어떻게 따지냐며 한문철 변호사부터 찾는 농담에 많은 사람이 공감했습니다. 추진기를 켜고 고속도로 톨게이트를 뛰어넘는 AI 합성 영상을 만들어 올리는 등 패러디도 잇따랐고, 일부 지자체에서는 축제 홍보 영상에 이 장면을 활용하기도 했습니다.
 
-*사진: Tesla 제공 / [TechCrunch](https://techcrunch.com/2026/10/15/tesla-reveals-spacex-powered-roadster-that-flies-and-falls-with-style/)*
+한편 국내 사용자들은 실제 상용화 가능성에 대해 현실적인 의문도 함께 제기하고 있습니다. 비행 기능을 갖춘 모델은 미국에서도 아직 일반 도로 주행 승인을 받지 못했고, 국내 안전 기준을 통과하기는 더 어렵기 때문입니다. 게다가 첫 공개 이후 9년이나 미뤄진 전력이 있는 만큼, Tesla가 예고한 2028년 양산 일정을 실제로 지킬 수 있을지 지켜보자는 의견이 많습니다.
 
-로드스터에는 초고압 압축공기를 분사하는 추진기 10개와 총 600리터 용량의 공기 저장 시스템이 적용됐습니다. 시연에서는 차량 하부의 흡입 장치를 이용해 경사로를 거꾸로 주행하고, 공중에서 차체를 회전시켜 착륙했습니다. 이어 사이버트럭과 모델 Y 등 테슬라 차량 5대를 뛰어넘는 모습도 공개했습니다. [TechCrunch](https://techcrunch.com/2026/10/15/tesla-reveals-spacex-powered-roadster-that-flies-and-falls-with-style/)
+### 참고 출처
 
-![다른 테슬라 차량 위에서 공중 회전하는 로드스터의 공식 시연](/images/articles/tesla-roadster-flight.jpg)
-
-*사진: Tesla 제공 / [TechCrunch](https://techcrunch.com/2026/10/15/tesla-reveals-spacex-powered-roadster-that-flies-and-falls-with-style/)*
-
-가속 성능도 눈에 띕니다. 시연 차량은 정지 상태에서 시속 60마일(약 97km)까지 0.81초 만에 도달했습니다. 최고속도는 시속 370km 이상, 1회 충전 주행거리는 약 483km로 제시됐습니다. 로드스터는 일반 도로 주행을 위한 Performance, 후방 추진기를 장착한 Thrust, 공중 비행 기능을 갖춘 1인승 Rocket 등 세 가지 모델로 구성됩니다. [The Verge](https://www.theverge.com/transportation/1012552/tesla-roadster-next-gen-reveal-elon-musk)
-
-테슬라는 2028년부터 로드스터 생산을 시작할 계획입니다. Performance 모델의 예약금은 5만 달러, Thrust 모델은 25만 달러이며 Rocket 모델은 초대받은 고객에게만 제공됩니다. 최종 판매 가격은 공개되지 않았습니다. 이번 로드스터는 전기 스포츠카에 항공우주 기술을 결합해 기존 자동차의 주행 영역을 공중으로 확장하려는 테슬라의 새로운 시도를 보여줬습니다. [Reuters](https://www.reuters.com/business/autos-transportation/tesla-set-unveil-next-generation-roadster-sports-ev-after-years-delay-2026-10-15/)
-
----
-
-### 참고 자료
-
-- [Tesla: 로드스터 공식 홈페이지](https://www.tesla.com/roadster)
-- [Reuters: 차세대 로드스터 공개 및 공식 사진](https://www.reuters.com/business/autos-transportation/tesla-set-unveil-next-generation-roadster-sports-ev-after-years-delay-2026-10-15/)
-- [TechCrunch: 로드스터 비행 시연 및 상세 정보](https://techcrunch.com/2026/10/15/tesla-reveals-spacex-powered-roadster-that-flies-and-falls-with-style/)
+- *[Tesla, Roadster 공식 홈페이지](https://www.tesla.com/roadster)*
+- *[Reuters, 차세대 Roadster 공개 보도](https://www.reuters.com/business/autos-transportation/tesla-set-unveil-next-generation-roadster-sports-ev-after-years-delay-2026-10-15/)*
+- *[TechCrunch, Roadster 비행 시연 보도](https://techcrunch.com/2026/10/15/tesla-reveals-spacex-powered-roadster-that-flies-and-falls-with-style/)*
+- *연합뉴스, Roadster 비행 시연 국내 반응 보도*
