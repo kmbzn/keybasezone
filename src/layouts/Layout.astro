@@ -58,6 +58,16 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
         const startLine = vh * ((isTallCard ? 0.94 : 0.9) - order * 0.07);
         const span = vh * (isTallCard ? 0.58 : 0.44);
         let raw = clamp((startLine - baseTop) / span);
+        const completion = el.dataset.popCompleteOn;
+        const scene = completion && el.closest('[data-scroll-scene]');
+        if (scene) {
+          const sceneBounds = scene.getBoundingClientRect();
+          if (completion === 'view') {
+            raw = Math.max(raw, clamp(1 - (sceneBounds.bottom - vh) / span));
+          } else if (completion === 'pin' && window.matchMedia('(min-width: 769px)').matches) {
+            raw = Math.max(raw, clamp(1 - sceneBounds.top / span));
+          }
+        }
         if (bottomBoost > 0 && baseTop < vh) {
           raw = Math.max(raw, bottomBoost);
         }
