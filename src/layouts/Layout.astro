@@ -61,9 +61,15 @@ const rssUrl = new URL('/rss.xml', siteUrl).href;
         const baseTop = rect.bottom - (1 - prevPop) * 72 - el.offsetHeight;
         const order = Number(el.dataset.popOrder || 0);
         const isTallCard = el.classList.contains('journal-card');
-        const startLine = vh * ((isTallCard ? 0.94 : 0.9) - order * 0.07);
-        const span = vh * (isTallCard ? 0.58 : 0.44);
+        const startLine = vh * ((isTallCard ? 0.94 : 0.92) - order * 0.05);
+        const span = vh * (isTallCard ? 0.34 : 0.28);
         let raw = clamp((startLine - baseTop) / span);
+        const stickyHost = el.closest<HTMLElement>('.topics, .mindscape-preview, .brand-philosophy-sticky');
+        if (stickyHost && window.getComputedStyle(stickyHost).position === 'sticky') {
+          const stickyTop = stickyHost.getBoundingClientRect().top;
+          const stickySpan = vh * Math.max(0.18, 0.38 - order * 0.05);
+          raw = Math.max(raw, stickyTop <= 1 ? 1 : clamp(1 - stickyTop / stickySpan));
+        }
         const scene = el.dataset.popCompleteOn === 'view' && el.closest('[data-scroll-scene]');
         if (scene) {
           raw = scene.hasAttribute('data-pinned') ? 1 : Math.max(raw, clamp(1 - (scene.getBoundingClientRect().bottom - vh) / span));
