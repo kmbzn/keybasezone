@@ -58,10 +58,10 @@ a{color:inherit}
 .market-glance-rates{gap:clamp(6px,2vw,24px)}
 .market-glance-rates .market-glance-item{gap:5px}
 .market-glance-rates .market-glance-item span{font-size:var(--minimum-text-size)}
-.market-glance-rates .market-glance-item strong{font-size:19.5px}
+.market-glance-rates .market-glance-item strong{font-size:20.5px}
 .market-glance-item{display:flex;min-width:0;align-items:baseline;justify-content:center;gap:9px;white-space:nowrap}
 .market-glance-item span{overflow:hidden;color:#777970;font-size:max(var(--minimum-text-size),16.5px);text-overflow:ellipsis}
-.market-glance-item strong{flex:0 0 auto;color:var(--ink);font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.market-glance-item strong{flex:0 0 auto;color:var(--ink);font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
 .market-glance-item small{flex:0 0 auto;font-size:max(var(--minimum-text-size),16.5px);font-weight:650;font-variant-numeric:tabular-nums}
 .market-glance-reading{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
 .market-glance-reading small{color:#898a82;font-size:max(var(--minimum-text-size),16.5px);font-weight:550}
@@ -375,7 +375,7 @@ html[data-scroll-ready="1"] .brand-color-temper{
   }
 }
 @media(width < 769px){
-  .home-main .home-heading{font-size:clamp(4rem,16vw,4.8rem);overflow-wrap:anywhere}
+  .home-main .home-heading{font-size:clamp(2.2rem,9vw,3rem);overflow-wrap:anywhere}
   .mindscape-runway .mindscape-preview{
     height:100dvh;
     min-height:0;
@@ -399,14 +399,17 @@ html[data-scroll-ready="1"] .brand-color-temper{
     grid-template-rows:1fr auto;
   }
   .home-lead .hero{
+    --hero-bottom-padding:clamp(16px,9.5svh,64px);
     min-height:0;
-    padding:clamp(16px,8svh,54px) 22px clamp(16px,9.5svh,64px);
+    padding:clamp(16px,8svh,54px) 22px var(--hero-bottom-padding);
   }
   .hero h1{line-height:1.08}
   .hero-description{font-size:var(--minimum-text-size)}
   .hero-actions{align-items:center;justify-content:center}
   .journal-section{width:100%;padding:70px 0 76px}
-  .editorial-heading{padding:0 20px;align-items:flex-end;margin-bottom:26px}
+  .editorial-heading{padding:0 20px;align-items:flex-end;gap:12px;margin-bottom:26px}
+  .editorial-heading>a{gap:6px;padding-bottom:4px}
+  .editorial-heading>a,.editorial-heading>a span{font-size:clamp(.85rem,3.4vw,.95rem)}
   .journal-grid{aspect-ratio:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;gap:12px;padding:0 12px}
   .journal-card:first-child{grid-column:span 2;grid-row:auto}
   .journal-card:nth-child(n+6){display:none}
@@ -457,11 +460,11 @@ html[data-scroll-ready="1"] .brand-color-temper{
   .markdown-content h1.article-cover-title{min-height:260px;margin-bottom:36px;padding:26px;font-size:clamp(34px,9vw,55px)}
   .markdown-content h2{margin-top:2.6rem;font-size:26px}
   .markdown-content pre{padding:16px;font-size:var(--minimum-text-size)}
-  .market-glance{width:100%;padding:6px 14px 8px}
+  .market-glance{width:100%;padding:4px 14px 5px}
   .market-glance-viewport{height:var(--market-page-height,auto)}
   .market-glance-viewport:not([style]) [aria-hidden="true"]{display:none}
   .market-glance-track{display:grid;grid-auto-rows:1fr}
-  .market-glance-page{height:auto;gap:6px;padding-block:4px}
+  .market-glance-page{height:auto;gap:6px;padding-block:2px}
   .market-glance-item,.market-glance-rates .market-glance-item{
     flex-direction:column;
     align-items:center;
@@ -473,7 +476,7 @@ html[data-scroll-ready="1"] .brand-color-temper{
   .market-glance-rates .market-glance-item :is(span,strong){
     max-width:100%;
     overflow-wrap:anywhere;
-    font-size:clamp(1rem,4.5vw,1.25rem);
+    font-size:clamp(.9rem,3.7vw,1.05rem);
     line-height:1.2;
   }
   .market-glance-reading{
@@ -516,6 +519,10 @@ html[data-scroll-ready="1"] .brand-color-temper{
   .article-reading .markdown-content th,.article-reading .markdown-content td{padding:4px 6px;line-height:1.45}
 }
 @media(width < 769px) and (orientation:portrait){
+  .hero-image::after{
+    --hero-shadow-edge:clamp(36%,calc(var(--hero-bottom-padding) + 10rem),58%);
+    background:linear-gradient(to top,#111411d9 0%,#11141199 var(--hero-shadow-edge),#11141126 calc(var(--hero-shadow-edge) + 30%));
+  }
   .profile-stats{margin-inline:calc(-1 * var(--intro-inline-padding))}
   .github-contributions,.solvedac-stats{max-width:none}
   .github-contributions-chart{padding-inline:0}
