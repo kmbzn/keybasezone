@@ -35,7 +35,7 @@ const featuredStories = articleSections.flatMap((section) => section.entries.map
   };
 })).sort((a, b) => getSortTimestamp(b.publicationTimestamp) - getSortTimestamp(a.publicationTimestamp)).slice(0, 6);
 const topics = [
-  { n: '01', icon: 'computer', image: `${base}images/topics/computer-science.webp`, title: 'Projects', text: '직접 만든 도구와 운영체제에서 해결한 문제를 정리한 기록', href: `${base}contents/#projects` },
+  { n: '01', icon: 'computer', image: `${base}images/topics/computer-science.webp`, title: 'Computer Science', text: '운영체제, 데이터베이스, 자료 구조와 네트워크. 원리를 익히고 직접 다뤄 본 기록', href: `${base}contents/#projects` },
   { n: '02', icon: 'design', image: `${base}images/topics/design.webp`, title: 'Design', text: '시각 아이덴티티와 타이포그래피, 제품과 인터페이스. 형태와 쓰임새에 대한 관찰', href: `${base}contents/#design` },
   { n: '03', icon: 'life', image: `${base}images/topics/technology-life.webp`, title: 'Technology & Life', text: '기기 활용과 수리, 금융과 소비, 건강과 운동. 일상에서 마주하는 기술과 선택', href: `${base}contents/#wellness` },
   { n: '04', icon: 'humanities', image: `${base}images/topics/humanities.webp`, title: 'Humanities', text: '역사와 언어, 음악과 사회. 서로 다른 시대와 문화의 맥락을 읽는 글', href: `${base}contents/#humanities` },
