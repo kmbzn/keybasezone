@@ -16,20 +16,50 @@ const rssUrl = new URL('/rss.xml', siteUrl).href;
     const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
     const cache = new WeakMap<HTMLElement, { enter: number; progress: number; through: number; pin: number }>();
     const popCache = new WeakMap<HTMLElement, number>();
+    const isTouchViewport = window.matchMedia('(pointer: coarse)').matches;
+    let lastWidth = window.innerWidth;
+    let stableVh = window.innerHeight || 1;
     let sceneRaf = 0;
+
+    const popMeta = pops.map((el) => ({
+      el,
+      order: Number(el.dataset.popOrder || 0),
+      isTallCard: el.classList.contains('journal-card'),
+      stickyHost: el.closest<HTMLElement>('.topics, .mindscape-preview, .brand-philosophy-sticky'),
+      isSticky: false,
+      scene: el.dataset.popCompleteOn === 'view' ? el.closest<HTMLElement>('[data-scroll-scene]') : null,
+    }));
+
+    const refreshPopMeta = () => {
+      for (const item of popMeta) {
+        item.isSticky = Boolean(item.stickyHost && window.getComputedStyle(item.stickyHost).position === 'sticky');
+      }
+    };
 
     const updateScenes = () => {
       sceneRaf = 0;
-      const vh = window.innerHeight || 1;
+      const vh = isTouchViewport ? stableVh : (window.innerHeight || 1);
       const scrollBottomGap = document.documentElement.scrollHeight - (window.scrollY + vh);
       const bottomBoost = scrollBottomGap < 180 ? clamp(1 - scrollBottomGap / 180) : 0;
 
-      for (const el of scenes) {
-        const rect = el.getBoundingClientRect();
-        const height = Math.max(rect.height, 1);
+      // Batch all DOM reads before any style writes to avoid layout thrashing during scroll.
+      const sceneReads = scenes.map((el) => ({ el, rect: el.getBoundingClientRect() }));
+      const popReads = popMeta.map((item) => ({
+        item,
+        prevPop: popCache.get(item.el) ?? 1,
+        rect: item.el.getBoundingClientRect(),
+        offsetHeight: item.el.offsetHeight,
+        stickyTop: item.isSticky && item.stickyHost ? item.stickyHost.getBoundingClientRect().top : 0,
+        sceneBottom: item.scene ? item.scene.getBoundingClientRect().bottom : 0,
+      }));
 
+      let mindscapePinned = false;
+      for (const { el, rect } of sceneReads) {
+        const height = Math.max(rect.height, 1);
+        const isPinned = el === mindscape && Math.abs(rect.top) < 1;
         if (el === mindscape) {
-          el.toggleAttribute('data-pinned', Math.abs(rect.top) < 1);
+          mindscapePinned = isPinned;
+          el.toggleAttribute('data-pinned', isPinned);
         }
 
         const enter = clamp((vh - rect.top) / (vh * 0.65));
@@ -53,26 +83,21 @@ const rssUrl = new URL('/rss.xml', siteUrl).href;
         }
       }
 
-      for (const el of pops) {
-        const prevPop = popCache.get(el) ?? 1;
-        const rect = el.getBoundingClientRect();
+      for (const { item, prevPop, rect, offsetHeight, stickyTop, sceneBottom } of popReads) {
+        const { el, order, isTallCard, isSticky, scene } = item;
         // Because transform-origin is center bottom, rect.bottom only shifts by translateY (not scale).
         // Subtracting translateY and untransformed offsetHeight gives the exact layout top with zero feedback snap.
-        const baseTop = rect.bottom - (1 - prevPop) * 72 - el.offsetHeight;
-        const order = Number(el.dataset.popOrder || 0);
-        const isTallCard = el.classList.contains('journal-card');
+        const baseTop = rect.bottom - (1 - prevPop) * 72 - offsetHeight;
         const startLine = vh * ((isTallCard ? 0.94 : 0.92) - order * 0.05);
         const span = vh * (isTallCard ? 0.34 : 0.28);
         let raw = clamp((startLine - baseTop) / span);
-        const stickyHost = el.closest<HTMLElement>('.topics, .mindscape-preview, .brand-philosophy-sticky');
-        if (stickyHost && window.getComputedStyle(stickyHost).position === 'sticky') {
-          const stickyTop = stickyHost.getBoundingClientRect().top;
+        if (isSticky) {
           const stickySpan = vh * Math.max(0.18, 0.38 - order * 0.05);
           raw = Math.max(raw, stickyTop <= 1 ? 1 : clamp(1 - stickyTop / stickySpan));
         }
-        const scene = el.dataset.popCompleteOn === 'view' && el.closest('[data-scroll-scene]');
         if (scene) {
-          raw = scene.hasAttribute('data-pinned') ? 1 : Math.max(raw, clamp(1 - (scene.getBoundingClientRect().bottom - vh) / span));
+          const isScenePinned = scene === mindscape ? mindscapePinned : scene.hasAttribute('data-pinned');
+          raw = isScenePinned ? 1 : Math.max(raw, clamp(1 - (sceneBottom - vh) / span));
         }
         if (bottomBoost > 0 && baseTop < vh) {
           raw = Math.max(raw, bottomBoost);
@@ -89,11 +114,21 @@ const rssUrl = new URL('/rss.xml', siteUrl).href;
       if (!sceneRaf) sceneRaf = window.requestAnimationFrame(updateScenes);
     };
 
+    const handleResize = () => {
+      const nextWidth = window.innerWidth;
+      if (isTouchViewport && nextWidth === lastWidth) return;
+      lastWidth = nextWidth;
+      stableVh = window.innerHeight || 1;
+      refreshPopMeta();
+      scheduleScenes();
+    };
+
     if (scenes.length || pops.length) {
       document.documentElement.dataset.scrollReady = '1';
+      refreshPopMeta();
       updateScenes();
       window.addEventListener('scroll', scheduleScenes, { passive: true });
-      window.addEventListener('resize', scheduleScenes, { passive: true });
+      window.addEventListener('resize', handleResize, { passive: true });
     }
 
     // Smooth wheel scrolling for desktop (PC)

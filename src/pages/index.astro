@@ -273,7 +273,18 @@ const topics = [
 
   if (marketTrack && marketViewport && marketPages.length > 0) {
     let activePage = 0;
+    const marketItems = [...marketTrack.querySelectorAll<HTMLElement>('.market-glance-item')];
+    const fitMarketItems = () => {
+      for (const item of marketItems) {
+        item.style.removeProperty('--market-fit');
+        if (item.clientWidth > 0 && item.scrollWidth > item.clientWidth + 1) {
+          const scale = Math.max(0.6, (item.clientWidth / item.scrollWidth) * 0.96);
+          item.style.setProperty('--market-fit', scale.toFixed(3));
+        }
+      }
+    };
     const positionMarketPage = () => {
+      fitMarketItems();
       const pageHeight = marketPages[0].getBoundingClientRect().height;
       marketViewport.style.setProperty('--market-page-height', `${pageHeight}px`);
       marketTrack.style.transform = `translateY(-${activePage * pageHeight}px)`;
@@ -346,6 +357,7 @@ const topics = [
         if (marketStatus?.textContent === '시세 정보를 불러오지 못했습니다') {
           marketStatus.textContent = '';
         }
+        positionMarketPage();
       } catch (error) {
         console.error('Unable to load market quotes:', error);
         if (marketStatus) marketStatus.textContent = '시세 정보를 불러오지 못했습니다';
@@ -384,6 +396,7 @@ const topics = [
         if (marketStatus?.textContent === '날씨 정보를 불러오지 못했습니다') {
           marketStatus.textContent = '';
         }
+        positionMarketPage();
       } catch (error) {
         console.error('Unable to load Seoul weather and air quality:', error);
         if (marketStatus) marketStatus.textContent = '날씨 정보를 불러오지 못했습니다';
