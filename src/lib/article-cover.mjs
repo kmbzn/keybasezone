@@ -110,7 +110,7 @@ export function getArticleCover(slug, markdown, frontmatter = {}) {
   const coverHue = [...slug].reduce((hue, char) => (hue * 31 + char.charCodeAt(0)) % 360, 17);
   const coverPattern = [...slug].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 6;
   return {
-    category: categoryLabels[categoryKey] ?? categoryKey.charAt(0).toUpperCase() + categoryKey.slice(1),
+    category: frontmatter.category === false ? '' : (categoryLabels[categoryKey] ?? categoryKey.charAt(0).toUpperCase() + categoryKey.slice(1)),
     coverHue,
     coverPattern,
     coverImage: getCoverImage(frontmatter.cover),

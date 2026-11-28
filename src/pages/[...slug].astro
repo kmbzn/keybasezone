@@ -36,7 +36,7 @@ const { Content, title, category, coverHue, coverSaturation, coverPattern, cover
         <div class="article-cover-pattern" aria-hidden="true"></div>
       </div>
       <div class="article-cover-copy">
-        <p class="article-cover-kicker">{category}</p>
+        {category && <p class="article-cover-kicker">{category}</p>}
         <h1>{title}</h1>
         {deck && <p class="article-cover-deck">{deck}</p>}
         <p class="article-cover-updated">

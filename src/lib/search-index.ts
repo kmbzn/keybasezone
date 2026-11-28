@@ -1,9 +1,10 @@
 import { sidebar } from '../data/sidebar';
 
-// The navigation is the source of truth for articles eligible for search.
+// Include the main navigation and the standalone introduction linked from home.
 export const searchablePaths = new Set([
   '/',
   '/contents',
+  '/mindscape',
   ...sidebar.flatMap((section) => section.entries.map((entry) => entry.path)),
 ]);
 

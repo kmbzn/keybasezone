@@ -9,7 +9,6 @@ const articleMarkdown = import.meta.glob<string>('../content/**/*.md', { eager: 
 const sections: SidebarSection[] = [
   {
     entries: [
-      { path: "/mindscape" },
       { path: "/musics" },
     ],
   },
