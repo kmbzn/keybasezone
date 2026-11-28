@@ -15,8 +15,8 @@ const sections: SidebarSection[] = [
       { path: "/projects/winemoji" },
       { path: "/projects/dunggeunmo" },
       { path: "/projects/ubuntu_thumbnails" },
-      { path: "/projects/clipboard_image_kakaotalk_ubuntu" },
-      { path: "/projects/wine_without_explorer" },
+      { path: "/projects/kakao-clipboard" },
+      { path: "/projects/wine-explorer" },
       { path: "/projects/no_animation" },
     ],
   },
@@ -38,7 +38,7 @@ const sections: SidebarSection[] = [
     label: "Wellness",
     entries: [
       { path: "/wellness/psyllium-husk" },
-      { path: "/wellness/extra-virgin-olive-oil" },
+      { path: "/wellness/olive-oil" },
       { path: "/wellness/nasal-irrigation" },
       { path: "/wellness/ht08" },
       { path: "/wellness/melatonin" },
@@ -49,7 +49,7 @@ const sections: SidebarSection[] = [
   {
     label: "Humanities",
     entries: [
-      { path: "/humanities/nobel-prize-2026" },
+      { path: "/humanities/nobel-2026" },
       { path: "/humanities/nordvik" },
       { path: "/humanities/north-sentinel-island" },
       { path: "/humanities/rongorongo" },
@@ -60,7 +60,7 @@ const sections: SidebarSection[] = [
     label: "Design",
     entries: [
       { path: "/design/liquid-glass" },
-      { path: "/design/google-icon-redesign-2026" },
+      { path: "/design/google-redesign" },
       { path: "/design/gerald-genta" },
       { path: "/design/bauhaus" },
     ],
@@ -82,7 +82,7 @@ const sections: SidebarSection[] = [
       { path: "/finance/hyundai-card-zero" },
       { path: "/finance/shinhan-card-cheum" },
       { path: "/finance/sp500-etf" },
-      { path: "/finance/parking-account-cma" },
+      { path: "/finance/parking-cma" },
       { path: "/finance/berkshire-hathaway" },
       { path: "/finance/bitcoin" },
     ],
