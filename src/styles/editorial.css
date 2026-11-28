@@ -164,7 +164,7 @@ a{color:inherit}
 .mindscape-preview{position:relative;z-index:1;width:100%;min-height:520px;margin:0;display:grid;grid-template-columns:1fr 1fr;background:#22241f;color:#f8f7f1;overflow:hidden}
 .mindscape-art{position:relative;display:flex;align-items:center;justify-content:center;padding:60px;overflow:hidden;background:#e8e6df;will-change:clip-path}
 .mindscape-art img{position:relative;z-index:1;width:min(66%,340px);height:auto;will-change:transform}
-.mindscape-copy{padding:72px clamp(36px,7vw,100px);align-self:center}
+.mindscape-copy{container-type:inline-size;padding:72px clamp(36px,7vw,100px);align-self:center}
 .mindscape-copy h2{font-weight:400;line-height:1.08;letter-spacing:0;margin:0 0 22px}
 .mindscape-copy h2 strong{font-weight:750}
 .mindscape-copy>p{max-width:460px;color:#d2d1c9;font-size:var(--minimum-text-size);line-height:1.85;margin:0 0 28px}
@@ -174,8 +174,8 @@ a{color:inherit}
 /* Brand Philosophy (Pinned Scrollytelling + Sticky Stacking Colors) */
 .brand-philosophy{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:0;background:#f8f7f2;border-top:1px solid var(--line)}
 .brand-philosophy-intro{container-type:inline-size}
-.brand-philosophy-sticky{padding:clamp(2rem,9svh,6rem) clamp(1rem,8cqi,5rem)}
-.brand-philosophy h2{margin:0;color:#272923;overflow-wrap:anywhere;font-weight:400;line-height:1.12;letter-spacing:0}
+.brand-philosophy-sticky{container-type:inline-size;padding:clamp(2rem,9svh,6rem) min(16%,clamp(1rem,8cqi,5rem))}
+.brand-philosophy h2{--heading-fit-size:10cqi;margin:0;color:#272923;font-weight:400;line-height:1.12;letter-spacing:0}
 .brand-philosophy h2 strong{font-weight:750}
 .brand-philosophy-sticky>p{max-width:37rem;overflow-wrap:anywhere;margin:24px 0 0;color:#5e6059;font-size:var(--minimum-text-size);line-height:1.85}
 .brand-color-list{position:relative;container-type:inline-size}
@@ -193,6 +193,7 @@ a{color:inherit}
 .brand-color-copy h3+p{max-width:38ch;font-size:clamp(max(var(--minimum-text-size),16px),1.35vw,20px);line-height:1.65}
 
 .home-main .home-heading{font-size:clamp(35px,calc(18.4px + 5.45vw),88px);letter-spacing:-.015em;overflow-wrap:anywhere}
+.home-main .home-heading.home-heading-fit{font-size:min(88px,var(--heading-fit-size,13cqi));white-space:nowrap;overflow-wrap:normal}
 
 .button-outline{gap:20px;padding:15px 22px;border:1px solid #fff;border-radius:var(--radius);background:transparent;color:#fff;text-decoration:none}
 .button-outline:is(:hover,:focus-visible){background:#fff;color:#111}
@@ -388,7 +389,7 @@ html[data-scroll-ready="1"] .brand-color-temper{
   }
   .mindscape-art{min-height:0;padding:clamp(.5rem,4dvh,1.75rem)}
   .mindscape-art img{width:min(58%,240px);max-height:100%;object-fit:contain}
-  .mindscape-copy{max-height:100%;overflow:auto;padding:clamp(.75rem,4dvh,2.75rem) 24px;overflow-wrap:anywhere}
+  .mindscape-copy{max-height:100%;overflow:auto;padding:clamp(.75rem,4dvh,2.75rem) min(24px,7vw);overflow-wrap:anywhere}
   .mindscape-copy h2{margin-bottom:clamp(.5rem,2dvh,1.375rem)}
   .mindscape-copy>p{margin-bottom:clamp(.75rem,2.5dvh,1.75rem)}
   .mindscape-copy .button-outline{display:flex;width:fit-content;margin-inline:auto}
