@@ -8,7 +8,13 @@ const absoluteOgImage = new URL(ogImage, siteUrl).href;
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 const rssUrl = new URL('/rss.xml', siteUrl).href;
 ---
-<!doctype html><html lang="ko-KR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><link rel="canonical" href={canonicalUrl} /><link rel="alternate" type="application/rss+xml" title="KeyBaseZone RSS Feed" href={rssUrl} />{!isSearchablePath(Astro.url.pathname) && <meta name="robots" content="noindex" />}<meta name="description" content={description} /><meta name="theme-color" content="#f7f6f2" /><meta property="og:type" content="website" /><meta property="og:site_name" content="KeyBaseZone" /><meta property="og:title" content={ogTitle} /><meta property="og:description" content={ogDescription} /><meta property="og:url" content={canonicalUrl} /><meta property="og:image" content={absoluteOgImage} /><meta property="og:image:alt" content="KeyBaseZone" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={ogTitle} /><meta name="twitter:description" content={ogDescription} /><meta name="twitter:image" content={absoluteOgImage} /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" /><link rel="icon" type="image/x-icon" href="/images/favicon.ico" /><title>{title}</title></head><body><slot /><script>
+<!doctype html><html lang="ko-KR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" />
+<script is:inline>
+  if (window.matchMedia('(pointer: coarse)').matches) {
+    document.documentElement.style.setProperty('--initial-viewport-height', `${window.innerHeight}px`);
+  }
+</script>
+<link rel="canonical" href={canonicalUrl} /><link rel="alternate" type="application/rss+xml" title="KeyBaseZone RSS Feed" href={rssUrl} />{!isSearchablePath(Astro.url.pathname) && <meta name="robots" content="noindex" />}<meta name="description" content={description} /><meta name="theme-color" content="#f7f6f2" /><meta property="og:type" content="website" /><meta property="og:site_name" content="KeyBaseZone" /><meta property="og:title" content={ogTitle} /><meta property="og:description" content={ogDescription} /><meta property="og:url" content={canonicalUrl} /><meta property="og:image" content={absoluteOgImage} /><meta property="og:image:alt" content="KeyBaseZone" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={ogTitle} /><meta name="twitter:description" content={ogDescription} /><meta name="twitter:image" content={absoluteOgImage} /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" /><link rel="icon" type="image/x-icon" href="/images/favicon.ico" /><title>{title}</title></head><body><slot /><script>
   (() => {
     const scenes = [...document.querySelectorAll<HTMLElement>('[data-scroll-scene]')];
     const mindscape = document.querySelector<HTMLElement>('[data-scroll-scene="mindscape"]');
@@ -18,7 +24,7 @@ const rssUrl = new URL('/rss.xml', siteUrl).href;
     const popCache = new WeakMap<HTMLElement, number>();
     const isTouchViewport = window.matchMedia('(pointer: coarse)').matches;
     let lastWidth = window.innerWidth;
-    let stableVh = window.innerHeight || 1;
+    const initialViewportHeight = parseFloat(document.documentElement.style.getPropertyValue('--initial-viewport-height'));
     let sceneRaf = 0;
 
     const popMeta = pops.map((el) => ({
@@ -38,7 +44,7 @@ const rssUrl = new URL('/rss.xml', siteUrl).href;
 
     const updateScenes = () => {
       sceneRaf = 0;
-      const vh = isTouchViewport ? stableVh : (window.innerHeight || 1);
+      const vh = initialViewportHeight || window.innerHeight || 1;
       const scrollBottomGap = document.documentElement.scrollHeight - (window.scrollY + vh);
       const bottomBoost = scrollBottomGap < 180 ? clamp(1 - scrollBottomGap / 180) : 0;
 
@@ -118,7 +124,6 @@ const rssUrl = new URL('/rss.xml', siteUrl).href;
       const nextWidth = window.innerWidth;
       if (isTouchViewport && nextWidth === lastWidth) return;
       lastWidth = nextWidth;
-      stableVh = window.innerHeight || 1;
       refreshPopMeta();
       scheduleScenes();
     };
