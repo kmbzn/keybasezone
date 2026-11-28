@@ -23,8 +23,12 @@ a{color:inherit}
 /* Masthead */
 .site-header{position:absolute;top:0;left:0;z-index:30;width:100%;height:var(--site-header-height);padding:0 max(clamp(24px,2.5vw,36px),calc((100% - 1440px)/2));margin:0;background:rgb(255 255 255 / .85);border-bottom:1px solid rgb(0 0 0 / .08);contain:layout style paint}
 .site-header .brand img{width:auto;height:30px}
-.site-header .header-social a{min-height:40px;font-size:13px}
-.site-header .header-social img{width:16px;height:16px}
+.site-header .header-social a{min-height:40px;font-size:13px;color:rgb(24 25 22 / .68);transition:color .25s cubic-bezier(.4,0,.2,1)}
+.site-header .header-social a:is(:hover,:focus-visible){color:#000}
+.site-header .header-social img{width:16px;height:16px;opacity:.75;transition:opacity .25s cubic-bezier(.4,0,.2,1)}
+.site-header .header-social a:is(:hover,:focus-visible) img{opacity:1}
+.site-header .header-social .header-social-arrow{transition:transform .25s cubic-bezier(.4,0,.2,1)}
+.site-header .header-social a:is(:hover,:focus-visible) .header-social-arrow{transform:translate(1.5px,-1.5px)}
 .site-header nav{gap:clamp(13px,1.65vw,27px);margin-right:clamp(20px,2.6vw,35px);color:#34352f;font-size:var(--minimum-text-size);font-weight:600;letter-spacing:0}
 .site-header nav a{text-decoration:none;transition:color .18s ease}
 .site-header nav a:hover{color:var(--accent)}
