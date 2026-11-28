@@ -1,6 +1,6 @@
 ---
 cover: "/images/article-covers/wellness-psyllium-husk.webp"
-description: '차전자피의 식이섬유 특성부터 섭취 방법까지, 충분한 수분 섭취 등 알아둘 점을 정리합니다.'
+description: '차전자피의 식이섬유 특성부터 섭취 방법까지, 충분한 수분 섭취 등 알아둘 점'
 ---
 
 # 차전자피 (Psyllium Husk)
