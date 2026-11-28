@@ -5,7 +5,7 @@ import Sidebar from '../components/Sidebar.astro';
 import Footer from '../components/Footer.astro';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { getArticleCover, getDominantCoverHue } from '../lib/article-cover.mjs';
+import { getArticleCover, getCoverColors } from '../lib/article-cover.mjs';
 import { getArticleTitle } from '../lib/article-title.mjs';
 import { getContentLastModifiedDate, getContentLastModifiedTimestamps, getContentPublicationDate, getContentPublicationDates } from '../lib/content-dates.mjs';
 
@@ -20,17 +20,17 @@ export async function getStaticPaths() {
       const markdown = readFileSync(path.join(process.cwd(), 'src/content', slug + '.md'), 'utf8');
       const title = getArticleTitle(slug, markdown, module.frontmatter?.title);
       const cover = getArticleCover(slug, markdown, module.frontmatter);
-      const coverHue = await getDominantCoverHue(cover.coverImage, cover.coverHue);
-      return { params: { slug }, props: { Content: module.default, title, publishedAt: getContentPublicationDate(publicationDates, slug) || module.frontmatter?.published || '', updatedAt: getContentLastModifiedDate(lastModifiedTimestamps, slug), ...cover, coverHue } };
+      const coverColors = await getCoverColors(cover.coverImage, cover.coverHue);
+      return { params: { slug }, props: { Content: module.default, title, publishedAt: getContentPublicationDate(publicationDates, slug) || module.frontmatter?.published || '', updatedAt: getContentLastModifiedDate(lastModifiedTimestamps, slug), ...cover, ...coverColors } };
     }));
 }
 
-const { Content, title, category, coverHue, coverPattern, coverImage, deck, publishedAt, updatedAt } = Astro.props;
+const { Content, title, category, coverHue, coverSaturation, coverPattern, coverImage, deck, publishedAt, updatedAt } = Astro.props;
 ---
 <Layout title={title + ' — KeyBaseZone'} description={deck || title} ogTitle={title} ogDescription="KeyBaseZone" ogImage={coverImage || '/images/bg.png'}>
   <Header />
   <div class="article-cover-runway">
-    <header class:list={['article-cover', 'article-pattern-' + coverPattern]} style={'--cover-hue:' + coverHue} data-scroll-scene="article-cover">
+    <header class:list={['article-cover', 'article-pattern-' + coverPattern]} style={`--cover-hue:${coverHue};--cover-saturation:${coverSaturation}%`} data-scroll-scene="article-cover">
       <div class:list={['article-cover-visual', coverImage ? 'has-image' : 'pattern-only']}>
         {coverImage && <img src={coverImage} alt="" fetchpriority="high" />}
         <div class="article-cover-pattern" aria-hidden="true"></div>

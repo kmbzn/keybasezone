@@ -3,10 +3,10 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const categoryLabels = {
-  a: 'STUDY NOTES', ai: 'ARTIFICIAL INTELLIGENCE', brands: 'BRANDS', cs: 'COMPUTER SCIENCE',
-  db: 'DATABASES', design: 'DESIGN', ds: 'DATA SCIENCE', finance: 'FINANCE', humanities: 'HUMANITIES',
-  mp: 'MICROPROCESSORS', os: 'TECH & SYSTEMS', pl: 'PROGRAMMING LANGUAGES', products: 'PRODUCTS',
-  rc: 'RESEARCH', se: 'SOFTWARE ENGINEERING', wellness: 'WELLNESS',
+  a: 'Study notes', ai: 'AI', brands: 'Brands', cs: 'Computer science',
+  db: 'Databases', design: 'Design', ds: 'Data science', finance: 'Finance', humanities: 'Humanities',
+  mp: 'Microprocessors', os: 'Tech & systems', pl: 'Programming languages', products: 'Products',
+  rc: 'Research', se: 'Software engineering', wellness: 'Wellness',
 };
 
 function getCoverImage(cover) {
@@ -18,21 +18,22 @@ function getCoverImage(cover) {
   return existsSync(path.join(process.cwd(), 'public', localPath.slice(1))) ? image : '';
 }
 
-export async function getDominantCoverHue(coverImage, fallbackHue) {
+export async function getCoverColors(coverImage, fallbackHue) {
+  const fallback = { coverHue: fallbackHue, coverSaturation: 40 };
   try {
     let imageSource;
     if (coverImage?.startsWith('/') && !coverImage.startsWith('//')) {
       const publicRoot = path.resolve(process.cwd(), 'public');
       const localPath = coverImage.split(/[?#]/)[0].slice(1);
       const imagePath = path.resolve(publicRoot, localPath);
-      if (!imagePath.startsWith(publicRoot + path.sep)) return fallbackHue;
+      if (!imagePath.startsWith(publicRoot + path.sep)) return fallback;
       imageSource = imagePath;
     } else if (/^https?:\/\//i.test(coverImage ?? '')) {
       const response = await fetch(coverImage, { signal: AbortSignal.timeout(4000) });
-      if (!response.ok) return fallbackHue;
+      if (!response.ok) return fallback;
       imageSource = Buffer.from(await response.arrayBuffer());
     } else {
-      return fallbackHue;
+      return fallback;
     }
 
     const { data, info } = await sharp(imageSource)
@@ -45,6 +46,8 @@ export async function getDominantCoverHue(coverImage, fallbackHue) {
     const hueBinSize = 360 / hueBinCount;
     const hueWeights = new Array(hueBinCount).fill(0);
     const coloredPixels = [];
+    let visibleWeight = 0;
+    let chromaSum = 0;
     for (let index = 0; index < data.length; index += info.channels) {
       const alpha = data[index + 3] / 255;
       if (alpha < 0.1) continue;
@@ -55,6 +58,8 @@ export async function getDominantCoverHue(coverImage, fallbackHue) {
       const max = Math.max(red, green, blue);
       const min = Math.min(red, green, blue);
       const delta = max - min;
+      visibleWeight += alpha;
+      chromaSum += delta * alpha;
       if (delta < 0.08) continue;
 
       let hue;
@@ -67,7 +72,8 @@ export async function getDominantCoverHue(coverImage, fallbackHue) {
       hueWeights[Math.floor(hue / hueBinSize) % hueBinCount] += weight;
       coloredPixels.push({ hue, weight });
     }
-    if (!coloredPixels.length) return fallbackHue;
+    const coverSaturation = visibleWeight ? Math.min(40, Math.round(100 * chromaSum / visibleWeight)) : 0;
+    if (!coloredPixels.length) return { coverHue: fallbackHue, coverSaturation: 0 };
 
     let dominantBin = 0;
     let dominantWeight = -1;
@@ -92,10 +98,10 @@ export async function getDominantCoverHue(coverImage, fallbackHue) {
       sin += Math.sin(radians) * weight;
       cos += Math.cos(radians) * weight;
     }
-    if (sin === 0 && cos === 0) return Math.round(dominantHue) % 360;
-    return Math.round((Math.atan2(sin, cos) * 180 / Math.PI + 360) % 360);
+    const hue = sin === 0 && cos === 0 ? dominantHue : Math.atan2(sin, cos) * 180 / Math.PI + 360;
+    return { coverHue: Math.round(hue) % 360, coverSaturation };
   } catch {
-    return fallbackHue;
+    return fallback;
   }
 }
 
@@ -104,7 +110,7 @@ export function getArticleCover(slug, markdown, frontmatter = {}) {
   const coverHue = [...slug].reduce((hue, char) => (hue * 31 + char.charCodeAt(0)) % 360, 17);
   const coverPattern = [...slug].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 6;
   return {
-    category: categoryLabels[categoryKey] ?? categoryKey.toUpperCase(),
+    category: categoryLabels[categoryKey] ?? categoryKey.charAt(0).toUpperCase() + categoryKey.slice(1),
     coverHue,
     coverPattern,
     coverImage: getCoverImage(frontmatter.cover),
