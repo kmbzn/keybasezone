@@ -42,7 +42,10 @@ a{color:inherit}
 .hero h1 .flame-highlight{color:#ff8d68}
 .hero-description{max-width:530px;margin:26px 0 30px;color:#f4f0e9;font-size:18px;line-height:1.85}
 .hero-actions{margin-left:0}
-.hero-image::after{background:linear-gradient(90deg,#111411d9 0%,#11141188 40.5%,#11141112 53.5%,transparent 76%),linear-gradient(0deg,#111411b5 0%,transparent 48%)}
+.hero-image::after{
+  --hero-shadow-edge:clamp(20%,calc(max(36px,(100% - 1440px)/2) + 18rem),32%);
+  background:linear-gradient(90deg,#111411d9 0%,#11141188 var(--hero-shadow-edge),transparent calc(var(--hero-shadow-edge) + 20%)),linear-gradient(0deg,#111411b5 0%,transparent 48%);
+}
 
 /* Home content below the hero */
 .hero-curtain-layer{position:relative;z-index:2;background:var(--paper)}
