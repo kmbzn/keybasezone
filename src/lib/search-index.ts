@@ -1,10 +1,11 @@
 import { sidebar } from '../data/sidebar';
 
-// Include the main navigation and the standalone introduction linked from home.
+// Include the main navigation and standalone pages.
 export const searchablePaths = new Set([
   '/',
   '/contents',
   '/mindscape',
+  '/musics',
   ...sidebar.flatMap((section) => section.entries.map((entry) => entry.path)),
 ]);
 
