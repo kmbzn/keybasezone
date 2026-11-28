@@ -21,7 +21,7 @@ button,input,textarea,select{font-family:inherit;letter-spacing:0}
 a{color:inherit}
 
 /* Masthead */
-.site-header{position:sticky;top:0;z-index:30;width:100%;height:var(--site-header-height);padding:0 max(clamp(24px,2.5vw,36px),calc((100% - 1440px)/2));margin:0;background:rgb(247 246 242 / .78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgb(24 25 22 / .08)}
+.site-header{position:absolute;top:0;left:0;z-index:30;width:100%;height:var(--site-header-height);padding:0 max(clamp(24px,2.5vw,36px),calc((100% - 1440px)/2));margin:0;background:rgb(255 255 255 / .85);border-bottom:1px solid rgb(0 0 0 / .08);contain:layout style paint}
 .site-header .brand img{width:auto;height:30px}
 .site-header .header-social a{min-height:40px;font-size:13px}
 .site-header .header-social img{width:16px;height:16px}
@@ -43,9 +43,9 @@ a{color:inherit}
 .home-main{position:relative;overflow-x:clip}
 
 /* Lead story (Hero) */
-.hero,.contents-hero{min-height:calc(var(--scene-height) - var(--site-header-height))}
-.hero{width:100%;padding:70px max(36px,calc((100% - 1440px)/2)) 82px;align-items:flex-end;background:#111411}
-.hero-copy{width:100%;max-width:1440px}
+.hero,.contents-hero{min-height:var(--scene-height)}
+.hero{width:100%;padding:70px clamp(24px,3vw,40px) 82px;align-items:flex-end;background:#111411}
+.hero-copy{width:min(1320px,100%);max-width:1320px;margin:0 auto}
 .hero h1{max-width:1120px;font-weight:400;line-height:1.06;letter-spacing:0}
 .hero h1 strong{font-weight:750}
 .hero h1 .temper-highlight{color:#0ba4a8}
@@ -384,6 +384,7 @@ html[data-scroll-ready="1"] .brand-color-temper{
   }
 }
 @media(width < 769px){
+  .home-main,.contents-page,.article-cover-runway,.article-reading{--scene-height:100dvh}
   .mindscape-runway .mindscape-preview{
     height:100dvh;
     min-height:0;
@@ -401,12 +402,12 @@ html[data-scroll-ready="1"] .brand-color-temper{
   .header-github{display:inline-flex}
   .home-lead{
     display:grid;
-    min-height:calc(var(--scene-height) - var(--site-header-height));
+    min-height:var(--scene-height);
     grid-template-rows:1fr auto;
   }
   .home-lead .hero{
     min-height:0;
-    padding:clamp(16px,8svh,54px) 22px clamp(16px,9.5svh,64px);
+    padding:clamp(16px,8svh,54px) 20px clamp(16px,9.5svh,64px);
   }
   .hero h1{line-height:1.08}
   .hero-description{font-size:var(--minimum-text-size)}
