@@ -95,6 +95,8 @@ const sections: SidebarSection[] = [
   {
     label: "Products",
     entries: [
+      { path: "/products/tweek" },
+      { path: "/products/simplenote" },
       { path: "/products/tesla-roadster" },
       { path: "/products/audio-interface" },
       { path: "/products/pinta" },
