@@ -235,11 +235,13 @@ a{color:inherit}
 /* Reading pages */
 .docs-layout{width:min(1500px,100%);grid-template-columns:clamp(170px,17vw,220px) minmax(0,1fr);gap:clamp(32px,6vw,88px);padding:42px clamp(28px,4vw,44px) 120px}
 .sidebar{color:#5d5f58;font-size:var(--minimum-text-size)}
-.sidebar-desktop{top:24px;padding-right:16px}
+.sidebar-desktop{top:24px;padding-right:16px;font-size:15px}
 .sidebar-section{margin:16px 0}
 .sidebar-section summary,.sidebar-fixed h2{padding:9px 10px;border-top:1px solid var(--line);font-size:var(--minimum-text-size);font-weight:750;letter-spacing:0;color:#777970}
 .sidebar-fixed h2{margin:0}
 .sidebar a{padding:7px 10px;border-left:2px solid transparent;color:#696b63;line-height:1.5}
+.sidebar-desktop .sidebar-section summary,.sidebar-desktop .sidebar-fixed h2{font-size:inherit}
+.sidebar-desktop a{padding-inline:8px}
 .sidebar a.active{border-left-color:var(--accent);color:var(--ink);font-weight:700}
 .sidebar a:hover{color:var(--accent)}
 .markdown-content{max-width:1020px;font-size:var(--minimum-text-size);line-height:1.9;color:#30312c}

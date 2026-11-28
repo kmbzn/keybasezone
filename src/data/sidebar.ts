@@ -18,12 +18,12 @@ const sections: SidebarSection[] = [
     collapsible: false,
     entries: [
       { path: "/projects/adb-mono-screen" },
-      { path: "/os/winemoji" },
-      { path: "/os/dunggeunmo" },
-      { path: "/os/ubuntu_thumbnails" },
-      { path: "/os/clipboard_image_kakaotalk_ubuntu" },
-      { path: "/os/wine_without_explorer" },
-      { path: "/os/no_animation" },
+      { path: "/projects/winemoji" },
+      { path: "/projects/dunggeunmo" },
+      { path: "/projects/ubuntu_thumbnails" },
+      { path: "/projects/clipboard_image_kakaotalk_ubuntu" },
+      { path: "/projects/wine_without_explorer" },
+      { path: "/projects/no_animation" },
     ],
   },
   {

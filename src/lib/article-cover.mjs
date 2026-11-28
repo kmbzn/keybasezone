@@ -5,7 +5,7 @@ import sharp from 'sharp';
 const categoryLabels = {
   a: 'Study notes', ai: 'AI', brands: 'Brands', cs: 'Computer science',
   db: 'Databases', design: 'Design', ds: 'Data science', finance: 'Finance', humanities: 'Humanities',
-  mp: 'Microprocessors', os: 'Projects', pl: 'Programming languages', products: 'Products', projects: 'Projects',
+  mp: 'Microprocessors', pl: 'Programming languages', products: 'Products', projects: 'Projects',
   rc: 'Research', se: 'Software engineering', wellness: 'Wellness',
 };
 

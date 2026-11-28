@@ -11,6 +11,12 @@ export default defineConfig({
   base: '/',
   trailingSlash: 'ignore',
   redirects: {
+    '/os/clipboard_image_kakaotalk_ubuntu': { destination: '/projects/clipboard_image_kakaotalk_ubuntu', status: 301 },
+    '/os/dunggeunmo': { destination: '/projects/dunggeunmo', status: 301 },
+    '/os/no_animation': { destination: '/projects/no_animation', status: 301 },
+    '/os/ubuntu_thumbnails': { destination: '/projects/ubuntu_thumbnails', status: 301 },
+    '/os/wine_without_explorer': { destination: '/projects/wine_without_explorer', status: 301 },
+    '/os/winemoji': { destination: '/projects/winemoji', status: 301 },
     '/wellness/adb-mono-screen': { destination: '/projects/adb-mono-screen', status: 301 },
   },
   markdown: {
