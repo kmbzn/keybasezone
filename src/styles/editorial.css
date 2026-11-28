@@ -320,6 +320,7 @@ html[data-scroll-ready="1"] [data-scroll-pop]{
     clip-path:inset(calc((1 - var(--enter,1)) * 10%) 0 0 0 round var(--radius));
   }
   html[data-scroll-ready="1"] [data-scroll-scene="journal"] .journal-image img{
+    transition:none;
     transform:translate3d(0,calc((var(--through,.5) - .5) * -7%),0) scale(1.07);
   }
   html[data-scroll-ready="1"] [data-scroll-scene="journal"] .journal-card:hover .journal-image img{
