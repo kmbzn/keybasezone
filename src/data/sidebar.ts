@@ -65,6 +65,7 @@ const sections: SidebarSection[] = [
   {
     label: "Design",
     entries: [
+      { path: "/design/liquid-glass" },
       { path: "/design/google-icon-redesign-2026" },
       { path: "/design/gerald-genta" },
       { path: "/design/bauhaus" },

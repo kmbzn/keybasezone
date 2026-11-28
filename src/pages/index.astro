@@ -27,7 +27,7 @@ const featuredStories = articleSections.flatMap((section) => section.entries.map
   return {
     category: section.label,
     entry,
-    image: cover.coverImage,
+    image: module?.frontmatter?.listCover ?? cover.coverImage,
     deck: cover.deck,
     title: getArticleTitle(slug, markdown, module?.frontmatter?.title),
     publishedAt: publicationTimestamp.slice(0, 10),
