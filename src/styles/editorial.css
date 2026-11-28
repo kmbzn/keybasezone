@@ -40,7 +40,7 @@ a{color:inherit}
 .hero h1 .temper-highlight{color:#0ba4a8}
 .hero h1 .hero-highlight-white{color:#fff}
 .hero h1 .flame-highlight{color:#ff8d68}
-.hero-description{max-width:530px;margin:26px 0 30px;color:#f4f0e9;font-size:15px;line-height:1.85}
+.hero-description{max-width:530px;margin:26px 0 30px;color:#f4f0e9;font-size:18px;line-height:1.85}
 .hero-actions{margin-left:0}
 .hero .button-outline,.mindscape-copy .button-outline{min-height:50px;padding:0 20px;gap:32px;border:1px solid #fff;border-radius:var(--radius);background:#fff;color:#181916;font-size:13px;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
 .hero .button-outline:hover,.mindscape-copy .button-outline:hover{background:transparent;color:#fff}
@@ -68,7 +68,7 @@ a{color:inherit}
 .market-change-up{color:#c34732}
 .market-change-down{color:#3977a8}
 .market-change-flat{color:#777970}
-.market-glance-status{position:absolute;right:0;bottom:1px;margin:0;color:#898a82;font-size:9px}
+.market-glance-status{position:absolute;right:0;bottom:1px;margin:0;color:#898a82;font-size:12px}
 
 /* Editorial story cards (card layout preserved for posts, flat & 4px radius) */
 .journal-section{width:min(1320px,calc(100% - 80px));margin:0 auto;padding:104px 0 112px;border-bottom:1px solid var(--line)}
@@ -85,16 +85,16 @@ a{color:inherit}
 .journal-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .journal-image::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(180deg,transparent,#090a0bd9);pointer-events:none}
 .journal-pattern{position:absolute;inset:0;background:#d8d5cc}
-.journal-category{position:absolute;z-index:2;top:16px;left:16px;padding:5px 9px;border-radius:var(--radius);background:#181916cc;color:#fff;font-size:11px;font-weight:650;letter-spacing:0}
+.journal-category{position:absolute;z-index:2;top:16px;left:16px;padding:5px 9px;border-radius:var(--radius);background:#181916cc;color:#fff;font-size:12px;font-weight:650;letter-spacing:0}
 .journal-image-arrow{position:absolute;z-index:2;top:14px;right:14px;display:grid;width:32px;height:32px;place-items:center;border-radius:var(--radius);background:#ffffffe6;color:var(--ink);font-size:16px;transition:background .2s,color .2s}
 .journal-card:hover .journal-image-arrow{background:var(--ink);color:#fff}
 .journal-card-overlay{position:absolute;z-index:1;right:18px;bottom:17px;left:18px;color:#fff}
-.journal-card-meta{display:flex;justify-content:space-between;gap:8px;margin:0 0 7px;color:#ffffffd6;font-size:11px;font-weight:550;letter-spacing:0}
+.journal-card-meta{display:flex;justify-content:space-between;gap:8px;margin:0 0 7px;color:#ffffffd6;font-size:12px;font-weight:550;letter-spacing:0}
 .journal-card-meta span{white-space:nowrap}
 .journal-card-overlay h3{margin:0;max-width:38ch;color:#fff;font-size:clamp(17px,1.7vw,24px);line-height:1.25;letter-spacing:0;font-weight:680;text-wrap:balance}
 .journal-card:first-child .journal-card-overlay h3{font-size:clamp(24px,2.6vw,36px)}
 .journal-card:first-child .journal-card-overlay>p{font-size:clamp(12px,1.05vw,14px)}
-.journal-card-overlay>p{display:-webkit-box;max-width:52ch;margin:7px 0 0;overflow:hidden;color:#ffffffd9;font-size:clamp(11px,.92vw,13px);line-height:1.55;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.journal-card-overlay>p{display:-webkit-box;max-width:52ch;margin:7px 0 0;overflow:hidden;color:#ffffffd9;font-size:clamp(12px,.92vw,13px);line-height:1.55;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 
 /* Profile (edge-to-edge pinned portrait + divider-led stats) */
 .intro{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0;align-items:stretch;padding:0;background:#eeede7;border-top:0;overflow:clip}
@@ -112,7 +112,7 @@ a{color:inherit}
 .github-contributions,.solvedac-stats{min-width:0;max-width:680px;margin-top:0;padding-top:20px;border-top:1px solid var(--line)}
 .github-contributions-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
 .github-contributions-heading h2{max-width:none;margin:0;color:#5d5f58;font-size:13px;font-weight:700;letter-spacing:0;white-space:nowrap}
-.github-contributions-heading>a{color:#777970;font-size:11px;text-decoration:none}
+.github-contributions-heading>a{color:#777970;font-size:12px;text-decoration:none}
 .github-contributions-heading>a:hover{color:var(--accent)}
 .github-contributions-chart{display:block;overflow-x:auto;padding:10px;border-radius:var(--radius);background:#f7f6f2}
 .github-contributions-chart img{display:block;width:100%;min-width:520px;height:auto}
@@ -163,17 +163,19 @@ a{color:inherit}
 .brand-philosophy-sticky>p{max-width:37rem;margin:24px 0 0;color:#5e6059;font-size:15px;line-height:1.85}
 .brand-color-list{position:relative;background:transparent}
 .brand-color-stage{display:flex;flex-direction:column;gap:0}
-.brand-color{position:relative;display:flex;min-height:420px;align-items:flex-end;padding:28px 32px 16px;background:#fc5419;color:#fff;overflow:hidden}
+.brand-color{position:relative;display:flex;min-height:420px;flex-direction:column;justify-content:space-between;gap:40px;padding:clamp(24px,3vw,48px);background:#fc5419;color:#171311;overflow:hidden}
 .brand-color-flame{z-index:1}
 .brand-color-temper{z-index:2;background:#0ba4a8}
-.brand-color-copy{display:flex;width:100%;flex-direction:column;align-items:flex-start;padding:48px 0 0}
-.brand-color-copy p{margin:0}
-.brand-color-name-en{margin:24px 0 -.1em -8px!important;color:#fff;font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:clamp(46px,7vw,108px);font-weight:400;line-height:.92;letter-spacing:0;white-space:nowrap;will-change:transform}
+.brand-color-label{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
+.brand-color-label p,.brand-color-copy p{margin:0}
+.brand-color-name-ko{font-size:clamp(17px,1.65vw,24px);font-weight:650}
+.brand-color-hex{font-size:clamp(20px,2.1vw,32px);font-weight:750;font-variant-numeric:tabular-nums}
+.brand-color-name-en{font-size:clamp(36px,5.8vw,96px);font-weight:400;line-height:1.02}
 .brand-color-name-en strong{font-weight:800}
-.brand-color-name-ko{margin:0 0 18px!important;color:#fff;font-size:13px;font-weight:650;letter-spacing:0}
-.brand-color-hex{position:absolute;top:24px;right:28px;color:#fff;font-size:clamp(18px,2vw,24px);font-weight:700;font-variant-numeric:tabular-nums}
-.brand-color-copy h3{margin:0 0 8px;color:#fff;font-size:22px;font-weight:700;letter-spacing:0}
-.brand-color-copy h3+p{max-width:39ch;color:#ffffffeb;font-size:14px;line-height:1.75}
+.brand-color-copy h3{margin:24px 0 8px;font-size:clamp(22px,2vw,30px);font-weight:700}
+.brand-color-copy h3+p{max-width:38ch;font-size:clamp(16px,1.35vw,20px);line-height:1.65}
+
+.home-main :is(.hero h1,.editorial-heading h2,.section-heading h2,.mindscape-copy h2,.brand-philosophy h2,.brand-color-name-en,.contact h2){letter-spacing:-.015em}
 
 /* Contact */
 .contact{position:relative;z-index:3;text-align:center;padding:116px 24px 124px;background:#111;color:#f3f1e9}
@@ -184,7 +186,7 @@ a{color:inherit}
 .contact>a span{margin:0;color:var(--accent)}
 
 /* Footer */
-.site-footer{position:relative;z-index:5;padding:42px max(40px,calc((100% - 1320px)/2)) 28px;border-top:1px solid var(--line);background:var(--paper);font-size:11px}
+.site-footer{position:relative;z-index:5;padding:42px max(40px,calc((100% - 1320px)/2)) 28px;border-top:1px solid var(--line);background:var(--paper);font-size:12px}
 .tech-footer{text-align:center}
 .tech-logos{width:100%;justify-content:center}
 .built-with{font-size:12px!important;letter-spacing:0}
@@ -238,8 +240,8 @@ a{color:inherit}
 .custom-container-title{color:var(--ink)}
 
 /* Full-bleed story covers */
-.article-cover{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;overflow:hidden;background:hsl(var(--cover-hue) 34% 28%);color:#fff}
-.article-cover-visual{position:relative;place-self:center;width:min(100%,calc(100svh - var(--site-header-height)));aspect-ratio:1;overflow:hidden}
+.article-cover{position:relative;z-index:1;display:grid;grid-template-columns:min(60%,calc(100svh - var(--site-header-height))) minmax(0,1fr);width:100%;overflow:hidden;background:hsl(var(--cover-hue) 40% 20%);color:#fff}
+.article-cover-visual{position:relative;align-self:start;width:100%;aspect-ratio:1;overflow:hidden;background:hsl(var(--cover-hue) 34% 28%)}
 .article-cover-visual>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.82) contrast(.98);will-change:transform}
 .article-cover-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#11100fb3,transparent 42%),linear-gradient(90deg,#100e1024,transparent 70%);pointer-events:none}
 .article-cover-pattern{position:absolute;inset:0;opacity:.75;pointer-events:none}
@@ -374,13 +376,6 @@ html[data-scroll-ready="1"] [data-scroll-pop]{
     clip-path:inset(0 0 0 calc((1 - var(--wipe)) * 100%));
     will-change:clip-path;
   }
-  html[data-scroll-ready="1"] .brand-philosophy[data-scroll-scene="brand"] .brand-color-temper .brand-color-copy{
-    transform:translate3d(calc((1 - var(--wipe)) * 32px),0,0);
-    will-change:transform;
-  }
-  html[data-scroll-ready="1"] .brand-color[data-scroll-scene] .brand-color-name-en{
-    transform:translate3d(calc((var(--through,.5) - .5) * -28px),0,0);
-  }
 
   /* 7. Contents Hero: Sticky Stacking + Parallax */
   .contents-hero[data-scroll-scene="contents-hero"]{
@@ -410,7 +405,7 @@ html[data-scroll-ready="1"] [data-scroll-pop]{
 /* Responsive Breakpoints */
 @media(max-width:1100px){
   .site-header{width:calc(100% - 48px)}
-  .site-header nav{gap:13px;margin-right:20px;font-size:11px}
+  .site-header nav{gap:13px;margin-right:20px;font-size:12px}
   .brand img{width:140px}
   .journal-section{width:calc(100% - 56px)}
   .docs-layout{grid-template-columns:190px minmax(0,1fr);gap:36px;padding-left:28px;padding-right:28px}
@@ -426,7 +421,7 @@ html[data-scroll-ready="1"] [data-scroll-pop]{
   .intro-details{gap:20px;padding:28px 20px}
   .github-contributions-heading{gap:6px}
   .github-contributions-heading h2{font-size:12px}
-  .github-contributions-heading>a{font-size:10px;white-space:nowrap}
+  .github-contributions-heading>a{font-size:12px;white-space:nowrap}
   .github-contributions-chart img,.solvedac-stats-card img{width:100%;min-width:0}
   .article-cover-copy{padding-inline:clamp(34px,5vw,60px)}
   .article-cover-copy h1{font-size:clamp(38px,5.6vw,60px)}
@@ -441,7 +436,7 @@ html[data-scroll-ready="1"] [data-scroll-pop]{
   .hero-actions{display:flex;width:100%;justify-content:center}
   .hero-actions>.button{margin-inline:auto}
   .hero h1{font-size:clamp(42px,10vw,68px);line-height:1.08}
-  .hero-description{font-size:14px}
+  .hero-description{font-size:16px}
   .journal-section{width:100%;padding:70px 0 76px}
   .editorial-heading{padding:0 20px;align-items:flex-end;margin-bottom:26px}
   .editorial-heading h2{font-size:40px}
@@ -450,9 +445,9 @@ html[data-scroll-ready="1"] [data-scroll-pop]{
   .journal-card:nth-child(n+6){display:none}
   .journal-image{height:auto;aspect-ratio:1}
   .journal-card-overlay{right:12px;bottom:12px;left:12px}
-  .journal-card-meta{margin:0 0 5px;font-size:10px}
+  .journal-card-meta{margin:0 0 5px;font-size:12px}
   .journal-card-overlay h3,.journal-card:first-child .journal-card-overlay h3{font-size:clamp(15px,3.2vw,19px)}
-  .journal-card-overlay>p{margin-top:5px;font-size:11px;-webkit-line-clamp:2}
+  .journal-card-overlay>p{margin-top:5px;font-size:12px;-webkit-line-clamp:2}
   .topics{padding:72px 20px 78px}
   .section-heading{display:block;margin-bottom:28px}
   .section-heading>p{margin:12px 0 0}
@@ -468,10 +463,8 @@ html[data-scroll-ready="1"] [data-scroll-pop]{
   .brand-philosophy{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
   .brand-philosophy-sticky{padding:56px 22px 44px}
   .brand-philosophy h2{max-width:12ch;font-size:clamp(34px,9vw,48px)}
-  .brand-color{min-height:260px;padding:22px 20px 12px}
-  .brand-color-hex{top:20px;right:20px}
-  .brand-color-copy h3{margin-top:14px;font-size:19px}
-  .brand-color-name-en{font-size:clamp(38px,13vw,56px);margin-left:-4px!important}
+  .brand-color{min-height:320px;padding:24px 22px 28px}
+  .brand-color-name-en{font-size:clamp(34px,9vw,60px)}
   .contact{padding:78px 20px 86px}
   .site-footer{padding:32px 22px 24px}
   .contents-hero{padding:48px 22px}
@@ -499,14 +492,14 @@ html[data-scroll-ready="1"] [data-scroll-pop]{
   .market-glance-page{gap:6px}
   .market-glance-rates{gap:3px}
   .market-glance-rates .market-glance-item{gap:0}
-  .market-glance-rates .market-glance-item span{font-size:10px;line-height:1.1}
+  .market-glance-rates .market-glance-item span{font-size:12px;line-height:1.1}
   .market-glance-rates .market-glance-item strong{font-size:13px;line-height:1.1}
   .market-glance-item{flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.1}
-  .market-glance-item span{max-width:100%;font-size:11px;line-height:1.1}
+  .market-glance-item span{max-width:100%;font-size:12px;line-height:1.1}
   .market-glance-item strong{font-size:14px;line-height:1.1}
-  .market-glance-item small{font-size:10px;line-height:1.1}
+  .market-glance-item small{font-size:12px;line-height:1.1}
   .market-glance-reading{gap:3px}
-  .market-glance-reading small{font-size:11px}
+  .market-glance-reading small{font-size:12px}
   .market-glance-status{right:14px}
   .intro{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:0;padding:0}
   .intro-visual{grid-column:1;grid-row:1;width:100%;height:auto;min-width:0;min-height:0}
@@ -516,17 +509,16 @@ html[data-scroll-ready="1"] [data-scroll-pop]{
   .intro-profile>p{font-size:16px;line-height:1.8}
   .profile-specs{margin-top:24px;font-size:13px;table-layout:fixed}
   .profile-specs th,.profile-specs td{padding:10px 0}
-  .profile-specs th{width:88px;font-size:11px}
+  .profile-specs th{width:88px;font-size:12px}
   .profile-specs td{font-size:12px;overflow-wrap:anywhere}
   .profile-stats{grid-template-columns:minmax(0,1fr);gap:20px}
   .github-contributions,.solvedac-stats{margin-top:0;padding-top:16px}
   .github-contributions-heading{align-items:flex-start;gap:4px;margin-bottom:10px}
-  .github-contributions-heading h2{font-size:11px}
-  .github-contributions-heading>a{font-size:10px;white-space:nowrap}
+  .github-contributions-heading h2{font-size:12px}
+  .github-contributions-heading>a{font-size:12px;white-space:nowrap}
   .github-contributions-chart{padding:6px}
   .github-contributions-chart img,.solvedac-stats-card img{width:100%;min-width:0}
   .article-cover{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
-  .article-cover-visual{width:min(100%,40svh)}
   .article-cover-copy{padding:34px 20px 30px}
   .article-cover-kicker{margin-bottom:18px;font-size:12px}
   .article-cover-copy h1{max-width:none;font-size:clamp(34px,9vw,54px)}
@@ -552,7 +544,7 @@ html[data-scroll-ready="1"] [data-scroll-pop]{
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .journal-image,.journal-image img,.journal-image-arrow,.topic,.contact>a,.hero-copy,.hero-image>img,.intro-visual img,.topic-icon img,.mindscape-art,.mindscape-art img,.brand-color-name-en,.contents-hero-image,.contents-hero-copy,.article-cover-visual>img{
+  .journal-image,.journal-image img,.journal-image-arrow,.topic,.contact>a,.hero-copy,.hero-image>img,.intro-visual img,.topic-icon img,.mindscape-art,.mindscape-art img,.contents-hero-image,.contents-hero-copy,.article-cover-visual>img{
     transition:none!important;
     transform:none!important;
     clip-path:none!important;

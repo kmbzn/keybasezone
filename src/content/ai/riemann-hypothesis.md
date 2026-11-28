@@ -1,5 +1,5 @@
 ---
-title: "리만 가설, AI가 167년 만에 풀었을까?"
+title: "리만 가설, AI가 167년 만에 풀었다"
 cover: "/images/article-covers/ai-riemann-hypothesis.webp"
 description: "Anthropic의 수학자와 Claude가 1,700만 줄의 코드로 리만 가설을 증명한 과정과 수학계의 반응을 정리한다."
 ---
