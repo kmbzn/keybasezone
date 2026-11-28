@@ -9,25 +9,26 @@ const sections = sidebar.filter((section) => section.label);
 <Layout title="Contents | KeyBaseZone">
   <Header />
   <main class="contents-page">
-    <section class="contents-hero">
+    <section class="contents-hero" data-scroll-scene="contents-hero">
       <img class="contents-hero-image" src={`${import.meta.env.BASE_URL}images/earth-orbit-global-network.png`} alt="" aria-hidden="true" />
       <div class="contents-hero-copy">
-        <p class="eyebrow">The KeyBaseZone archive <span>·</span> {String(sections.length).padStart(2, '0')} categories</p>
         <h1>Contents</h1>
-        <p class="contents-hero-description">전공 기술부터 생활의 발견까지, 배우고 기록한 이야기들.</p>
+        <p class="contents-hero-description">컴퓨터 과학부터 디자인과 일상까지, 분야별로 모은 기록.</p>
         <nav class="contents-jump" aria-label="카테고리 바로가기">{sections.map((section) => <a href={`#${section.label?.toLowerCase()}`}>{section.label}</a>)}</nav>
       </div>
     </section>
-    <section class="contents-grid" aria-label="콘텐츠 카테고리">
-      {sections.map((section, index) => (
-        <article class="content-category" id={section.label?.toLowerCase()} style={`--category-index:${index}`}>
-          <span>{String(index + 1).padStart(2, '0')}</span>
-          <h2>{section.label}</h2>
-          <ul>
-            {section.entries.map((entry) => <li><a href={entry.path}>{getSidebarEntryTitle(entry)}<b>↗</b></a></li>)}
-          </ul>
-        </article>
-      ))}
+    <section class="contents-grid-layer">
+      <div class="contents-grid" aria-label="콘텐츠 카테고리">
+        {sections.map((section, index) => (
+          <article class="content-category" id={section.label?.toLowerCase()} style={`--category-index:${index}`}>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <h2>{section.label}</h2>
+            <ul>
+              {section.entries.map((entry) => <li><a href={entry.path}>{getSidebarEntryTitle(entry)}<b>↗</b></a></li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
     </section>
   </main>
   <Footer />

@@ -7,4 +7,169 @@ const siteUrl = Astro.site ?? new URL('https://kmbzn.com');
 const absoluteOgImage = new URL(ogImage, siteUrl).href;
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 ---
-<!doctype html><html lang="ko-KR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><link rel="canonical" href={canonicalUrl} />{!isSearchablePath(Astro.url.pathname) && <meta name="robots" content="noindex" />}<meta name="description" content={description} /><meta name="theme-color" content="#f4f2ec" /><meta property="og:type" content="website" /><meta property="og:site_name" content="KeyBaseZone" /><meta property="og:title" content={ogTitle} /><meta property="og:description" content={ogDescription} /><meta property="og:url" content={canonicalUrl} /><meta property="og:image" content={absoluteOgImage} /><meta property="og:image:alt" content="KeyBaseZone" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={ogTitle} /><meta name="twitter:description" content={ogDescription} /><meta name="twitter:image" content={absoluteOgImage} /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" /><link rel="icon" type="image/x-icon" href="/images/favicon.ico" /><title>{title}</title></head><body><slot /></body></html>
+<!doctype html><html lang="ko-KR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><link rel="canonical" href={canonicalUrl} />{!isSearchablePath(Astro.url.pathname) && <meta name="robots" content="noindex" />}<meta name="description" content={description} /><meta name="theme-color" content="#f7f6f2" /><meta property="og:type" content="website" /><meta property="og:site_name" content="KeyBaseZone" /><meta property="og:title" content={ogTitle} /><meta property="og:description" content={ogDescription} /><meta property="og:url" content={canonicalUrl} /><meta property="og:image" content={absoluteOgImage} /><meta property="og:image:alt" content="KeyBaseZone" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={ogTitle} /><meta name="twitter:description" content={ogDescription} /><meta name="twitter:image" content={absoluteOgImage} /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" /><link rel="icon" type="image/x-icon" href="/images/favicon.ico" /><title>{title}</title></head><body><slot /><script>
+  (() => {
+    const scenes = [...document.querySelectorAll<HTMLElement>('[data-scroll-scene]')];
+    const pops = [...document.querySelectorAll<HTMLElement>('[data-scroll-pop]')];
+    const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+    const cache = new WeakMap<HTMLElement, { enter: number; progress: number; through: number; pin: number }>();
+    const popCache = new WeakMap<HTMLElement, number>();
+    let sceneRaf = 0;
+
+    const updateScenes = () => {
+      sceneRaf = 0;
+      const vh = window.innerHeight || 1;
+      const scrollBottomGap = document.documentElement.scrollHeight - (window.scrollY + vh);
+      const bottomBoost = scrollBottomGap < 180 ? clamp(1 - scrollBottomGap / 180) : 0;
+
+      for (const el of scenes) {
+        const rect = el.getBoundingClientRect();
+        const height = Math.max(rect.height, 1);
+
+        const enter = clamp((vh - rect.top) / (vh * 0.65));
+        const progress = clamp(-rect.top / height);
+        const through = clamp((vh - rect.top) / (vh + height));
+        const pin = height > vh ? clamp(-rect.top / (height - vh)) : progress;
+
+        const prev = cache.get(el);
+        if (
+          !prev ||
+          Math.abs(prev.enter - enter) > 0.0005 ||
+          Math.abs(prev.progress - progress) > 0.0005 ||
+          Math.abs(prev.through - through) > 0.0005 ||
+          Math.abs(prev.pin - pin) > 0.0005
+        ) {
+          el.style.setProperty('--enter', enter.toFixed(4));
+          el.style.setProperty('--progress', progress.toFixed(4));
+          el.style.setProperty('--through', through.toFixed(4));
+          el.style.setProperty('--pin', pin.toFixed(4));
+          cache.set(el, { enter, progress, through, pin });
+        }
+      }
+
+      for (const el of pops) {
+        const prevPop = popCache.get(el) ?? 1;
+        const rect = el.getBoundingClientRect();
+        // Because transform-origin is center bottom, rect.bottom only shifts by translateY (not scale).
+        // Subtracting translateY and untransformed offsetHeight gives the exact layout top with zero feedback snap.
+        const baseTop = rect.bottom - (1 - prevPop) * 72 - el.offsetHeight;
+        const order = Number(el.dataset.popOrder || 0);
+        const isTallCard = el.classList.contains('journal-card');
+        const startLine = vh * ((isTallCard ? 0.94 : 0.9) - order * 0.07);
+        const span = vh * (isTallCard ? 0.58 : 0.44);
+        let raw = clamp((startLine - baseTop) / span);
+        if (bottomBoost > 0 && baseTop < vh) {
+          raw = Math.max(raw, bottomBoost);
+        }
+        const eased = raw * raw * (3 - 2 * raw);
+        if (Math.abs(prevPop - eased) > 0.0005 || !popCache.has(el)) {
+          el.style.setProperty('--pop', eased.toFixed(4));
+          popCache.set(el, eased);
+        }
+      }
+    };
+
+    const scheduleScenes = () => {
+      if (!sceneRaf) sceneRaf = window.requestAnimationFrame(updateScenes);
+    };
+
+    if (scenes.length || pops.length) {
+      document.documentElement.dataset.scrollReady = '1';
+      updateScenes();
+      window.addEventListener('scroll', scheduleScenes, { passive: true });
+      window.addEventListener('resize', scheduleScenes, { passive: true });
+    }
+
+    // Smooth wheel scrolling for desktop (PC)
+    const isDesktop = window.matchMedia('(any-pointer: fine)').matches;
+    if (!isDesktop) return;
+
+    let currentY = window.scrollY;
+    let targetY = window.scrollY;
+    let smoothRaf = 0;
+    let lastTime = 0;
+    let isAnimating = false;
+
+    const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+    const canInnerScroll = (target: EventTarget | null, deltaY: number) => {
+      let node = target instanceof Element ? target : null;
+      while (node && node !== document.body && node !== document.documentElement) {
+        const style = window.getComputedStyle(node);
+        const overflowY = style.overflowY;
+        if ((overflowY === 'auto' || overflowY === 'scroll') && node.scrollHeight > node.clientHeight + 1) {
+          const atTop = node.scrollTop <= 0;
+          const atBottom = node.scrollTop + node.clientHeight >= node.scrollHeight - 1;
+          if ((deltaY < 0 && !atTop) || (deltaY > 0 && !atBottom)) return true;
+        }
+        node = node.parentElement;
+      }
+      return false;
+    };
+
+    const stopSmooth = () => {
+      if (smoothRaf) {
+        window.cancelAnimationFrame(smoothRaf);
+        smoothRaf = 0;
+      }
+      isAnimating = false;
+      currentY = window.scrollY;
+      targetY = window.scrollY;
+      document.documentElement.style.scrollBehavior = '';
+    };
+
+    const stepSmooth = (now: number) => {
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
+      lastTime = now;
+      const factor = 1 - Math.exp(-7.5 * dt);
+      currentY += (targetY - currentY) * factor;
+
+      if (Math.abs(targetY - currentY) < 0.35) {
+        currentY = targetY;
+        document.documentElement.scrollTop = currentY;
+        updateScenes();
+        smoothRaf = 0;
+        isAnimating = false;
+        document.documentElement.style.scrollBehavior = '';
+        return;
+      }
+
+      document.documentElement.scrollTop = currentY;
+      updateScenes();
+      smoothRaf = window.requestAnimationFrame(stepSmooth);
+    };
+
+    window.addEventListener(
+      'wheel',
+      (event: WheelEvent) => {
+        if (event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+        if (Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
+        if (canInnerScroll(event.target, event.deltaY)) return;
+
+        event.preventDefault();
+        const lineHeight = event.deltaMode === 1 ? 36 : event.deltaMode === 2 ? window.innerHeight : 1;
+        const delta = event.deltaY * lineHeight;
+
+        if (!isAnimating) {
+          currentY = window.scrollY;
+          targetY = currentY;
+          lastTime = 0;
+          isAnimating = true;
+          document.documentElement.style.scrollBehavior = 'auto';
+        }
+
+        targetY = Math.min(maxScroll(), Math.max(0, targetY + delta));
+        if (!smoothRaf) smoothRaf = window.requestAnimationFrame(stepSmooth);
+      },
+      { passive: false }
+    );
+
+    window.addEventListener('pointerdown', stopSmooth, { passive: true });
+    window.addEventListener('keydown', (event: KeyboardEvent) => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) {
+        stopSmooth();
+      }
+    }, { passive: true });
+    window.addEventListener('hashchange', stopSmooth, { passive: true });
+  })();
+</script></body></html>

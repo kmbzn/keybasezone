@@ -29,18 +29,20 @@ const { Content, title, category, coverHue, coverPattern, coverImage, deck, publ
 ---
 <Layout title={title + ' — KeyBaseZone'} description={deck || title} ogTitle={title} ogDescription="KeyBaseZone" ogImage={coverImage || '/images/bg.png'}>
   <Header />
-  <header class:list={['article-cover', 'article-pattern-' + coverPattern]} style={'--cover-hue:' + coverHue}>
+  <header class:list={['article-cover', 'article-pattern-' + coverPattern]} style={'--cover-hue:' + coverHue} data-scroll-scene="article-cover">
     <div class:list={['article-cover-visual', coverImage ? 'has-image' : 'pattern-only']}>
       {coverImage && <img src={coverImage} alt="" fetchpriority="high" />}
       <div class="article-cover-pattern" aria-hidden="true"></div>
-      <span class="article-cover-visual-mark">KeyBaseZone journal</span>
     </div>
     <div class="article-cover-copy">
       <p class="article-cover-kicker">{category}</p>
       <h1>{title}</h1>
       {deck && <p class="article-cover-deck">{deck}</p>}
-      <p class="article-cover-updated">발행일 · {publishedAt.replaceAll('-', '.')} <span>·</span> 최종 수정 · {updatedAt.replaceAll('-', '.')}</p>
-      <p class="article-cover-byline">A personal knowledge archive</p>
+      <p class="article-cover-updated">
+        {publishedAt && <time datetime={publishedAt}>{publishedAt.replaceAll('-', '.')}</time>}
+        {publishedAt && updatedAt && <span> · </span>}
+        {updatedAt && <>최종 수정 {updatedAt.replaceAll('-', '.')}</>}
+      </p>
       <div class="article-cover-actions">
         <button class="article-cover-copy-url" type="button" data-copy-article-url aria-live="polite">URL 복사</button>
       </div>
