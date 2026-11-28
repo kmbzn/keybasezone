@@ -47,7 +47,7 @@ const topics = [
     <div class="home-lead">
       <section class="hero" id="top">
         <div class="hero-copy">
-          <h1><span class="flame-highlight"><strong>배우고</strong>, <strong>만들고</strong>,</span><br /><span class="temper-highlight"><strong>기록한</strong></span> <span class="hero-highlight-white"><strong>것들.</strong></span></h1>
+          <h1 class="home-heading"><span class="flame-highlight"><strong>배우고</strong>, <strong>만들고</strong>,</span><br /><span class="temper-highlight"><strong>기록한</strong></span> <span class="hero-highlight-white"><strong>것들.</strong></span></h1>
           <p class="hero-description">컴퓨터 과학부터 디자인과 일상까지.<br />직접 익히고 써 본 것들을 한곳에 모았습니다.</p>
           <div class="hero-actions"><a class="button button-outline" href={`${base}contents/`}>콘텐츠 둘러보기 <span>↗</span></a></div>
         </div>
@@ -85,7 +85,7 @@ const topics = [
 
     <div class="hero-curtain-layer">
       <section class="journal-section" id="latest" data-scroll-scene="journal">
-        <div class="editorial-heading" data-scroll-pop data-pop-order="0"><div><h2>최근 <strong>기록</strong></h2></div><a href={`${base}contents/`}>전체 글 보기 <span>↗</span></a></div>
+        <div class="editorial-heading" data-scroll-pop data-pop-order="0"><div><h2 class="home-heading">최근 <strong>기록</strong></h2></div><a href={`${base}contents/`}>전체 글 보기 <span>↗</span></a></div>
         <div class="journal-grid">
           {featuredStories.map((story, index) => (
             <a class:list={["journal-card", `journal-card-${index + 1}`]} href={story.entry.path} style={`--card-index:${index}`} data-scroll-pop data-pop-order={index % 3}>
@@ -137,7 +137,7 @@ const topics = [
 
     <div class="topics-runway" data-scroll-scene="topics">
       <section class="topics" id="topics">
-        <div class="section-heading" data-scroll-pop data-pop-order="0"><div><h2><strong>다루는</strong> <strong>분야</strong></h2></div></div>
+        <div class="section-heading" data-scroll-pop data-pop-order="0"><div><h2 class="home-heading"><strong>다루는</strong> <strong>분야</strong></h2></div></div>
         <div class="topic-grid">{topics.map((topic, index) => (
           <div class="topic-slot" data-scroll-pop data-pop-order={index}>
             <a class:list={['topic', `topic-${topic.icon}`]} href={topic.href} style={`--topic-index:${index}`}>
@@ -157,14 +157,14 @@ const topics = [
       <div class="mindscape-runway">
         <section class="mindscape-preview" data-scroll-scene="mindscape">
           <div class="mindscape-art"><img src={`${base}images/android-chrome-512x512.png`} alt="KeyBaseZone 불꽃 아이콘" /></div>
-          <div class="mindscape-copy"><h2 data-scroll-pop data-pop-order="0" data-pop-complete-on="view">Key<strong>BaseZone</strong></h2><p data-scroll-pop data-pop-order="1" data-pop-complete-on="view">본질을 여는 열쇠, 생각을 쌓는 토대, 기록과 작업이 모이는 공간. KeyBaseZone이라는 이름의 뜻과 방향을 담았습니다.</p><a class="button button-outline" href={`${base}mindscape/`} data-scroll-pop data-pop-order="2" data-pop-complete-on="view">Mindscape 보기 <span>↗</span></a></div>
+          <div class="mindscape-copy"><h2 class="home-heading" data-scroll-pop data-pop-order="0" data-pop-complete-on="view">Key<strong>BaseZone</strong></h2><p data-scroll-pop data-pop-order="1" data-pop-complete-on="view">본질을 여는 열쇠, 생각을 쌓는 토대, 기록과 작업이 모이는 공간. KeyBaseZone이라는 이름의 뜻과 방향을 담았습니다.</p><a class="button button-outline" href={`${base}mindscape/`} data-scroll-pop data-pop-order="2" data-pop-complete-on="view">Mindscape 보기 <span>↗</span></a></div>
         </section>
       </div>
 
       <section class="brand-philosophy" aria-labelledby="brand-philosophy-title">
         <div class="brand-philosophy-intro">
           <div class="brand-philosophy-sticky">
-            <h2 id="brand-philosophy-title" data-scroll-pop data-pop-order="0">열정은 <strong>뜨겁게</strong>,<br /><span>행동은 <strong>절제</strong> 있게.</span></h2>
+            <h2 class="home-heading" id="brand-philosophy-title" data-scroll-pop data-pop-order="0">열정은 <strong>뜨겁게</strong>,<br /><span>행동은 <strong>절제</strong> 있게.</span></h2>
             <p data-scroll-pop data-pop-order="1">플레임 오렌지와 템퍼 틸은 각각 열정과 절제를 뜻합니다. 뜨겁게 시작하되 방향을 잃지 않는 태도가 KeyBaseZone의 기준입니다.</p>
           </div>
         </div>
@@ -176,7 +176,7 @@ const topics = [
                 <p class="brand-color-hex">#FC5419</p>
               </div>
               <div class="brand-color-copy">
-                <p class="brand-color-name-en">Flame <strong>Orange</strong></p>
+                <p class="brand-color-name-en home-heading">Flame <strong>Orange</strong></p>
                 <h3>열정, 도전, 추진력</h3>
                 <p>목표를 향해 밀어붙이는 에너지. 망설이지 않고 시작해 끝까지 완주하는 힘.</p>
               </div>
@@ -187,7 +187,7 @@ const topics = [
                 <p class="brand-color-hex">#0BA4A8</p>
               </div>
               <div class="brand-color-copy">
-                <p class="brand-color-name-en">Temper <strong>Teal</strong></p>
+                <p class="brand-color-name-en home-heading">Temper <strong>Teal</strong></p>
                 <h3>절제, 균형, 이성</h3>
                 <p>뜨거운 열정에 균형을 맞추는 힘. 차분한 판단과 오래 지속되는 리듬.</p>
               </div>
@@ -196,7 +196,7 @@ const topics = [
         </div>
       </section>
 
-      <section class="contact" data-scroll-scene="contact"><h2 data-scroll-pop data-pop-order="0">생각을 나누고 싶다면.</h2><p data-scroll-pop data-pop-order="1">질문과 피드백은 언제든 환영합니다.</p><a class="button button-outline" href="mailto:kmbzn24@gmail.com" data-scroll-pop data-pop-order="2" data-pop-complete-on="view">kmbzn24@gmail.com <span>↗</span></a></section>
+      <section class="contact" data-scroll-scene="contact"><h2 class="home-heading" data-scroll-pop data-pop-order="0">생각을 나누고 싶다면.</h2><p data-scroll-pop data-pop-order="1">질문과 피드백은 언제든 환영합니다.</p><a class="button button-outline" href="mailto:kmbzn24@gmail.com" data-scroll-pop data-pop-order="2" data-pop-complete-on="view">kmbzn24@gmail.com <span>↗</span></a></section>
     </div>
   </main>
   <Footer />
@@ -230,18 +230,23 @@ const topics = [
 
   const marketTrack = document.querySelector<HTMLElement>('[data-market-track]');
   const marketPages = marketTrack ? [...marketTrack.querySelectorAll<HTMLElement>('[data-market-page]')] : [];
+  const marketViewport = document.querySelector<HTMLElement>('.market-glance-viewport');
   const marketStatus = document.querySelector<HTMLElement>('[data-market-status]');
 
-  if (marketTrack && marketPages.length > 0) {
-    const showMarketPage = (index: number) => {
-      marketTrack.style.transform = `translateY(-${index * marketPages[0].offsetHeight}px)`;
-      marketPages.forEach((page, pageIndex) => page.setAttribute('aria-hidden', String(pageIndex !== index)));
+  if (marketTrack && marketViewport && marketPages.length > 0) {
+    let activePage = 0;
+    const positionMarketPage = () => {
+      const pageHeight = marketPages[0].getBoundingClientRect().height;
+      marketViewport.style.setProperty('--market-page-height', `${pageHeight}px`);
+      marketTrack.style.transform = `translateY(-${activePage * pageHeight}px)`;
     };
 
-    let activePage = 0;
+    positionMarketPage();
+    new ResizeObserver(positionMarketPage).observe(marketPages[0]);
     window.setInterval(() => {
       activePage = (activePage + 1) % marketPages.length;
-      showMarketPage(activePage);
+      positionMarketPage();
+      marketPages.forEach((page, index) => page.setAttribute('aria-hidden', String(index !== activePage)));
     }, 10_000);
 
     const fetchQuotes = async (region: string, symbols: string[]) => {
