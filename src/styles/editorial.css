@@ -68,7 +68,7 @@ a:is(:hover,:focus-visible) .link-arrow{
   --hero-gradient-angle:var(--hero-shadow-angle,clamp(0deg,calc(3 * (atan2(100vw,var(--viewport-height)) - 25deg)),90deg));
   --hero-shadow-horizontal:sin(var(--hero-gradient-angle));
   --hero-shadow-edge:var(--hero-copy-edge,calc(40% - 16% * var(--hero-shadow-horizontal)));
-  --hero-shadow-fade:calc(30% - 12% * var(--hero-shadow-horizontal));
+  --hero-shadow-fade:28%;
   background:
     linear-gradient(var(--hero-gradient-angle),#111411d9,rgb(17 20 17 / calc(.64 - .11 * var(--hero-shadow-horizontal))) var(--hero-shadow-edge),rgb(17 20 17 / calc(.15 * (1 - var(--hero-shadow-horizontal)))) calc(var(--hero-shadow-edge) + var(--hero-shadow-fade))),
     linear-gradient(0deg,rgb(17 20 17 / calc(.71 * var(--hero-shadow-horizontal))),transparent 48%);
@@ -218,7 +218,7 @@ a:is(:hover,:focus-visible) .link-arrow{
 .contents-page{position:relative;width:100%;margin:0;padding:0;overflow-x:clip}
 .contents-hero{position:relative;display:flex;align-items:flex-end;margin-bottom:0;padding:70px max(36px,calc((100% - 1320px)/2));overflow:hidden;background-color:#070b13;border-bottom:0;color:#fff}
 .contents-hero-image{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 52%}
-.contents-hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#070b13c4 0%,#070b1370 55%,#070b1324 100%);pointer-events:none}
+.contents-hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#070b13c4 0%,#070b1370 55%,#070b1324 83%);pointer-events:none}
 .contents-hero-copy{position:relative;z-index:2}
 .contents-hero h1{margin:0;line-height:1.06;font-weight:750}
 .contents-hero-description{margin:18px 0 24px;color:#f4f0e9;font-size:var(--minimum-text-size);line-height:1.75}
