@@ -67,7 +67,7 @@ a:is(:hover,:focus-visible) .link-arrow{
 .hero-image::after{
   --hero-gradient-angle:var(--hero-shadow-angle,clamp(0deg,calc(3 * (atan2(100vw,var(--viewport-height)) - 25deg)),90deg));
   --hero-shadow-horizontal:sin(var(--hero-gradient-angle));
-  --hero-shadow-edge:var(--hero-copy-edge,calc(40% - 16% * var(--hero-shadow-horizontal)));
+  --hero-shadow-edge:var(--hero-copy-edge,calc(20% - 10% * var(--hero-shadow-horizontal)));
   --hero-shadow-fade:28%;
   background:
     linear-gradient(var(--hero-gradient-angle),#111411d9,rgb(17 20 17 / calc(.64 - .11 * var(--hero-shadow-horizontal))) var(--hero-shadow-edge),rgb(17 20 17 / calc(.15 * (1 - var(--hero-shadow-horizontal)))) calc(var(--hero-shadow-edge) + var(--hero-shadow-fade))),
@@ -109,8 +109,7 @@ a:is(:hover,:focus-visible) .link-arrow{
 .journal-card:first-child{grid-column:span 2;grid-row:span 2}
 .journal-image{position:relative;width:100%;height:100%;background:#e4e1d8;overflow:hidden;isolation:isolate;border-radius:var(--radius)}
 .journal-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
-.journal-image::after{--shadow-start:44%;content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent var(--shadow-start),#090a0bad calc(var(--shadow-start) + 28%));pointer-events:none}
-.journal-card:first-child .journal-image::after{--shadow-start:70%}
+.journal-image::after{--shadow-start:52%;content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent var(--shadow-start),#090a0bad calc(var(--shadow-start) + 28%));pointer-events:none}
 .journal-pattern{position:absolute;inset:0;background:#d8d5cc}
 .journal-category{position:absolute;z-index:2;top:16px;left:16px;padding:5px 9px;border-radius:var(--radius);background:#181916cc;color:#fff;font-size:var(--minimum-text-size);font-weight:650;letter-spacing:0}
 .journal-image-arrow{position:absolute;z-index:2;top:14px;right:14px;display:grid;width:32px;height:32px;place-items:center;border-radius:var(--radius);background:#181916cc;color:#fff;font-size:var(--minimum-text-size)}
@@ -217,8 +216,6 @@ a:is(:hover,:focus-visible) .link-arrow{
 /* Archive (/contents/) — flat divider-led studio index */
 .contents-page{position:relative;width:100%;margin:0;padding:0;overflow-x:clip}
 .contents-hero{position:relative;display:flex;align-items:flex-end;margin-bottom:0;padding:70px max(36px,calc((100% - 1320px)/2));overflow:hidden;background-color:#070b13;border-bottom:0;color:#fff}
-.contents-hero-image{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 52%}
-.contents-hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#070b13c4 0%,#070b1370 55%,#070b1324 83%);pointer-events:none}
 .contents-hero-copy{position:relative;z-index:2}
 .contents-hero h1{margin:0;line-height:1.06;font-weight:750}
 .contents-hero-description{margin:18px 0 24px;color:#f4f0e9;font-size:var(--minimum-text-size);line-height:1.75}
@@ -353,7 +350,6 @@ html[data-scroll-ready="1"] [data-scroll-pop]{
   .journal-card:first-child .journal-card-overlay{right:32px;bottom:30px;left:32px}
   .journal-card:first-child .journal-card-overlay h3{max-width:none}
   .journal-card:first-child .journal-card-overlay>p{max-width:60ch}
-  .journal-card:first-child .journal-image::after{--shadow-start:57%}
 
   /* 2. Latest Stories: Curtain/Mask Reveal + Subtle Cover Parallax */
   html[data-scroll-ready="1"] [data-scroll-scene="journal"] .journal-image{
@@ -465,7 +461,6 @@ html[data-scroll-ready="1"] .brand-color-temper{
   .editorial-heading>a,.editorial-heading>a span{font-size:clamp(.85rem,3.4vw,.95rem)}
   .journal-grid{aspect-ratio:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;gap:12px;padding:0 12px}
   .journal-card:first-child{grid-column:span 2;grid-row:auto}
-  .journal-card:first-child .journal-image::after{--shadow-start:48%}
   .journal-card:nth-child(n+6){display:none}
   .journal-card{container-type:inline-size}
   .journal-image{

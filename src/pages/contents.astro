@@ -33,12 +33,12 @@ const contentsStructuredData = {
   <Header />
   <main class="contents-page">
     <section class="contents-hero">
-      <img class="contents-hero-image" src={`${import.meta.env.BASE_URL}images/earth-orbit-global-network.png`} alt="" aria-hidden="true" />
       <div class="contents-hero-copy">
         <h1 class="home-heading">Contents</h1>
         <p class="contents-hero-description">컴퓨터 과학부터 디자인과 일상까지, 분야별로 모은 기록들.</p>
         <nav class="contents-jump" aria-label="카테고리 바로가기">{sections.map((section) => <a href={`#${section.label?.toLowerCase()}`}>{section.label}</a>)}</nav>
       </div>
+      <div class="hero-image"><img src={`${import.meta.env.BASE_URL}images/earth-orbit-global-network.png`} alt="" aria-hidden="true" fetchpriority="high" /></div>
     </section>
     <section class="contents-grid-layer">
       <div class="contents-grid" aria-label="콘텐츠 카테고리">
