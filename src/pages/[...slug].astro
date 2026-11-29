@@ -96,7 +96,7 @@ const pageUrl = new URL(`/${slug}/`, siteUrl).href;
 const categorySlug = slug.includes('/') ? slug.split('/')[0] : '';
 const categoryPath = category && categorySlug ? `/contents/#${categorySlug}` : '';
 const articleDescription = deck || title;
-const absoluteImage = new URL(coverImage || '/images/wide.webp', siteUrl).href;
+const absoluteImage = new URL(coverImage || '/images/hero-day.webp', siteUrl).href;
 
 const categorySection = categorySlug
   ? sidebar.find((section) => section.label?.toLowerCase() === categorySlug)
@@ -154,7 +154,7 @@ const articleStructuredData = {
   description={articleDescription}
   ogTitle={title}
   ogDescription={articleDescription}
-  ogImage={coverImage || '/images/wide.webp'}
+  ogImage={coverImage || '/images/hero-day.webp'}
   ogImageAlt={title}
   ogType={category ? 'article' : 'website'}
   publishedTime={publishedTimestamp}

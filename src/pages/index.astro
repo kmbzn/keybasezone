@@ -73,7 +73,7 @@ const topics = [
   { n: '04', icon: 'humanities', image: `${base}images/topics/humanities.webp`, title: 'Humanities', text: '역사와 언어, 음악과 사회. 서로 다른 시대와 문화의 맥락을 읽는 글', href: `${base}contents/#humanities` },
 ];
 ---
-<Layout title="KeyBaseZone" description={homeDescription} ogTitle="KeyBaseZone" ogDescription={homeDescription} ogImage="/images/wide.webp" structuredData={homeStructuredData}>
+<Layout title="KeyBaseZone" description={homeDescription} ogTitle="KeyBaseZone" ogDescription={homeDescription} ogImage="/images/hero-day.webp" structuredData={homeStructuredData}>
   <Header />
   <main class="home-main">
     <div class="home-lead">
@@ -83,7 +83,10 @@ const topics = [
           <p class="hero-description">컴퓨터 과학부터 디자인과 일상까지.<br />직접 익히고 써 본 것들을 한곳에 모았습니다.</p>
           <div class="hero-actions"><a class="button button-outline" href={`${base}contents/`}>콘텐츠 둘러보기 <span class="link-arrow" aria-hidden="true">↗</span></a></div>
         </div>
-        <div class="hero-image"><img src={`${base}images/wide.webp`} alt="KeyBaseZone" fetchpriority="high" /></div>
+        <picture class="hero-image">
+          <source media="(prefers-color-scheme: dark)" srcset={`${base}images/hero-night.webp`} type="image/webp" />
+          <img src={`${base}images/hero-day.webp`} alt="KeyBaseZone" fetchpriority="high" />
+        </picture>
       </section>
 
       <section class="market-glance" aria-label="서울 날씨, 주요 시장 시세와 기준금리">
