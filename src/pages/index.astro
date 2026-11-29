@@ -19,7 +19,7 @@ const getSortTimestamp = (timestamp) => {
   return Number.isFinite(value) ? value : 0;
 };
 const featuredStories = articleSections.flatMap((section) => section.entries.map((entry) => {
-  const slug = entry.path.replace(/^\//, '');
+  const slug = entry.path.replace(/^\/|\/$/g, '');
   const markdownPath = path.join(process.cwd(), 'src/content', `${slug}.md`);
   const markdown = readFileSync(markdownPath, 'utf8');
   const module = documents[`../content/${slug}.md`];
@@ -36,6 +36,36 @@ const featuredStories = articleSections.flatMap((section) => section.entries.map
     publicationTimestamp,
   };
 })).sort((a, b) => getSortTimestamp(b.publicationTimestamp) - getSortTimestamp(a.publicationTimestamp)).slice(0, 6);
+const siteUrl = Astro.site ?? new URL('https://kmbzn.com');
+const homeUrl = new URL('/', siteUrl).href;
+const homeDescription = '컴퓨터 과학부터 디자인, AI, 금융, 일상까지. 직접 익히고 써 본 것들을 한곳에 모은 KeyBaseZone입니다.';
+const homeStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${homeUrl}#website`,
+      url: homeUrl,
+      name: 'KeyBaseZone',
+      description: homeDescription,
+      inLanguage: 'ko-KR',
+      publisher: { '@id': `${homeUrl}#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${homeUrl}#person`,
+      name: 'kmbzn',
+      alternateName: 'KeyBaseZone',
+      url: homeUrl,
+      sameAs: [
+        'https://github.com/kmbzn',
+        'https://www.linkedin.com/in/byungjun-kim-327552221/',
+        'https://instagram.com/kmbzn',
+        solvedacProfile,
+      ],
+    },
+  ],
+};
 const topics = [
   { n: '01', icon: 'computer', image: `${base}images/topics/computer-science.webp`, title: 'Computer Science', text: '운영체제, 데이터베이스, 자료 구조와 네트워크. 원리를 익히고 다뤄 본 경험', href: `${base}contents/#projects` },
   { n: '02', icon: 'design', image: `${base}images/topics/design.webp`, title: 'Design', text: '시각 아이덴티티와 타이포그래피. 형태에 대한 관찰', href: `${base}contents/#design` },
@@ -43,7 +73,7 @@ const topics = [
   { n: '04', icon: 'humanities', image: `${base}images/topics/humanities.webp`, title: 'Humanities', text: '역사와 언어, 음악과 사회. 서로 다른 시대와 문화의 맥락을 읽는 글', href: `${base}contents/#humanities` },
 ];
 ---
-<Layout title="KeyBaseZone">
+<Layout title="KeyBaseZone" description={homeDescription} ogTitle="KeyBaseZone" ogDescription={homeDescription} ogImage="/images/wide.webp" structuredData={homeStructuredData}>
   <Header />
   <main class="home-main">
     <div class="home-lead">
@@ -53,7 +83,7 @@ const topics = [
           <p class="hero-description">컴퓨터 과학부터 디자인과 일상까지.<br />직접 익히고 써 본 것들을 한곳에 모았습니다.</p>
           <div class="hero-actions"><a class="button button-outline" href={`${base}contents/`}>콘텐츠 둘러보기 <span class="link-arrow" aria-hidden="true">↗</span></a></div>
         </div>
-        <div class="hero-image"><img src={`${base}images/wide.webp`} alt="" /></div>
+        <div class="hero-image"><img src={`${base}images/wide.webp`} alt="KeyBaseZone" fetchpriority="high" /></div>
       </section>
 
       <section class="market-glance" aria-label="서울 날씨, 주요 시장 시세와 기준금리">
@@ -91,7 +121,7 @@ const topics = [
           {featuredStories.map((story, index) => (
             <a class="journal-card" href={story.entry.path} data-scroll-pop data-pop-order={index % 3}>
               <div class="journal-image">
-                {story.image ? <img src={story.image} alt="" loading="lazy" /> : <span class="journal-pattern" aria-hidden="true"></span>}
+                {story.image ? <img src={story.image} alt={story.title} loading="lazy" /> : <span class="journal-pattern" aria-hidden="true"></span>}
                 <span class="journal-category">{story.category}</span>
                 <span class="journal-image-arrow link-arrow" aria-hidden="true">↗</span>
                 <div class="journal-card-overlay">

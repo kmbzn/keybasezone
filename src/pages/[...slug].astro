@@ -7,11 +7,20 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { getArticleCover, getCoverColors } from '../lib/article-cover.mjs';
 import { getArticleTitle } from '../lib/article-title.mjs';
-import { getContentLastModifiedDate, getContentLastModifiedTimestamps, getContentPublicationDate, getContentPublicationDates } from '../lib/content-dates.mjs';
+import {
+  getContentLastModifiedDate,
+  getContentLastModifiedTimestamp,
+  getContentLastModifiedTimestamps,
+  getContentPublicationDate,
+  getContentPublicationDates,
+  getContentPublicationTimestamp,
+  getContentPublicationTimestamps,
+} from '../lib/content-dates.mjs';
 
 export async function getStaticPaths() {
   const documents = import.meta.glob('../content/**/*.md', { eager: true });
   const lastModifiedTimestamps = getContentLastModifiedTimestamps();
+  const publicationTimestamps = getContentPublicationTimestamps();
   const publicationDates = getContentPublicationDates();
   return Promise.all(Object.entries(documents)
     .filter(([filePath]) => !filePath.endsWith('/README.md'))
@@ -21,18 +30,70 @@ export async function getStaticPaths() {
       const title = getArticleTitle(slug, markdown, module.frontmatter?.title);
       const cover = getArticleCover(slug, markdown, module.frontmatter);
       const coverColors = await getCoverColors(cover.coverImage, cover.coverHue);
-      return { params: { slug }, props: { Content: module.default, title, publishedAt: getContentPublicationDate(publicationDates, slug) || module.frontmatter?.published || '', updatedAt: getContentLastModifiedDate(lastModifiedTimestamps, slug), ...cover, ...coverColors } };
+      const publishedAt = getContentPublicationDate(publicationDates, slug) || module.frontmatter?.published || '';
+      const updatedAt = getContentLastModifiedDate(lastModifiedTimestamps, slug);
+      const publishedTimestamp = getContentPublicationTimestamp(publicationTimestamps, slug) || publishedAt;
+      const updatedTimestamp = getContentLastModifiedTimestamp(lastModifiedTimestamps, slug) || updatedAt;
+      return {
+        params: { slug },
+        props: {
+          Content: module.default,
+          slug,
+          title,
+          publishedAt,
+          updatedAt,
+          publishedTimestamp,
+          updatedTimestamp,
+          ...cover,
+          ...coverColors,
+        },
+      };
     }));
 }
 
-const { Content, title, category, coverHue, coverSaturation, coverPattern, coverImage, deck, publishedAt, updatedAt } = Astro.props;
+const { Content, slug, title, category, coverHue, coverSaturation, coverPattern, coverImage, deck, publishedAt, updatedAt, publishedTimestamp, updatedTimestamp } = Astro.props;
+const siteUrl = Astro.site ?? new URL('https://kmbzn.com');
+const homeUrl = new URL('/', siteUrl).href;
+const pageUrl = new URL(`/${slug}/`, siteUrl).href;
+const articleDescription = deck || title;
+const absoluteImage = new URL(coverImage || '/images/wide.webp', siteUrl).href;
+const breadcrumbItems = [
+  { '@type': 'ListItem', position: 1, name: 'KeyBaseZone', item: homeUrl },
+  ...(category ? [{ '@type': 'ListItem', position: 2, name: category, item: new URL(`/contents/#${slug.split('/')[0]}`, siteUrl).href }] : []),
+  { '@type': 'ListItem', position: category ? 3 : 2, name: title, item: pageUrl },
+];
+const articleStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': category ? 'BlogPosting' : 'WebPage',
+      '@id': pageUrl,
+      url: pageUrl,
+      mainEntityOfPage: pageUrl,
+      headline: title,
+      name: title,
+      description: articleDescription,
+      image: [absoluteImage],
+      inLanguage: 'ko-KR',
+      ...(publishedTimestamp ? { datePublished: publishedTimestamp } : {}),
+      ...(updatedTimestamp ? { dateModified: updatedTimestamp } : {}),
+      ...(category ? { articleSection: category } : {}),
+      author: { '@id': `${homeUrl}#person`, '@type': 'Person', name: 'kmbzn', url: homeUrl },
+      publisher: { '@id': `${homeUrl}#person`, '@type': 'Person', name: 'kmbzn', url: homeUrl },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbItems,
+    },
+  ],
+};
 ---
-<Layout title={title + ' — KeyBaseZone'} description={deck || title} ogTitle={title} ogDescription="KeyBaseZone" ogImage={coverImage || '/images/bg.png'}>
+<Layout title={title + ' — KeyBaseZone'} description={articleDescription} ogTitle={title} ogDescription={articleDescription} ogImage={coverImage || '/images/wide.webp'} ogImageAlt={title} ogType={category ? 'article' : 'website'} publishedTime={publishedTimestamp} modifiedTime={updatedTimestamp} section={category} structuredData={articleStructuredData}>
   <Header />
   <div class="article-cover-runway">
     <header class:list={['article-cover', 'article-pattern-' + coverPattern]} style={`--cover-hue:${coverHue};--cover-saturation:${coverSaturation}%`} data-scroll-scene="article-cover">
       <div class:list={['article-cover-visual', coverImage ? 'has-image' : 'pattern-only']}>
-        {coverImage && <img src={coverImage} alt="" fetchpriority="high" />}
+        {coverImage && <img src={coverImage} alt={title} fetchpriority="high" />}
         <div class="article-cover-pattern" aria-hidden="true"></div>
       </div>
       <div class="article-cover-copy">

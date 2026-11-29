@@ -81,7 +81,7 @@ export const GET: APIRoute = (context) => {
         title,
         description,
         pubDate,
-        link: `/${slug}`,
+        link: `/${slug}/`,
         categories: cover.category ? [cover.category] : undefined,
       };
     })
@@ -98,7 +98,7 @@ export const GET: APIRoute = (context) => {
     title: 'KeyBaseZone',
     description: '컴퓨터 과학부터 디자인과 일상까지. 직접 익히고 써 본 것들을 한곳에 모았습니다.',
     site,
-    trailingSlash: false,
+    trailingSlash: true,
     xmlns: {
       atom: 'http://www.w3.org/2005/Atom',
     },

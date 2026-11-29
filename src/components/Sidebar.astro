@@ -1,6 +1,7 @@
 ---
 import { getSidebarEntryTitle, sidebar } from '../data/sidebar';
-const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+import { normalizeCanonicalPath } from '../lib/search-index';
+const currentPath = normalizeCanonicalPath(Astro.url.pathname);
 ---
 <aside class="sidebar" aria-label="문서 사이드바">
   <nav class="sidebar-desktop">

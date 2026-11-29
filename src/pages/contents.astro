@@ -5,8 +5,31 @@ import Footer from '../components/Footer.astro';
 import { getSidebarEntryTitle, sidebar } from '../data/sidebar';
 
 const sections = sidebar.filter((section) => section.label);
+const siteUrl = Astro.site ?? new URL('https://kmbzn.com');
+const contentsUrl = new URL('/contents/', siteUrl).href;
+const contentsDescription = '컴퓨터 과학, AI, 웰니스, 인문학, 디자인, 브랜드, 금융, 제품까지 KeyBaseZone의 분야별 전체 글 목록입니다.';
+const contentsStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': contentsUrl,
+      url: contentsUrl,
+      name: 'Contents | KeyBaseZone',
+      description: contentsDescription,
+      inLanguage: 'ko-KR',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'KeyBaseZone', item: new URL('/', siteUrl).href },
+        { '@type': 'ListItem', position: 2, name: 'Contents', item: contentsUrl },
+      ],
+    },
+  ],
+};
 ---
-<Layout title="Contents | KeyBaseZone">
+<Layout title="Contents | KeyBaseZone" description={contentsDescription} ogTitle="Contents | KeyBaseZone" ogDescription={contentsDescription} ogImage="/images/earth-orbit-global-network.png" structuredData={contentsStructuredData}>
   <Header />
   <main class="contents-page">
     <section class="contents-hero">
