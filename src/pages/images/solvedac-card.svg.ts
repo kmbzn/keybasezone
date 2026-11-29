@@ -5,7 +5,7 @@ const referenceUrl = 'https://github-readme-solvedac.hyp3rflow.vercel.app/api/?h
 
 const darkMode = `
   @media (prefers-color-scheme: dark) {
-    [data-testid="card-bg"] { fill: #010000; }
+    [data-testid="card-bg"] { fill: #010000; stroke: none; }
     .header { fill: #fff; }
     .bio, .item-title, .item-number { color: #fff; }
   }
