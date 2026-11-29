@@ -17,9 +17,18 @@ const rssUrl = new URL('/rss.xml', siteUrl).href;
     document.documentElement.style.setProperty('--initial-viewport-height', `${window.innerHeight}px`);
   }
 </script>
-<link rel="canonical" href={canonicalUrl} /><link rel="alternate" type="application/rss+xml" title="KeyBaseZone RSS Feed" href={rssUrl} />{!isSearchablePath(Astro.url.pathname) && <meta name="robots" content="noindex" />}<meta name="description" content={description} /><meta property="og:type" content="website" /><meta property="og:site_name" content="KeyBaseZone" /><meta property="og:title" content={ogTitle} /><meta property="og:description" content={ogDescription} /><meta property="og:url" content={canonicalUrl} /><meta property="og:image" content={absoluteOgImage} /><meta property="og:image:alt" content="KeyBaseZone" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={ogTitle} /><meta name="twitter:description" content={ogDescription} /><meta name="twitter:image" content={absoluteOgImage} /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" /><link rel="icon" type="image/x-icon" href="/images/favicon.ico" /><title>{title}</title></head><body><slot /><script>
+<link rel="canonical" href={canonicalUrl} /><link rel="alternate" type="application/rss+xml" title="KeyBaseZone RSS Feed" href={rssUrl} />{!isSearchablePath(Astro.url.pathname) && <meta name="robots" content="noindex" />}<meta name="description" content={description} /><meta property="og:type" content="website" /><meta property="og:site_name" content="KeyBaseZone" /><meta property="og:title" content={ogTitle} /><meta property="og:description" content={ogDescription} /><meta property="og:url" content={canonicalUrl} /><meta property="og:image" content={absoluteOgImage} /><meta property="og:image:alt" content="KeyBaseZone" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={ogTitle} /><meta name="twitter:description" content={ogDescription} /><meta name="twitter:image" content={absoluteOgImage} /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" /><link rel="icon" type="image/x-icon" href="/images/favicon.ico" /><title>{title}</title></head><body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="kbz-invert-luminance" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".5748 -1.4304 -.1444 0 1 -.4252 -.4304 -.1444 0 1 -.4252 -1.4304 .8556 0 1 0 0 0 1 0" />
+    </filter>
+  </defs>
+</svg>
+<slot /><script>
   (() => {
     const scenes = [...document.querySelectorAll<HTMLElement>('[data-scroll-scene]')];
+    const brandStage = document.querySelector<HTMLElement>('.brand-color-stage');
     const mindscape = document.querySelector<HTMLElement>('[data-scroll-scene="mindscape"]');
     const pops = [...document.querySelectorAll<HTMLElement>('[data-scroll-pop]')];
     const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
@@ -52,6 +61,7 @@ const rssUrl = new URL('/rss.xml', siteUrl).href;
       const bottomBoost = scrollBottomGap < 180 ? clamp(1 - scrollBottomGap / 180) : 0;
 
       // Batch all DOM reads before any style writes to avoid layout thrashing during scroll.
+      const brandStageHeight = brandStage?.offsetHeight || vh;
       const sceneReads = scenes.map((el) => ({ el, rect: el.getBoundingClientRect() }));
       const popReads = popMeta.map((item) => ({
         item,
@@ -74,7 +84,8 @@ const rssUrl = new URL('/rss.xml', siteUrl).href;
         const enter = clamp((vh - rect.top) / (vh * 0.65));
         const progress = clamp(-rect.top / height);
         const through = clamp((vh - rect.top) / (vh + height));
-        const pin = height > vh ? clamp(-rect.top / (height - vh)) : progress;
+        const pinHeight = el.dataset.scrollScene === 'brand' ? brandStageHeight : vh;
+        const pin = height > pinHeight ? clamp(-rect.top / (height - pinHeight)) : progress;
 
         const prev = cache.get(el);
         if (

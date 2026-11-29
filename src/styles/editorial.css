@@ -118,8 +118,8 @@ a:is(:hover,:focus-visible) .link-arrow{
 .journal-card-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;margin:0 0 7px;color:#ffffffd6;font-size:var(--minimum-text-size);font-weight:550;letter-spacing:0}
 .journal-card-meta span{white-space:nowrap}
 .journal-card-overlay h3{margin:0;max-width:38ch;color:#fff;font-size:clamp(max(var(--minimum-text-size),17px),1.7vw,24px);line-height:1.25;letter-spacing:0;font-weight:680;text-wrap:balance}
-.journal-card:first-child .journal-card-overlay h3{font-size:clamp(24px,2.6vw,36px)}
-.journal-card:first-child .journal-card-overlay>p{font-size:var(--minimum-text-size)}
+.journal-card:first-child .journal-card-overlay h3{font-size:clamp(34px,3.8vw,54px)}
+.journal-card:first-child .journal-card-overlay>p{font-size:clamp(20px,1.9vw,26px)}
 .journal-card-overlay>p{display:-webkit-box;max-width:52ch;margin:7px 0 0;overflow:hidden;color:#ffffffd9;font-size:var(--minimum-text-size);line-height:1.55;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 
 /* Profile (edge-to-edge pinned portrait + divider-led stats) */
@@ -325,8 +325,8 @@ html[data-scroll-ready="1"] [data-scroll-pop]{
   .journal-card-overlay h3{font-size:clamp(21px,2vw,29px)}
   .journal-card-overlay>p{font-size:clamp(18px,1.5vw,21px)}
   .journal-card:first-child .journal-card-overlay{right:32px;bottom:30px;left:32px}
-  .journal-card:first-child .journal-card-overlay h3{max-width:none;font-size:clamp(34px,3.8vw,54px)}
-  .journal-card:first-child .journal-card-overlay>p{max-width:60ch;font-size:clamp(20px,1.9vw,26px)}
+  .journal-card:first-child .journal-card-overlay h3{max-width:none}
+  .journal-card:first-child .journal-card-overlay>p{max-width:60ch}
   .journal-card:first-child .journal-image::after{--shadow-start:57%}
 
   /* 2. Latest Stories: Curtain/Mask Reveal + Subtle Cover Parallax */
@@ -369,13 +369,14 @@ html[data-scroll-ready="1"] .brand-philosophy-sticky [data-scroll-pop]{transform
 /* Hold the orange panel, wipe in teal, then hold the teal panel. */
 html[data-scroll-ready="1"] .brand-color-list{
   --wipe:clamp(0,calc((var(--pin,0) - .25) / .47),1);
-  min-height:calc(var(--scene-height) * 3);
+  --brand-color-height:var(--scene-height);
+  min-height:calc(var(--brand-color-height) * 3);
 }
 html[data-scroll-ready="1"] .brand-color-stage{
   position:sticky;
   top:0;
   display:grid;
-  min-height:var(--scene-height);
+  min-height:var(--brand-color-height);
 }
 html[data-scroll-ready="1"] .brand-color{
   grid-area:1 / 1;
@@ -393,12 +394,17 @@ html[data-scroll-ready="1"] .brand-color-temper{
     justify-content:center;
   }
 }
+@media (width < 960px), (pointer:coarse){
+  html[data-scroll-ready="1"] .brand-color-list{--brand-color-height:100vh}
+  @supports (height:100lvh){
+    html[data-scroll-ready="1"] .brand-color-list{--brand-color-height:100lvh}
+  }
+  html[data-scroll-ready="1"] .brand-color{min-height:0}
+}
 @media(width < 960px){
   :root{--site-header-height:48px}
   .site-header .brand img{height:32px}
   .home-main,.contents-page,.article-cover-runway,.article-reading{--scene-height:var(--viewport-height)}
-  html[data-scroll-ready="1"] .brand-color-list{min-height:calc(var(--viewport-height) * 3)}
-  html[data-scroll-ready="1"] .brand-color-stage{min-height:var(--viewport-height)}
   .mindscape-runway .mindscape-preview{
     height:var(--viewport-height);
     min-height:0;
@@ -422,6 +428,7 @@ html[data-scroll-ready="1"] .brand-color-temper{
   .home-lead .hero{
     min-height:0;
     padding:clamp(16px,calc(var(--viewport-height) * 0.08),54px) 20px clamp(16px,calc(var(--viewport-height) * 0.095),64px);
+    padding-top:calc(var(--site-header-height) + 8px);
   }
   .hero h1{line-height:1.08}
   .hero-description{font-size:var(--minimum-text-size)}
@@ -432,6 +439,7 @@ html[data-scroll-ready="1"] .brand-color-temper{
   .editorial-heading>a,.editorial-heading>a span{font-size:clamp(.85rem,3.4vw,.95rem)}
   .journal-grid{aspect-ratio:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;gap:12px;padding:0 12px}
   .journal-card:first-child{grid-column:span 2;grid-row:auto}
+  .journal-card:first-child .journal-image::after{--shadow-start:48%}
   .journal-card:nth-child(n+6){display:none}
   .journal-card{container-type:inline-size}
   .journal-image{
@@ -451,8 +459,7 @@ html[data-scroll-ready="1"] .brand-color-temper{
     -webkit-line-clamp:3;
     font-size:1em;
   }
-  .journal-card:first-child .journal-card-overlay h3{font-size:1.2em}
-  .journal-card-overlay>p,.journal-card:first-child .journal-card-overlay>p{margin-top:.3em;font-size:.9em;line-height:1.4}
+  .journal-card-overlay>p{margin-top:.3em;font-size:.9em;line-height:1.4}
   .topics{padding:72px 20px 78px}
   .section-heading{display:block;margin-bottom:28px}
   .section-heading>p{margin:12px 0 0}
@@ -580,8 +587,7 @@ html[data-scroll-ready="1"] .brand-color-temper{
   .tech-logo-invert,
   .github-contributions-chart img,
   .markdown-content img:is([src$=".png" i], [src*=".png?" i], [src*=".png#" i]) {
-    /* Add the same luminance correction to each RGB channel and preserve alpha. */
-    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='invert-luminance' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='.5748 -1.4304 -.1444 0 1 -.4252 -.4304 -.1444 0 1 -.4252 -1.4304 .8556 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#invert-luminance");
+    filter: url(#kbz-invert-luminance);
   }
 
   .github-contributions-chart,
