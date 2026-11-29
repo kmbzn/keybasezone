@@ -10,7 +10,7 @@ import { getArticleCover } from '../lib/article-cover.mjs';
 import { getArticleTitle } from '../lib/article-title.mjs';
 const base = import.meta.env.BASE_URL;
 const solvedacProfile = 'https://solved.ac/profile/kmbzn24';
-const solvedacCard = 'https://solvedac-readme-stats.vercel.app/api?handle=kmbzn24&v=2';
+const solvedacCard = `${base}images/solvedac-card.svg`;
 const articleSections = sidebar.filter((section) => section.label);
 const publicationTimestamps = getContentPublicationTimestamps();
 const documents = import.meta.glob('../content/**/*.md', { eager: true });
@@ -129,7 +129,7 @@ const topics = [
               <a href={solvedacProfile} target="_blank" rel="noreferrer">solved.ac/kmbzn24 <span class="link-arrow" aria-hidden="true">↗</span></a>
             </div>
             <a class="solvedac-stats-card" href={solvedacProfile} target="_blank" rel="noreferrer" aria-label="solved.ac 통계 카드: kmbzn24">
-              <img src={solvedacCard} data-fallback-src={`${base}images/solvedac-stats.svg?v=3`} alt="kmbzn24 solved.ac 통계 카드" width="560" height="244" loading="lazy" />
+              <img src={solvedacCard} alt="kmbzn24 solved.ac 통계 카드" width="700" height="150" loading="lazy" />
             </a>
           </section>
         </div>
@@ -204,20 +204,6 @@ const topics = [
 </Layout>
 
 <script>
-  const solvedacImage = document.querySelector<HTMLImageElement>('.solvedac-stats-card img');
-  if (solvedacImage) {
-    const showSnapshot = () => {
-      solvedacImage.alt = 'kmbzn24 solved.ac 통계: Gold II, 문제 해결 311개 (2026년 10월 기준)';
-      solvedacImage.src = solvedacImage.dataset.fallbackSrc!;
-    };
-
-    if (solvedacImage.complete && !solvedacImage.naturalWidth) {
-      showSnapshot();
-    } else {
-      solvedacImage.addEventListener('error', showSnapshot, { once: true });
-    }
-  }
-
   const hero = document.querySelector<HTMLElement>('.hero');
   const heroCopy = hero?.querySelector<HTMLElement>('.hero-copy');
 

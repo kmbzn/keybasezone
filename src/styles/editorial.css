@@ -143,7 +143,7 @@ a:is(:hover,:focus-visible) .link-arrow{
 .github-contributions-heading>a:hover{color:var(--accent)}
 .github-contributions-chart{display:block;overflow-x:auto;padding:10px;border-radius:var(--radius);background:#f7f6f2}
 .github-contributions-chart img{display:block;width:100%;height:auto}
-.solvedac-stats-card{display:block;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius)}
+.solvedac-stats-card{display:block}
 .solvedac-stats-card img{display:block;width:100%;height:auto}
 
 /* Topics (divider-led studio grid — no boxed cards, no shadows) */
@@ -534,7 +534,6 @@ html[data-scroll-ready="1"] .brand-color-temper{
     border-radius:0;
   }
   .github-contributions-chart{padding:6px 0}
-  .solvedac-stats-card img{border-radius:0}
   .github-contributions-chart img,.solvedac-stats-card img{width:100%;min-width:0}
   html[data-scroll-ready="1"] .profile-stats [data-scroll-pop]{
     transform:translate3d(0,calc((1 - var(--pop,1)) * 72px),0);
