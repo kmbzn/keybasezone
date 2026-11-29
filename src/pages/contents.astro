@@ -45,7 +45,7 @@ const contentsStructuredData = {
         {sections.map((section, index) => (
           <article class="content-category" id={section.label?.toLowerCase()} style={`--category-index:${index}`}>
             <span>{String(index + 1).padStart(2, '0')}</span>
-            <h2>{section.label}</h2>
+            <h2><a class="content-category-title-link" href={`/${section.label?.toLowerCase()}/`}>{section.label} <span class="link-arrow" aria-hidden="true">↗</span></a></h2>
             <ul>
               {section.entries.map((entry) => <li><a href={entry.path}>{getSidebarEntryTitle(entry)}<b class="link-arrow" aria-hidden="true">↗</b></a></li>)}
             </ul>

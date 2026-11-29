@@ -5,6 +5,7 @@ import Sidebar from '../components/Sidebar.astro';
 import Footer from '../components/Footer.astro';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import { sidebar, getSidebarEntryTitle } from '../data/sidebar';
 import { getArticleCover, getCoverColors } from '../lib/article-cover.mjs';
 import { getArticleTitle } from '../lib/article-title.mjs';
 import {
@@ -17,23 +18,38 @@ import {
   getContentPublicationTimestamps,
 } from '../lib/content-dates.mjs';
 
+interface RemarkInjectedFrontmatter {
+  title?: string;
+  description?: string;
+  cover?: string;
+  category?: boolean | string;
+  published?: string;
+  hasMath?: boolean;
+  seoKeywords?: string[];
+  seoSections?: string[];
+  wordCount?: number;
+}
+
 export async function getStaticPaths() {
-  const documents = import.meta.glob('../content/**/*.md', { eager: true });
+  const documents = import.meta.glob<{ default: any; frontmatter?: RemarkInjectedFrontmatter }>('../content/**/*.md', { eager: true });
   const lastModifiedTimestamps = getContentLastModifiedTimestamps();
   const publicationTimestamps = getContentPublicationTimestamps();
   const publicationDates = getContentPublicationDates();
+
   return Promise.all(Object.entries(documents)
     .filter(([filePath]) => !filePath.endsWith('/README.md'))
     .map(async ([filePath, module]) => {
       const slug = filePath.split('/content/')[1].replace(/\.md$/, '');
       const markdown = readFileSync(path.join(process.cwd(), 'src/content', slug + '.md'), 'utf8');
-      const title = getArticleTitle(slug, markdown, module.frontmatter?.title);
-      const cover = getArticleCover(slug, markdown, module.frontmatter);
+      const frontmatter = module.frontmatter ?? {};
+      const title = getArticleTitle(slug, markdown, frontmatter.title);
+      const cover = getArticleCover(slug, markdown, frontmatter);
       const coverColors = await getCoverColors(cover.coverImage, cover.coverHue);
-      const publishedAt = getContentPublicationDate(publicationDates, slug) || module.frontmatter?.published || '';
+      const publishedAt = getContentPublicationDate(publicationDates, slug) || frontmatter.published || '';
       const updatedAt = getContentLastModifiedDate(lastModifiedTimestamps, slug);
       const publishedTimestamp = getContentPublicationTimestamp(publicationTimestamps, slug) || publishedAt;
       const updatedTimestamp = getContentLastModifiedTimestamp(lastModifiedTimestamps, slug) || updatedAt;
+
       return {
         params: { slug },
         props: {
@@ -44,6 +60,10 @@ export async function getStaticPaths() {
           updatedAt,
           publishedTimestamp,
           updatedTimestamp,
+          hasMath: Boolean(frontmatter.hasMath),
+          seoKeywords: frontmatter.seoKeywords ?? [],
+          seoSections: frontmatter.seoSections ?? [],
+          wordCount: frontmatter.wordCount ?? 0,
           ...cover,
           ...coverColors,
         },
@@ -51,17 +71,55 @@ export async function getStaticPaths() {
     }));
 }
 
-const { Content, slug, title, category, coverHue, coverSaturation, coverPattern, coverImage, deck, publishedAt, updatedAt, publishedTimestamp, updatedTimestamp } = Astro.props;
+const {
+  Content,
+  slug,
+  title,
+  category,
+  coverHue,
+  coverSaturation,
+  coverPattern,
+  coverImage,
+  deck,
+  publishedAt,
+  updatedAt,
+  publishedTimestamp,
+  updatedTimestamp,
+  hasMath,
+  seoKeywords,
+  seoSections,
+  wordCount,
+} = Astro.props;
+
 const siteUrl = Astro.site ?? new URL('https://kmbzn.com');
 const homeUrl = new URL('/', siteUrl).href;
 const pageUrl = new URL(`/${slug}/`, siteUrl).href;
+const categorySlug = slug.includes('/') ? slug.split('/')[0] : '';
+const categoryPath = category && categorySlug ? `/${categorySlug}/` : '';
 const articleDescription = deck || title;
 const absoluteImage = new URL(coverImage || '/images/wide.webp', siteUrl).href;
+
+const categorySection = categorySlug
+  ? sidebar.find((section) => section.label?.toLowerCase() === categorySlug)
+  : undefined;
+const relatedEntries = categorySection
+  ? categorySection.entries
+      .filter((entry) => entry.path !== `/${slug}/`)
+      .slice(0, 6)
+      .map((entry) => ({ path: entry.path, title: getSidebarEntryTitle(entry) }))
+  : [];
+
 const breadcrumbItems = [
   { '@type': 'ListItem', position: 1, name: 'KeyBaseZone', item: homeUrl },
-  ...(category ? [{ '@type': 'ListItem', position: 2, name: category, item: new URL(`/contents/#${slug.split('/')[0]}`, siteUrl).href }] : []),
-  { '@type': 'ListItem', position: category ? 3 : 2, name: title, item: pageUrl },
+  ...(categoryPath ? [{ '@type': 'ListItem', position: 2, name: category, item: new URL(categoryPath, siteUrl).href }] : []),
+  { '@type': 'ListItem', position: categoryPath ? 3 : 2, name: title, item: pageUrl },
 ];
+
+const keywords = [...new Set([
+  ...(category ? [category] : []),
+  ...seoKeywords,
+])].slice(0, 18);
+
 const articleStructuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -70,6 +128,7 @@ const articleStructuredData = {
       '@id': pageUrl,
       url: pageUrl,
       mainEntityOfPage: pageUrl,
+      isPartOf: { '@id': `${homeUrl}#website` },
       headline: title,
       name: title,
       description: articleDescription,
@@ -78,6 +137,9 @@ const articleStructuredData = {
       ...(publishedTimestamp ? { datePublished: publishedTimestamp } : {}),
       ...(updatedTimestamp ? { dateModified: updatedTimestamp } : {}),
       ...(category ? { articleSection: category } : {}),
+      ...(keywords.length ? { keywords: keywords.join(', ') } : {}),
+      ...(seoSections.length ? { about: seoSections.slice(0, 8).map((name) => ({ '@type': 'Thing', name })) } : {}),
+      ...(wordCount > 0 ? { wordCount } : {}),
       author: { '@id': `${homeUrl}#person`, '@type': 'Person', name: 'kmbzn', url: homeUrl },
       publisher: { '@id': `${homeUrl}#person`, '@type': 'Person', name: 'kmbzn', url: homeUrl },
     },
@@ -88,35 +150,71 @@ const articleStructuredData = {
   ],
 };
 ---
-<Layout title={title + ' — KeyBaseZone'} description={articleDescription} ogTitle={title} ogDescription={articleDescription} ogImage={coverImage || '/images/wide.webp'} ogImageAlt={title} ogType={category ? 'article' : 'website'} publishedTime={publishedTimestamp} modifiedTime={updatedTimestamp} section={category} structuredData={articleStructuredData}>
+<Layout
+  title={title + ' — KeyBaseZone'}
+  description={articleDescription}
+  ogTitle={title}
+  ogDescription={articleDescription}
+  ogImage={coverImage || '/images/wide.webp'}
+  ogImageAlt={title}
+  ogType={category ? 'article' : 'website'}
+  publishedTime={publishedTimestamp}
+  modifiedTime={updatedTimestamp}
+  section={category}
+  hasMath={hasMath}
+  structuredData={articleStructuredData}
+>
   <Header />
-  <div class="article-cover-runway">
-    <header class:list={['article-cover', 'article-pattern-' + coverPattern]} style={`--cover-hue:${coverHue};--cover-saturation:${coverSaturation}%`} data-scroll-scene="article-cover">
-      <div class:list={['article-cover-visual', coverImage ? 'has-image' : 'pattern-only']}>
-        {coverImage && <img src={coverImage} alt={title} fetchpriority="high" />}
-        <div class="article-cover-pattern" aria-hidden="true"></div>
+  <main class="article-main">
+    <article>
+      <div class="article-cover-runway">
+        <header class:list={['article-cover', 'article-pattern-' + coverPattern]} style={`--cover-hue:${coverHue};--cover-saturation:${coverSaturation}%`} data-scroll-scene="article-cover">
+          <div class:list={['article-cover-visual', coverImage ? 'has-image' : 'pattern-only']}>
+            {coverImage && <img src={coverImage} alt={title} fetchpriority="high" />}
+            <div class="article-cover-pattern" aria-hidden="true"></div>
+          </div>
+          <div class="article-cover-copy">
+            {categoryPath && (
+              <nav class="article-cover-breadcrumb" aria-label="Breadcrumb">
+                <a class="article-cover-kicker" href={categoryPath}>{category}</a>
+              </nav>
+            )}
+            <h1>{title}</h1>
+            {deck && <p class="article-cover-deck">{deck}</p>}
+            <p class="article-cover-updated">
+              {publishedAt && <time datetime={publishedAt}>{publishedAt.replaceAll('-', '.')}</time>}
+              {publishedAt && updatedAt && <span> · </span>}
+              {updatedAt && <>최종 수정 {updatedAt.replaceAll('-', '.')}</>}
+            </p>
+            <div class="article-cover-actions">
+              <button class="article-cover-copy-url" type="button" data-copy-article-url aria-live="polite">URL 복사</button>
+            </div>
+          </div>
+        </header>
       </div>
-      <div class="article-cover-copy">
-        {category && <p class="article-cover-kicker">{category}</p>}
-        <h1>{title}</h1>
-        {deck && <p class="article-cover-deck">{deck}</p>}
-        <p class="article-cover-updated">
-          {publishedAt && <time datetime={publishedAt}>{publishedAt.replaceAll('-', '.')}</time>}
-          {publishedAt && updatedAt && <span> · </span>}
-          {updatedAt && <>최종 수정 {updatedAt.replaceAll('-', '.')}</>}
-        </p>
-        <div class="article-cover-actions">
-          <button class="article-cover-copy-url" type="button" data-copy-article-url aria-live="polite">URL 복사</button>
+      <section class="article-reading">
+        <div class="docs-layout">
+          <Sidebar />
+          <div class="markdown-content">
+            <Content />
+            {categoryPath && relatedEntries.length > 0 && (
+              <nav class="article-related" aria-label={`${category} 관련 글`}>
+                <div class="article-related-header">
+                  <h2>{category}의 다른 글</h2>
+                  <a href={categoryPath}>{category} 전체 보기 <span class="link-arrow" aria-hidden="true">↗</span></a>
+                </div>
+                <ul>
+                  {relatedEntries.map((entry) => (
+                    <li><a href={entry.path}>{entry.title}<span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+          </div>
         </div>
-      </div>
-    </header>
-  </div>
-  <section class="article-reading">
-    <div class="docs-layout">
-      <Sidebar />
-      <main class="markdown-content"><Content /></main>
-    </div>
-  </section>
+      </section>
+    </article>
+  </main>
   <Footer />
 </Layout>
 

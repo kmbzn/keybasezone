@@ -5,9 +5,26 @@ const containerLabels = {
   danger: 'DANGER', error: 'ERROR', important: 'IMPORTANT',
 };
 
+const ignoredHeadingKeywords = new Set(['참고', '출처', '참고 출처', '참고 자료', '요약', '결론', '마무리']);
+
 function textContent(node) {
-  if (node.type === 'text') return node.value;
+  if (typeof node.value === 'string') return node.value;
   return (node.children ?? []).map(textContent).join('');
+}
+
+function cleanKeyword(raw) {
+  return raw
+    .replace(/^\d+[.)]\s*/, '')
+    .replace(/[?!.:]+$/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function isConciseKeyword(term) {
+  if (term.length < 2 || term.length > 32) return false;
+  if (/^(?:https?:\/\/|\/|#|\d+(?:[.,]\d+)?%?$)/.test(term)) return false;
+  if (/[.?!]\s|다$|요$|음$|함$|임$/.test(term)) return false;
+  return true;
 }
 
 export function publicImageUrl(url, file) {
@@ -34,10 +51,17 @@ function hProperties(node, className) {
 export default function remarkBlogMarkdown() {
   return (tree, file) => {
     let hasArticleTitle = false;
+    let hasMath = false;
+    const bodyHeadings = [];
+    const proseChunks = [];
+    const termCandidates = [];
 
-    function visit(parent) {
+    function visit(parent, inNeutralizedTitle = false) {
       for (const node of parent.children ?? []) {
-        if (node.type === 'image') {
+        let isTitleNode = inNeutralizedTitle;
+        if (node.type === 'math' || node.type === 'inlineMath') {
+          hasMath = true;
+        } else if (node.type === 'image') {
           node.url = publicImageUrl(node.url, file);
         } else if (node.type === 'delete') {
           node.data ??= {};
@@ -49,9 +73,12 @@ export default function remarkBlogMarkdown() {
           ];
         } else if (node.type === 'heading' && node.depth === 1 && !hasArticleTitle) {
           hasArticleTitle = true;
+          isTitleNode = true;
           node.data ??= {};
           node.data.hName = 'div';
           node.data.hProperties = { className: ['article-title-source'], 'aria-hidden': 'true' };
+        } else if (node.type === 'heading') {
+          bodyHeadings.push(node);
         } else if (node.type === 'containerDirective') {
           const title = node.attributes?.title || '';
           node.data ??= {};
@@ -75,10 +102,69 @@ export default function remarkBlogMarkdown() {
           hProperties(node, 'code-tab-label');
         }
 
-        if (node.children) visit(node);
+        if (!isTitleNode) {
+          if (node.type === 'paragraph' || node.type === 'heading') {
+            const text = textContent(node).trim();
+            if (text && !text.startsWith('@tab ')) proseChunks.push(text);
+          } else if (node.type === 'strong' || node.type === 'inlineCode') {
+            const term = cleanKeyword(textContent(node));
+            if (isConciseKeyword(term)) termCandidates.push(term);
+          }
+        }
+
+        if (node.children && node.type !== 'code') visit(node, isTitleNode);
       }
     }
 
     visit(tree);
+
+    // Normalize body heading hierarchy so pages never skip heading levels (e.g. H1 -> H3).
+    if (bodyHeadings.length > 0) {
+      for (const heading of bodyHeadings) {
+        if (heading.depth < 2) heading.depth = 2;
+      }
+      const minDepth = Math.min(...bodyHeadings.map((heading) => heading.depth));
+      const shift = minDepth > 2 ? minDepth - 2 : 0;
+      let prevDepth = 1;
+      for (const heading of bodyHeadings) {
+        heading.depth = Math.max(2, Math.min(heading.depth - shift, prevDepth + 1));
+        prevDepth = heading.depth;
+      }
+    }
+
+    const seoSections = [];
+    const seen = new Set();
+    const seoKeywords = [];
+    const addKeyword = (raw) => {
+      const term = cleanKeyword(raw);
+      const key = term.toLowerCase();
+      if (!term || ignoredHeadingKeywords.has(term) || seen.has(key)) return;
+      seen.add(key);
+      seoKeywords.push(term);
+    };
+
+    for (const heading of bodyHeadings) {
+      const headingText = cleanKeyword(textContent(heading));
+      if (!headingText || ignoredHeadingKeywords.has(headingText)) continue;
+      if (heading.depth <= 3) seoSections.push(headingText);
+      if (headingText.length <= 40) addKeyword(headingText);
+    }
+    for (const term of termCandidates) {
+      if (seoKeywords.length >= 16) break;
+      addKeyword(term);
+    }
+
+    const wordCount = proseChunks
+      .join(' ')
+      .split(/\s+/)
+      .filter(Boolean)
+      .length;
+
+    file.data.astro ??= {};
+    file.data.astro.frontmatter ??= {};
+    file.data.astro.frontmatter.hasMath = hasMath;
+    file.data.astro.frontmatter.seoSections = seoSections;
+    file.data.astro.frontmatter.seoKeywords = seoKeywords;
+    file.data.astro.frontmatter.wordCount = wordCount;
   };
 }

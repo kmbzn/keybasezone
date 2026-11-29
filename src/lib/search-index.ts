@@ -5,12 +5,17 @@ export function normalizeCanonicalPath(pathname: string) {
   return trimmed ? `${trimmed}/` : '/';
 }
 
-// Include the main navigation and standalone pages.
+const categoryPaths = sidebar
+  .filter((section) => section.label)
+  .map((section) => `/${section.label!.toLowerCase()}/`);
+
+// Include the main navigation, category hubs, and standalone pages.
 export const searchablePaths = new Set([
   '/',
   '/contents/',
   '/mindscape/',
   '/musics/',
+  ...categoryPaths,
   ...sidebar.flatMap((section) => section.entries.map((entry) => normalizeCanonicalPath(entry.path))),
 ]);
 
