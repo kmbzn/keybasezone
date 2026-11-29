@@ -1,5 +1,4 @@
 ---
-import { fade } from 'astro:transitions';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -74,9 +73,9 @@ const topics = [
   { n: '04', icon: 'humanities', image: `${base}images/topics/humanities.webp`, title: 'Humanities', text: '역사와 언어, 음악과 사회. 서로 다른 시대와 문화의 맥락을 읽는 글', href: `${base}contents/#humanities` },
 ];
 ---
-<Layout coverTransitions title="KeyBaseZone" description={homeDescription} ogTitle="KeyBaseZone" ogDescription={homeDescription} ogImage="/images/hero-day.webp" structuredData={homeStructuredData}>
+<Layout title="KeyBaseZone" description={homeDescription} ogTitle="KeyBaseZone" ogDescription={homeDescription} ogImage="/images/hero-day.webp" structuredData={homeStructuredData}>
   <Header />
-  <main class="home-main" transition:name="cover-page" transition:animate={fade({ duration: "250ms" })}>
+  <main class="home-main">
     <div class="home-lead">
       <section class="hero hero-shadow" id="top">
         <div class="hero-copy hero-shadow-copy">
@@ -199,7 +198,7 @@ const topics = [
       <section class="brand-philosophy" aria-labelledby="brand-philosophy-title">
         <div class="brand-philosophy-intro">
           <div class="brand-philosophy-sticky">
-            <h2 class="home-heading home-heading-fit" id="brand-philosophy-title" data-scroll-pop data-pop-order="0">열정은 <strong>뜨겁게</strong>,<br /><span>행동은 <strong>절제</strong> 있게.</span></h2>
+            <h2 class="home-heading home-heading-fit" id="brand-philosophy-title" data-scroll-pop data-pop-order="0">열정은 <strong>뜨겁게</strong>,<br /><span>행동은 <strong>절제</strong>있게.</span></h2>
             <p data-scroll-pop data-pop-order="1">플레임 오렌지와 템퍼 틸은 각각 열정과 절제를 뜻합니다.<br />뜨겁게 시작하되 방향을 잃지 않는 태도가 KeyBaseZone의 기준입니다.</p>
           </div>
         </div>
@@ -231,7 +230,11 @@ const topics = [
         </div>
       </section>
 
-      <section class="contact" data-scroll-scene="contact"><h2 class="home-heading" data-scroll-pop data-pop-order="0">생각을 나누고 싶다면.</h2><p data-scroll-pop data-pop-order="1">질문과 피드백은 언제든 환영합니다.</p><a class="button button-outline" href="mailto:kmbzn24@gmail.com" data-scroll-pop data-pop-order="2" data-pop-complete-on="view">kmbzn24@gmail.com <span class="link-arrow" aria-hidden="true">↗</span></a></section>
+      <section class="contact" data-scroll-scene="contact">
+        <h2 class="home-heading" data-scroll-pop data-pop-order="0">생각을 나누고 싶다<span class="contact-heading-end">면.<img class="contact-bulb" src={`${base}images/contact-bulb.webp`} width="512" height="524" alt="" loading="lazy" decoding="async" /></span></h2>
+        <p data-scroll-pop data-pop-order="1">질문과 피드백은 언제든 환영합니다.</p>
+        <a class="button button-outline" href="mailto:kmbzn24@gmail.com" data-scroll-pop data-pop-order="2" data-pop-complete-on="view">kmbzn24@gmail.com <span class="link-arrow" aria-hidden="true">↗</span></a>
+      </section>
     </div>
   </main>
   <Footer />
@@ -239,6 +242,26 @@ const topics = [
 
 <script>
   import '../lib/hero-shadow';
+
+  const contact = document.querySelector<HTMLElement>('.contact');
+  const contactHeading = contact?.querySelector<HTMLElement>('h2');
+  const bulbAnchor = contactHeading?.querySelector<HTMLElement>('.contact-heading-end');
+
+  if (contact && contactHeading && bulbAnchor) {
+    const centerBulb = () => {
+      const anchorRight = contactHeading.offsetLeft + bulbAnchor.offsetLeft + bulbAnchor.offsetWidth;
+      const centerX = (contact.clientWidth - anchorRight) / 2;
+      const centerY = contact.clientHeight / 2 - contactHeading.offsetTop - bulbAnchor.offsetTop;
+      bulbAnchor.style.setProperty('--contact-bulb-center-x', `${centerX}px`);
+      bulbAnchor.style.setProperty('--contact-bulb-center-y', `${centerY}px`);
+    };
+
+    const observer = new ResizeObserver(centerBulb);
+    observer.observe(contact);
+    observer.observe(contactHeading);
+    document.fonts.ready.then(centerBulb);
+    centerBulb();
+  }
 
   interface CurrentWeather {
     temperature_2m: number;
@@ -265,175 +288,162 @@ const topics = [
     change: number;
   }
 
-  function initializeMarketGlance() {
-    const marketTrack = document.querySelector<HTMLElement>('[data-market-track]');
-    const marketPages = marketTrack ? [...marketTrack.querySelectorAll<HTMLElement>('[data-market-page]')] : [];
-    const marketViewport = document.querySelector<HTMLElement>('.market-glance-viewport');
+  const marketTrack = document.querySelector<HTMLElement>('[data-market-track]');
+  const marketPages = marketTrack ? [...marketTrack.querySelectorAll<HTMLElement>('[data-market-page]')] : [];
+  const marketViewport = document.querySelector<HTMLElement>('.market-glance-viewport');
 
-    if (marketTrack && marketViewport && marketPages.length > 0) {
-      let activePage = 0;
-      const marketItems = [...marketTrack.querySelectorAll<HTMLElement>('.market-glance-item')];
-      const fitMarketItems = () => {
-        for (const item of marketItems) {
-          item.style.removeProperty('--market-fit');
-          if (item.clientWidth > 0 && item.scrollWidth > item.clientWidth + 1) {
-            const scale = Math.max(0.6, (item.clientWidth / item.scrollWidth) * 0.96);
-            item.style.setProperty('--market-fit', scale.toFixed(3));
-          }
+  if (marketTrack && marketViewport && marketPages.length > 0) {
+    let activePage = 0;
+    const marketItems = [...marketTrack.querySelectorAll<HTMLElement>('.market-glance-item')];
+    const fitMarketItems = () => {
+      for (const item of marketItems) {
+        item.style.removeProperty('--market-fit');
+        if (item.clientWidth > 0 && item.scrollWidth > item.clientWidth + 1) {
+          const scale = Math.max(0.6, (item.clientWidth / item.scrollWidth) * 0.96);
+          item.style.setProperty('--market-fit', scale.toFixed(3));
         }
-      };
-      const positionMarketPage = () => {
-        fitMarketItems();
-        const pageHeight = marketPages[0].getBoundingClientRect().height;
-        marketViewport.style.setProperty('--market-page-height', `${pageHeight}px`);
-        marketTrack.style.transform = `translateY(-${activePage * pageHeight}px)`;
-      };
+      }
+    };
+    const positionMarketPage = () => {
+      fitMarketItems();
+      const pageHeight = marketPages[0].getBoundingClientRect().height;
+      marketViewport.style.setProperty('--market-page-height', `${pageHeight}px`);
+      marketTrack.style.transform = `translateY(-${activePage * pageHeight}px)`;
+    };
 
+    positionMarketPage();
+    new ResizeObserver(positionMarketPage).observe(marketPages[0]);
+    window.setInterval(() => {
+      activePage = (activePage + 1) % marketPages.length;
       positionMarketPage();
-      const observer = new ResizeObserver(positionMarketPage);
-      observer.observe(marketPages[0]);
-      const rotation = window.setInterval(() => {
-        activePage = (activePage + 1) % marketPages.length;
-        positionMarketPage();
-        marketPages.forEach((page, index) => page.setAttribute('aria-hidden', String(index !== activePage)));
-      }, 10_000);
+      marketPages.forEach((page, index) => page.setAttribute('aria-hidden', String(index !== activePage)));
+    }, 10_000);
 
-      const fetchQuotes = async (region: string, symbols: string[]) => {
-        const response = await fetch(`https://scanner.tradingview.com/${region}/scan`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain' },
-          body: JSON.stringify({ symbols: { tickers: symbols }, columns: ['close', 'change'] }),
+    const fetchQuotes = async (region: string, symbols: string[]) => {
+      const response = await fetch(`https://scanner.tradingview.com/${region}/scan`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ symbols: { tickers: symbols }, columns: ['close', 'change'] }),
+      });
+      if (!response.ok) throw new Error(`TradingView ${region} scanner responded with HTTP ${response.status}`);
+      const payload = await response.json() as TradingViewScanResponse;
+      const quotes = new Map<string, MarketQuote>();
+      for (const row of payload.data ?? []) {
+        const [close, change] = row.d;
+        if (typeof close === 'number' && Number.isFinite(close) && typeof change === 'number' && Number.isFinite(change)) {
+          quotes.set(row.s, { close, change });
+        }
+      }
+      for (const symbol of symbols) {
+        if (!quotes.has(symbol)) throw new Error(`TradingView returned no current quote for ${symbol}`);
+      }
+      return quotes;
+    };
+
+    const formatQuote = (symbol: string, value: number) => {
+      if (symbol === 'BITSTAMP:BTCUSD') return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
+      if (symbol === 'FX_IDC:USDKRW') return new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 }).format(value);
+      if (symbol === 'ECONOMICS:KRINTR' || symbol === 'ECONOMICS:USINTR') return `${value.toFixed(2)}%`;
+      if (symbol === 'KRX:005930' || symbol === 'KRX:000660') return `₩${new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 0 }).format(value)}`;
+      return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(value);
+    };
+
+    const formatChange = (change: number) => `${change > 0 ? '+' : ''}${change.toFixed(2)}%`;
+
+    const updateMarketQuotes = async () => {
+      try {
+        const [crypto, korea, america, forex, rates] = await Promise.all([
+          fetchQuotes('crypto', ['BITSTAMP:BTCUSD']),
+          fetchQuotes('korea', ['KRX:KOSPI', 'KRX:005930', 'KRX:000660']),
+          fetchQuotes('america', ['SP:SPX', 'NASDAQ:IXIC']),
+          fetchQuotes('forex', ['FX_IDC:USDKRW']),
+          fetchQuotes('global', ['ECONOMICS:KRINTR', 'ECONOMICS:USINTR']),
+        ]);
+        const quotes = new Map([...crypto, ...korea, ...america, ...forex, ...rates]);
+        marketTrack.querySelectorAll<HTMLElement>('[data-market-value]').forEach((element) => {
+          const symbol = element.dataset.marketValue;
+          const quote = symbol ? quotes.get(symbol) : undefined;
+          if (symbol && quote) element.textContent = formatQuote(symbol, quote.close);
         });
-        if (!response.ok) throw new Error(`TradingView ${region} scanner responded with HTTP ${response.status}`);
-        const payload = await response.json() as TradingViewScanResponse;
-        const quotes = new Map<string, MarketQuote>();
-        for (const row of payload.data ?? []) {
-          const [close, change] = row.d;
-          if (typeof close === 'number' && Number.isFinite(close) && typeof change === 'number' && Number.isFinite(change)) {
-            quotes.set(row.s, { close, change });
+        marketTrack.querySelectorAll<HTMLElement>('[data-market-change]').forEach((element) => {
+          const symbol = element.dataset.marketChange;
+          const quote = symbol ? quotes.get(symbol) : undefined;
+          if (symbol && quote) {
+            element.textContent = formatChange(quote.change);
+            element.classList.toggle('market-change-up', quote.change > 0);
+            element.classList.toggle('market-change-down', quote.change < 0);
+            element.classList.toggle('market-change-flat', quote.change === 0);
           }
+        });
+        positionMarketPage();
+      } catch (error) {
+        console.error('Unable to load market quotes:', error);
+      }
+    };
+
+    const updateWeather = async () => {
+      try {
+        const [weatherResponse, airQualityResponse] = await Promise.all([
+          fetch('https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current=temperature_2m,relative_humidity_2m,weather_code&timezone=Asia%2FSeoul'),
+          fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=37.5665&longitude=126.9780&current=pm2_5&timezone=Asia%2FSeoul'),
+        ]);
+        if (!weatherResponse.ok || !airQualityResponse.ok) {
+          throw new Error(`Open-Meteo responded with HTTP ${weatherResponse.status}/${airQualityResponse.status}`);
         }
-        for (const symbol of symbols) {
-          if (!quotes.has(symbol)) throw new Error(`TradingView returned no current quote for ${symbol}`);
+
+        const [weather, airQuality] = await Promise.all([
+          weatherResponse.json() as Promise<WeatherResponse>,
+          airQualityResponse.json() as Promise<AirQualityResponse>,
+        ]);
+        const current = weather.current;
+        const particulateMatter = airQuality.current?.pm2_5;
+        if (!current || !Number.isFinite(current.temperature_2m) || !Number.isFinite(current.relative_humidity_2m) || !Number.isFinite(current.weather_code) || !Number.isFinite(particulateMatter)) {
+          throw new Error('Open-Meteo returned incomplete current conditions');
         }
-        return quotes;
-      };
 
-      const formatQuote = (symbol: string, value: number) => {
-        if (symbol === 'BITSTAMP:BTCUSD') return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
-        if (symbol === 'FX_IDC:USDKRW') return new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 }).format(value);
-        if (symbol === 'ECONOMICS:KRINTR' || symbol === 'ECONOMICS:USINTR') return `${value.toFixed(2)}%`;
-        if (symbol === 'KRX:005930' || symbol === 'KRX:000660') return `₩${new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 0 }).format(value)}`;
-        return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(value);
-      };
+        const setValue = (selector: string, value: string) => {
+          const element = marketTrack?.querySelector<HTMLElement>(selector);
+          if (element) element.textContent = value;
+        };
+        setValue('[data-weather-temperature]', `${Math.round(current.temperature_2m)}°`);
+        setValue('[data-weather-condition]', getWeatherCondition(current.weather_code));
+        setValue('[data-weather-humidity]', `${Math.round(current.relative_humidity_2m)}%`);
+        setValue('[data-weather-pm25]', `${Math.round(particulateMatter)} µg/m³`);
+        setValue('[data-air-quality-status]', getAirQualityStatus(particulateMatter));
+        positionMarketPage();
+      } catch (error) {
+        console.error('Unable to load Seoul weather and air quality:', error);
+        marketTrack.querySelectorAll<HTMLElement>(
+          '[data-weather-temperature], [data-weather-condition], [data-weather-humidity], [data-weather-pm25], [data-air-quality-status]',
+        ).forEach((element) => { element.textContent = '--'; });
+        positionMarketPage();
+      }
+    };
 
-      const formatChange = (change: number) => `${change > 0 ? '+' : ''}${change.toFixed(2)}%`;
+    const getWeatherCondition = (code: number) => {
+      if (code === 0) return '맑음';
+      if (code <= 2) return '구름 조금';
+      if (code === 3) return '흐림';
+      if (code <= 48) return '안개';
+      if (code <= 57) return '이슬비';
+      if (code <= 67) return '비';
+      if (code <= 77) return '눈';
+      if (code <= 82) return '소나기';
+      if (code <= 86) return '눈 소나기';
+      if (code <= 99) return '뇌우';
+      return '날씨';
+    };
 
-      const updateMarketQuotes = async () => {
-        try {
-          const [crypto, korea, america, forex, rates] = await Promise.all([
-            fetchQuotes('crypto', ['BITSTAMP:BTCUSD']),
-            fetchQuotes('korea', ['KRX:KOSPI', 'KRX:005930', 'KRX:000660']),
-            fetchQuotes('america', ['SP:SPX', 'NASDAQ:IXIC']),
-            fetchQuotes('forex', ['FX_IDC:USDKRW']),
-            fetchQuotes('global', ['ECONOMICS:KRINTR', 'ECONOMICS:USINTR']),
-          ]);
-          const quotes = new Map([...crypto, ...korea, ...america, ...forex, ...rates]);
-          marketTrack.querySelectorAll<HTMLElement>('[data-market-value]').forEach((element) => {
-            const symbol = element.dataset.marketValue;
-            const quote = symbol ? quotes.get(symbol) : undefined;
-            if (symbol && quote) element.textContent = formatQuote(symbol, quote.close);
-          });
-          marketTrack.querySelectorAll<HTMLElement>('[data-market-change]').forEach((element) => {
-            const symbol = element.dataset.marketChange;
-            const quote = symbol ? quotes.get(symbol) : undefined;
-            if (symbol && quote) {
-              element.textContent = formatChange(quote.change);
-              element.classList.toggle('market-change-up', quote.change > 0);
-              element.classList.toggle('market-change-down', quote.change < 0);
-              element.classList.toggle('market-change-flat', quote.change === 0);
-            }
-          });
-          positionMarketPage();
-        } catch (error) {
-          console.error('Unable to load market quotes:', error);
-        }
-      };
+    const getAirQualityStatus = (pm25: number) => {
+      if (pm25 <= 15) return '좋음';
+      if (pm25 <= 35) return '보통';
+      if (pm25 <= 75) return '나쁨';
+      return '매우 나쁨';
+    };
 
-      const updateWeather = async () => {
-        try {
-          const [weatherResponse, airQualityResponse] = await Promise.all([
-            fetch('https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current=temperature_2m,relative_humidity_2m,weather_code&timezone=Asia%2FSeoul'),
-            fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=37.5665&longitude=126.9780&current=pm2_5&timezone=Asia%2FSeoul'),
-          ]);
-          if (!weatherResponse.ok || !airQualityResponse.ok) {
-            throw new Error(`Open-Meteo responded with HTTP ${weatherResponse.status}/${airQualityResponse.status}`);
-          }
-
-          const [weather, airQuality] = await Promise.all([
-            weatherResponse.json() as Promise<WeatherResponse>,
-            airQualityResponse.json() as Promise<AirQualityResponse>,
-          ]);
-          const current = weather.current;
-          const particulateMatter = airQuality.current?.pm2_5;
-          if (!current || !Number.isFinite(current.temperature_2m) || !Number.isFinite(current.relative_humidity_2m) || !Number.isFinite(current.weather_code) || !Number.isFinite(particulateMatter)) {
-            throw new Error('Open-Meteo returned incomplete current conditions');
-          }
-
-          const setValue = (selector: string, value: string) => {
-            const element = marketTrack?.querySelector<HTMLElement>(selector);
-            if (element) element.textContent = value;
-          };
-          setValue('[data-weather-temperature]', `${Math.round(current.temperature_2m)}°`);
-          setValue('[data-weather-condition]', getWeatherCondition(current.weather_code));
-          setValue('[data-weather-humidity]', `${Math.round(current.relative_humidity_2m)}%`);
-          setValue('[data-weather-pm25]', `${Math.round(particulateMatter)} µg/m³`);
-          setValue('[data-air-quality-status]', getAirQualityStatus(particulateMatter));
-          positionMarketPage();
-        } catch (error) {
-          console.error('Unable to load Seoul weather and air quality:', error);
-          marketTrack.querySelectorAll<HTMLElement>(
-            '[data-weather-temperature], [data-weather-condition], [data-weather-humidity], [data-weather-pm25], [data-air-quality-status]',
-          ).forEach((element) => { element.textContent = '--'; });
-          positionMarketPage();
-        }
-      };
-
-      const getWeatherCondition = (code: number) => {
-        if (code === 0) return '맑음';
-        if (code <= 2) return '구름 조금';
-        if (code === 3) return '흐림';
-        if (code <= 48) return '안개';
-        if (code <= 57) return '이슬비';
-        if (code <= 67) return '비';
-        if (code <= 77) return '눈';
-        if (code <= 82) return '소나기';
-        if (code <= 86) return '눈 소나기';
-        if (code <= 99) return '뇌우';
-        return '날씨';
-      };
-
-      const getAirQualityStatus = (pm25: number) => {
-        if (pm25 <= 15) return '좋음';
-        if (pm25 <= 35) return '보통';
-        if (pm25 <= 75) return '나쁨';
-        return '매우 나쁨';
-      };
-
-      void updateMarketQuotes();
-      void updateWeather();
-      const marketRefresh = window.setInterval(() => void updateMarketQuotes(), 60_000);
-      const weatherRefresh = window.setInterval(() => void updateWeather(), 10 * 60_000);
-
-      document.addEventListener('astro:before-swap', () => {
-        observer.disconnect();
-        window.clearInterval(rotation);
-        window.clearInterval(marketRefresh);
-        window.clearInterval(weatherRefresh);
-      }, { once: true });
-    }
+    void updateMarketQuotes();
+    void updateWeather();
+    window.setInterval(() => void updateMarketQuotes(), 60_000);
+    window.setInterval(() => void updateWeather(), 10 * 60_000);
   }
-
-  initializeMarketGlance();
-  document.addEventListener('astro:after-swap', initializeMarketGlance);
 </script>

@@ -1,5 +1,4 @@
 ---
-import { fade } from 'astro:transitions';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -30,9 +29,9 @@ const contentsStructuredData = {
   ],
 };
 ---
-<Layout coverTransitions title="Contents | KeyBaseZone" description={contentsDescription} ogTitle="Contents | KeyBaseZone" ogDescription={contentsDescription} ogImage="/images/contents-cover.png" structuredData={contentsStructuredData}>
+<Layout title="Contents | KeyBaseZone" description={contentsDescription} ogTitle="Contents | KeyBaseZone" ogDescription={contentsDescription} ogImage="/images/contents-cover.png" structuredData={contentsStructuredData}>
   <Header />
-  <main class="contents-page" transition:name="cover-page" transition:animate={fade({ duration: "250ms" })}>
+  <main class="contents-page">
     <section class="contents-hero hero-shadow">
       <div class="contents-hero-copy hero-shadow-copy">
         <h1 class="home-heading">Contents</h1>

@@ -204,9 +204,25 @@ a:is(:hover,:focus-visible) .link-arrow{
 .button-outline:is(:hover,:focus-visible){background:#fff;color:#111}
 
 /* Contact */
-.contact{position:relative;z-index:3;text-align:center;padding:116px 24px 124px;background:#111;color:#f3f1e9}
-.contact h2{font-weight:750;letter-spacing:0;margin:0 0 14px}
+.contact{position:relative;z-index:3;overflow:clip;text-align:center;padding:116px 24px 124px;background:#111;color:#f3f1e9}
+.contact h2{position:relative;isolation:isolate;font-weight:750;letter-spacing:0;margin:0 0 14px}
+.contact-heading-end{position:relative}
+.contact-bulb{
+  position:absolute;
+  z-index:-1;
+  inset-inline-start:calc(100% + var(--contact-bulb-center-x,0px));
+  inset-block-start:var(--contact-bulb-center-y,50%);
+  width:clamp(155.7px,26.73vw,364.5px);
+  max-width:none;
+  height:auto;
+  /* Center the visible bulb inside its asymmetric transparent margins. */
+  transform:translate(-55%,-50%);
+  pointer-events:none;
+}
 .contact>p{color:#c8c7bf;font-size:var(--minimum-text-size);margin:0 0 28px}
+@media(width < 960px){
+  .contact-bulb{width:clamp(155.7px,32.805vw,279.9px)}
+}
 
 /* Footer */
 .site-footer{position:relative;z-index:5;padding:42px max(40px,calc((100% - 1320px)/2)) 28px;border-top:1px solid var(--line);background:var(--paper);font-size:var(--minimum-text-size)}
