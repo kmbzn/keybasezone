@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import CoverTransitions from '../components/CoverTransitions.astro';
 import { isSearchablePath, normalizeCanonicalPath } from '../lib/search-index';
 import '../styles/editorial.css';
 const {
@@ -14,6 +15,7 @@ const {
   modifiedTime = '',
   section = '',
   hasMath = false,
+  coverTransitions = false,
   structuredData = null,
 } = Astro.props;
 const siteUrl = Astro.site ?? new URL('https://kmbzn.com');
@@ -24,6 +26,7 @@ const sitemapUrl = new URL('/sitemap.xml', siteUrl).href;
 const serializedStructuredData = structuredData ? JSON.stringify(structuredData).replace(/</g, '\\u003c') : '';
 ---
 <!doctype html><html lang="ko-KR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" />
+{coverTransitions && <CoverTransitions />}
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)" />
@@ -41,7 +44,11 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
   </defs>
 </svg>
 <slot /><script>
-  (() => {
+  const initialViewportHeight = parseFloat(document.documentElement.style.getPropertyValue('--initial-viewport-height'));
+
+  function initializeScrolling() {
+    const listeners = new AbortController();
+    const { signal } = listeners;
     const scenes = [...document.querySelectorAll<HTMLElement>('[data-scroll-scene]')];
     const brandStage = document.querySelector<HTMLElement>('.brand-color-stage');
     const mindscape = document.querySelector<HTMLElement>('[data-scroll-scene="mindscape"]');
@@ -51,8 +58,11 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
     const popCache = new WeakMap<HTMLElement, number>();
     const isTouchViewport = window.matchMedia('(pointer: coarse)').matches;
     let lastWidth = window.innerWidth;
-    const initialViewportHeight = parseFloat(document.documentElement.style.getPropertyValue('--initial-viewport-height'));
     let sceneRaf = 0;
+
+    if (initialViewportHeight) {
+      document.documentElement.style.setProperty('--initial-viewport-height', `${initialViewportHeight}px`);
+    }
 
     const popMeta = pops.map((el) => ({
       el,
@@ -160,12 +170,17 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
       scheduleScenes();
     };
 
+    document.addEventListener('astro:before-swap', () => {
+      listeners.abort();
+      window.cancelAnimationFrame(sceneRaf);
+    }, { once: true });
+
     if (scenes.length || pops.length) {
       document.documentElement.dataset.scrollReady = '1';
       refreshPopMeta();
       updateScenes();
-      window.addEventListener('scroll', scheduleScenes, { passive: true });
-      window.addEventListener('resize', handleResize, { passive: true });
+      window.addEventListener('scroll', scheduleScenes, { passive: true, signal });
+      window.addEventListener('resize', handleResize, { passive: true, signal });
     }
 
     // Smooth wheel scrolling for desktop (PC)
@@ -250,15 +265,19 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
         targetY = Math.min(maxScroll(), Math.max(0, targetY + delta));
         if (!smoothRaf) smoothRaf = window.requestAnimationFrame(stepSmooth);
       },
-      { passive: false }
+      { passive: false, signal }
     );
 
-    window.addEventListener('pointerdown', stopSmooth, { passive: true });
+    document.addEventListener('astro:before-swap', stopSmooth, { once: true });
+    window.addEventListener('pointerdown', stopSmooth, { passive: true, signal });
     window.addEventListener('keydown', (event: KeyboardEvent) => {
       if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) {
         stopSmooth();
       }
-    }, { passive: true });
-    window.addEventListener('hashchange', stopSmooth, { passive: true });
-  })();
+    }, { passive: true, signal });
+    window.addEventListener('hashchange', stopSmooth, { passive: true, signal });
+  }
+
+  initializeScrolling();
+  document.addEventListener('astro:after-swap', initializeScrolling);
 </script></body></html>
