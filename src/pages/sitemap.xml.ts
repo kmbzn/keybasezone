@@ -1,5 +1,4 @@
 import type { APIRoute } from 'astro';
-import { getCategoryHubs } from '../data/categories';
 import {
   getContentLastModifiedDate,
   getContentLastModifiedTimestamps,
@@ -16,7 +15,6 @@ export const GET: APIRoute = ({ site }) => {
 
   const lastModifiedTimestamps = getContentLastModifiedTimestamps();
   const publicationDates = getContentPublicationDates();
-  const categoryDates = new Map(getCategoryHubs().map((category) => [category.slug, category.latestDate]));
   const latestSiteDate = [...lastModifiedTimestamps.values(), ...publicationDates.values()]
     .map((timestamp) => timestamp.slice(0, 10))
     .filter(Boolean)
@@ -27,8 +25,7 @@ export const GET: APIRoute = ({ site }) => {
     const slug = pathname.replace(/^\/|\/$/g, '');
     let lastmod = latestSiteDate;
     if (slug && slug !== 'contents') {
-      lastmod = categoryDates.get(slug)
-        || getContentLastModifiedDate(lastModifiedTimestamps, slug)
+      lastmod = getContentLastModifiedDate(lastModifiedTimestamps, slug)
         || getContentPublicationDate(publicationDates, slug)
         || latestSiteDate;
     }
