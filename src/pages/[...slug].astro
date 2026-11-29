@@ -165,36 +165,35 @@ const articleStructuredData = {
   structuredData={articleStructuredData}
 >
   <Header />
-  <main class="article-main">
-    <article>
-      <div class="article-cover-runway">
-        <header class:list={['article-cover', 'article-pattern-' + coverPattern]} style={`--cover-hue:${coverHue};--cover-saturation:${coverSaturation}%`} data-scroll-scene="article-cover">
-          <div class:list={['article-cover-visual', coverImage ? 'has-image' : 'pattern-only']}>
-            {coverImage && <img src={coverImage} alt={title} fetchpriority="high" />}
-            <div class="article-cover-pattern" aria-hidden="true"></div>
-          </div>
-          <div class="article-cover-copy">
-            {categoryPath && (
-              <nav class="article-cover-breadcrumb" aria-label="Breadcrumb">
-                <a class="article-cover-kicker" href={categoryPath}>{category}</a>
-              </nav>
-            )}
-            <h1>{title}</h1>
-            {deck && <p class="article-cover-deck">{deck}</p>}
-            <p class="article-cover-updated">
-              {publishedAt && <time datetime={publishedAt}>{publishedAt.replaceAll('-', '.')}</time>}
-              {publishedAt && updatedAt && <span> · </span>}
-              {updatedAt && <>최종 수정 {updatedAt.replaceAll('-', '.')}</>}
-            </p>
-            <div class="article-cover-actions">
-              <button class="article-cover-copy-url" type="button" data-copy-article-url aria-live="polite">URL 복사</button>
+  <div class="article-shell">
+    <main class="article-main">
+      <article class="article-entry">
+        <div class="article-cover-runway">
+          <header class:list={['article-cover', 'article-pattern-' + coverPattern]} style={`--cover-hue:${coverHue};--cover-saturation:${coverSaturation}%`} data-scroll-scene="article-cover">
+            <div class:list={['article-cover-visual', coverImage ? 'has-image' : 'pattern-only']}>
+              {coverImage && <img src={coverImage} alt={title} fetchpriority="high" />}
+              <div class="article-cover-pattern" aria-hidden="true"></div>
             </div>
-          </div>
-        </header>
-      </div>
-      <section class="article-reading">
-        <div class="docs-layout">
-          <Sidebar />
+            <div class="article-cover-copy">
+              {categoryPath && (
+                <nav class="article-cover-breadcrumb" aria-label="Breadcrumb">
+                  <a class="article-cover-kicker" href={categoryPath}>{category}</a>
+                </nav>
+              )}
+              <h1>{title}</h1>
+              {deck && <p class="article-cover-deck">{deck}</p>}
+              <p class="article-cover-updated">
+                {publishedAt && <time datetime={publishedAt}>{publishedAt.replaceAll('-', '.')}</time>}
+                {publishedAt && updatedAt && <span> · </span>}
+                {updatedAt && <>최종 수정 {updatedAt.replaceAll('-', '.')}</>}
+              </p>
+              <div class="article-cover-actions">
+                <button class="article-cover-copy-url" type="button" data-copy-article-url aria-live="polite">URL 복사</button>
+              </div>
+            </div>
+          </header>
+        </div>
+        <section class="article-reading">
           <div class="markdown-content">
             <Content />
             {categoryPath && relatedEntries.length > 0 && (
@@ -211,10 +210,11 @@ const articleStructuredData = {
               </nav>
             )}
           </div>
-        </div>
-      </section>
-    </article>
-  </main>
+        </section>
+      </article>
+    </main>
+    <Sidebar />
+  </div>
   <Footer />
 </Layout>
 

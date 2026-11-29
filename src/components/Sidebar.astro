@@ -3,8 +3,16 @@ import { getSidebarEntryTitle, sidebar } from '../data/sidebar';
 import { normalizeCanonicalPath } from '../lib/search-index';
 const currentPath = normalizeCanonicalPath(Astro.url.pathname);
 ---
-<aside class="sidebar" aria-label="문서 사이드바">
-  <nav class="sidebar-desktop">
+<aside class="sidebar" aria-label="문서 사이드바" data-nosnippet>
+  <button
+    type="button"
+    class="sidebar-toggle"
+    aria-expanded="false"
+    aria-controls="sidebar-nav"
+  >
+    문서 목록
+  </button>
+  <nav id="sidebar-nav" class="sidebar-nav" aria-label="전체 게시물 목록">
     {sidebar.map((section) => section.label && section.collapsible === false ? (
       <section class="sidebar-section sidebar-fixed">
         <h2>{section.label}</h2>
@@ -19,22 +27,16 @@ const currentPath = normalizeCanonicalPath(Astro.url.pathname);
       <ul class="sidebar-root">{section.entries.map((entry) => <li><a class:list={{ active: currentPath === entry.path }} href={entry.path}>{getSidebarEntryTitle(entry)}</a></li>)}</ul>
     ))}
   </nav>
-  <details class="sidebar-mobile">
-    <summary>문서 목록</summary>
-    <nav>
-      {sidebar.map((section) => section.label && section.collapsible === false ? (
-        <section class="sidebar-section sidebar-fixed">
-          <h2>{section.label}</h2>
-          <ul>{section.entries.map((entry) => <li><a class:list={{ active: currentPath === entry.path }} href={entry.path}>{getSidebarEntryTitle(entry)}</a></li>)}</ul>
-        </section>
-      ) : section.label ? (
-        <details class="sidebar-section" open={section.entries.some((entry) => entry.path === currentPath)}>
-          <summary>{section.label}</summary>
-          <ul>{section.entries.map((entry) => <li><a class:list={{ active: currentPath === entry.path }} href={entry.path}>{getSidebarEntryTitle(entry)}</a></li>)}</ul>
-        </details>
-      ) : (
-        <ul class="sidebar-root">{section.entries.map((entry) => <li><a class:list={{ active: currentPath === entry.path }} href={entry.path}>{getSidebarEntryTitle(entry)}</a></li>)}</ul>
-      ))}
-    </nav>
-  </details>
 </aside>
+
+<script>
+  const sidebar = document.querySelector<HTMLElement>('.sidebar');
+  const toggle = sidebar?.querySelector<HTMLButtonElement>('.sidebar-toggle');
+
+  toggle?.addEventListener('click', () => {
+    if (!sidebar) return;
+    const isOpen = sidebar.dataset.open === 'true';
+    sidebar.dataset.open = isOpen ? 'false' : 'true';
+    toggle.setAttribute('aria-expanded', String(!isOpen));
+  });
+</script>
