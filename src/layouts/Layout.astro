@@ -9,12 +9,15 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 const rssUrl = new URL('/rss.xml', siteUrl).href;
 ---
 <!doctype html><html lang="ko-KR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)" />
 <script is:inline>
   if (window.matchMedia('(pointer: coarse)').matches) {
     document.documentElement.style.setProperty('--initial-viewport-height', `${window.innerHeight}px`);
   }
 </script>
-<link rel="canonical" href={canonicalUrl} /><link rel="alternate" type="application/rss+xml" title="KeyBaseZone RSS Feed" href={rssUrl} />{!isSearchablePath(Astro.url.pathname) && <meta name="robots" content="noindex" />}<meta name="description" content={description} /><meta name="theme-color" content="#f7f6f2" /><meta property="og:type" content="website" /><meta property="og:site_name" content="KeyBaseZone" /><meta property="og:title" content={ogTitle} /><meta property="og:description" content={ogDescription} /><meta property="og:url" content={canonicalUrl} /><meta property="og:image" content={absoluteOgImage} /><meta property="og:image:alt" content="KeyBaseZone" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={ogTitle} /><meta name="twitter:description" content={ogDescription} /><meta name="twitter:image" content={absoluteOgImage} /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" /><link rel="icon" type="image/x-icon" href="/images/favicon.ico" /><title>{title}</title></head><body><slot /><script>
+<link rel="canonical" href={canonicalUrl} /><link rel="alternate" type="application/rss+xml" title="KeyBaseZone RSS Feed" href={rssUrl} />{!isSearchablePath(Astro.url.pathname) && <meta name="robots" content="noindex" />}<meta name="description" content={description} /><meta property="og:type" content="website" /><meta property="og:site_name" content="KeyBaseZone" /><meta property="og:title" content={ogTitle} /><meta property="og:description" content={ogDescription} /><meta property="og:url" content={canonicalUrl} /><meta property="og:image" content={absoluteOgImage} /><meta property="og:image:alt" content="KeyBaseZone" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={ogTitle} /><meta name="twitter:description" content={ogDescription} /><meta name="twitter:image" content={absoluteOgImage} /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" /><link rel="icon" type="image/x-icon" href="/images/favicon.ico" /><title>{title}</title></head><body><slot /><script>
   (() => {
     const scenes = [...document.querySelectorAll<HTMLElement>('[data-scroll-scene]')];
     const mindscape = document.querySelector<HTMLElement>('[data-scroll-scene="mindscape"]');

@@ -36,7 +36,7 @@ const featuredStories = articleSections.flatMap((section) => section.entries.map
 })).sort((a, b) => getSortTimestamp(b.publicationTimestamp) - getSortTimestamp(a.publicationTimestamp)).slice(0, 6);
 const topics = [
   { n: '01', icon: 'computer', image: `${base}images/topics/computer-science.webp`, title: 'Computer Science', text: '운영체제, 데이터베이스, 자료 구조와 네트워크. 원리를 익히고 다뤄 본 경험', href: `${base}contents/#projects` },
-  { n: '02', icon: 'design', image: `${base}images/topics/design.webp`, title: 'Design', text: '시각 아이덴티티와 타이포그래피, 제품과 인터페이스. 형태와 쓰임새에 대한 관찰', href: `${base}contents/#design` },
+  { n: '02', icon: 'design', image: `${base}images/topics/design.webp`, title: 'Design', text: '시각 아이덴티티와 타이포그래피. 형태에 대한 관찰', href: `${base}contents/#design` },
   { n: '03', icon: 'life', image: `${base}images/topics/technology-life.webp`, title: 'Technology & Life', text: '기기 활용과 수리, 금융과 소비, 건강과 운동. 일상에서 마주하는 기술과 선택', href: `${base}contents/#wellness` },
   { n: '04', icon: 'humanities', image: `${base}images/topics/humanities.webp`, title: 'Humanities', text: '역사와 언어, 음악과 사회. 서로 다른 시대와 문화의 맥락을 읽는 글', href: `${base}contents/#humanities` },
 ];
@@ -49,7 +49,7 @@ const topics = [
         <div class="hero-copy">
           <h1 class="home-heading"><span class="flame-highlight"><strong>배우고</strong>, <strong>만들고</strong>,</span><br /><span class="temper-highlight"><strong>기록한</strong></span> <span class="hero-highlight-white"><strong>것들.</strong></span></h1>
           <p class="hero-description">컴퓨터 과학부터 디자인과 일상까지.<br />직접 익히고 써 본 것들을 한곳에 모았습니다.</p>
-          <div class="hero-actions"><a class="button button-outline" href={`${base}contents/`}>콘텐츠 둘러보기 <span>↗</span></a></div>
+          <div class="hero-actions"><a class="button button-outline" href={`${base}contents/`}>콘텐츠 둘러보기 <span class="link-arrow" aria-hidden="true">↗</span></a></div>
         </div>
         <div class="hero-image"><img src={`${base}images/wide.webp`} alt="" /></div>
       </section>
@@ -79,20 +79,19 @@ const topics = [
             </div>
           </div>
         </div>
-        <p class="market-glance-status" data-market-status role="status" aria-live="polite"></p>
       </section>
     </div>
 
     <div class="hero-curtain-layer">
       <section class="journal-section" id="latest" data-scroll-scene="journal">
-        <div class="editorial-heading" data-scroll-pop data-pop-order="0"><div><h2 class="home-heading">최근 <strong>기록</strong></h2></div><a href={`${base}contents/`}>전체 글 보기 <span>↗</span></a></div>
+        <div class="editorial-heading" data-scroll-pop data-pop-order="0"><div><h2 class="home-heading">최근 <strong>기록</strong></h2></div><a href={`${base}contents/`}>전체 글 보기 <span class="link-arrow" aria-hidden="true">↗</span></a></div>
         <div class="journal-grid">
           {featuredStories.map((story, index) => (
-            <a class:list={["journal-card", `journal-card-${index + 1}`]} href={story.entry.path} style={`--card-index:${index}`} data-scroll-pop data-pop-order={index % 3}>
+            <a class="journal-card" href={story.entry.path} data-scroll-pop data-pop-order={index % 3}>
               <div class="journal-image">
                 {story.image ? <img src={story.image} alt="" loading="lazy" /> : <span class="journal-pattern" aria-hidden="true"></span>}
                 <span class="journal-category">{story.category}</span>
-                <span class="journal-image-arrow" aria-hidden="true">↗</span>
+                <span class="journal-image-arrow link-arrow" aria-hidden="true">↗</span>
                 <div class="journal-card-overlay">
                   <div class="journal-card-meta"><span><time datetime={story.publicationTimestamp}>{story.publishedAt.replaceAll('-', '.')}</time></span></div>
                   <h3>{story.title}</h3>
@@ -110,13 +109,13 @@ const topics = [
       <div class="intro-details">
         <div class="intro-profile">
           <p data-scroll-pop data-pop-order="0">서울에서 컴퓨터 과학을 전공하고 있습니다.<br />기술을 파고드는 일에서 시작해 디자인과 일상, 인문학까지 관심의 폭을 넓히며 기록을 남깁니다.</p>
-          <table class="profile-specs" data-scroll-pop data-pop-order="1"><tbody><tr><th>Region</th><td>Seoul, South Korea</td></tr><tr><th>GitHub</th><td><a href="https://github.com/kmbzn" target="_blank" rel="noreferrer">github.com/kmbzn ↗</a></td></tr><tr><th>Instagram</th><td><a href="https://instagram.com/kmbzn" target="_blank" rel="noreferrer">@kmbzn ↗</a></td></tr><tr><th>University</th><td>Hanyang Univ. (Class of ’21)</td></tr><tr><th>Major</th><td>Dept. of Computer Science</td></tr><tr><th>High School</th><td>Joongdong High, 112th</td></tr></tbody></table>
+          <table class="profile-specs" data-scroll-pop data-pop-order="1"><tbody><tr><th>Region</th><td>Seoul, South Korea</td></tr><tr><th>GitHub</th><td><a href="https://github.com/kmbzn" target="_blank" rel="noreferrer">github.com/kmbzn <span class="link-arrow" aria-hidden="true">↗</span></a></td></tr><tr><th>Instagram</th><td><a href="https://instagram.com/kmbzn" target="_blank" rel="noreferrer">@kmbzn <span class="link-arrow" aria-hidden="true">↗</span></a></td></tr><tr><th>University</th><td>Hanyang Univ. (Class of ’21)</td></tr><tr><th>Major</th><td>Dept. of Computer Science</td></tr><tr><th>High School</th><td>Joongdong High, 112th</td></tr></tbody></table>
         </div>
         <div class="profile-stats">
           <section class="github-contributions" aria-labelledby="github-contributions-title" data-scroll-pop data-pop-order="0">
             <div class="github-contributions-heading">
               <h2 id="github-contributions-title">GitHub contributions</h2>
-              <a href="https://github.com/kmbzn" target="_blank" rel="noreferrer">github.com/kmbzn ↗</a>
+              <a href="https://github.com/kmbzn" target="_blank" rel="noreferrer">github.com/kmbzn <span class="link-arrow" aria-hidden="true">↗</span></a>
             </div>
             <a class="github-contributions-chart" href="https://github.com/kmbzn" target="_blank" rel="noreferrer" aria-label="GitHub contributions graph for kmbzn">
               <img src="https://ghchart.rshah.org/kmbzn" alt="kmbzn GitHub contributions over the past year" loading="lazy" />
@@ -125,10 +124,10 @@ const topics = [
           <section class="solvedac-stats" aria-labelledby="solvedac-stats-title" data-scroll-pop data-pop-order="1">
             <div class="github-contributions-heading">
               <h2 id="solvedac-stats-title">solved.ac stats</h2>
-              <a href="https://solved.ac/profile/kmbzn24" target="_blank" rel="noreferrer">solved.ac/kmbzn24 ↗</a>
+              <a href="https://solved.ac/profile/kmbzn24" target="_blank" rel="noreferrer">solved.ac/kmbzn24 <span class="link-arrow" aria-hidden="true">↗</span></a>
             </div>
             <a class="solvedac-stats-card" href="https://solved.ac/profile/kmbzn24" target="_blank" rel="noreferrer" aria-label="solved.ac 통계 카드: kmbzn24">
-              <img src={`${base}images/solvedac-stats.svg?v=2`} alt="kmbzn24 solved.ac 통계: Gold II, 문제 해결 311개 (2026년 10월 기준)" loading="lazy" />
+              <img src={`${base}images/solvedac-stats.svg?v=3`} alt="kmbzn24 solved.ac 통계: Gold II, 문제 해결 311개 (2026년 10월 기준)" loading="lazy" />
             </a>
           </section>
         </div>
@@ -140,13 +139,13 @@ const topics = [
         <div class="section-heading" data-scroll-pop data-pop-order="0"><div><h2 class="home-heading">다루는 <strong>분야</strong></h2></div></div>
         <div class="topic-grid">{topics.map((topic, index) => (
           <div class="topic-slot" data-scroll-pop data-pop-order={index}>
-            <a class:list={['topic', `topic-${topic.icon}`]} href={topic.href} style={`--topic-index:${index}`}>
+            <a class:list={['topic', `topic-${topic.icon}`]} href={topic.href}>
               <span class="topic-number">{topic.n}</span>
               <span class="topic-icon" aria-hidden="true">
                 <img src={topic.image} alt="" loading="lazy" />
               </span>
               <div class="topic-copy"><h3>{topic.title}</h3><p>{topic.text}</p></div>
-              <span class="topic-mark" aria-hidden="true">↗</span>
+              <span class="topic-mark link-arrow" aria-hidden="true">↗</span>
             </a>
           </div>
         ))}</div>
@@ -157,7 +156,7 @@ const topics = [
       <div class="mindscape-runway">
         <section class="mindscape-preview" data-scroll-scene="mindscape">
           <div class="mindscape-art"><img src={`${base}images/android-chrome-512x512.png`} alt="KeyBaseZone 불꽃 아이콘" /></div>
-          <div class="mindscape-copy"><h2 class="home-heading home-heading-fit" data-scroll-pop data-pop-order="0" data-pop-complete-on="view">Key<strong>BaseZone</strong></h2><p data-scroll-pop data-pop-order="1" data-pop-complete-on="view">본질을 여는 열쇠, 생각을 쌓는 토대, 기록과 작업이 모이는 공간. KeyBaseZone이라는 이름의 뜻과 방향을 담았습니다.</p><a class="button button-outline" href={`${base}mindscape/`} data-scroll-pop data-pop-order="2" data-pop-complete-on="view">Mindscape 보기 <span>↗</span></a></div>
+          <div class="mindscape-copy"><h2 class="home-heading home-heading-fit" data-scroll-pop data-pop-order="0" data-pop-complete-on="view">Key<strong>BaseZone</strong></h2><p data-scroll-pop data-pop-order="1" data-pop-complete-on="view">본질을 여는 열쇠, 생각을 쌓는 토대, 기록과 작업이 모이는 공간. KeyBaseZone이라는 이름의 뜻과 방향을 담았습니다.</p><a class="button button-outline" href={`${base}mindscape/`} data-scroll-pop data-pop-order="2" data-pop-complete-on="view">Mindscape 보기 <span class="link-arrow" aria-hidden="true">↗</span></a></div>
         </section>
       </div>
 
@@ -196,7 +195,7 @@ const topics = [
         </div>
       </section>
 
-      <section class="contact" data-scroll-scene="contact"><h2 class="home-heading" data-scroll-pop data-pop-order="0">생각을 나누고 싶다면.</h2><p data-scroll-pop data-pop-order="1">질문과 피드백은 언제든 환영합니다.</p><a class="button button-outline" href="mailto:kmbzn24@gmail.com" data-scroll-pop data-pop-order="2" data-pop-complete-on="view">kmbzn24@gmail.com <span>↗</span></a></section>
+      <section class="contact" data-scroll-scene="contact"><h2 class="home-heading" data-scroll-pop data-pop-order="0">생각을 나누고 싶다면.</h2><p data-scroll-pop data-pop-order="1">질문과 피드백은 언제든 환영합니다.</p><a class="button button-outline" href="mailto:kmbzn24@gmail.com" data-scroll-pop data-pop-order="2" data-pop-complete-on="view">kmbzn24@gmail.com <span class="link-arrow" aria-hidden="true">↗</span></a></section>
     </div>
   </main>
   <Footer />
@@ -269,7 +268,6 @@ const topics = [
   const marketTrack = document.querySelector<HTMLElement>('[data-market-track]');
   const marketPages = marketTrack ? [...marketTrack.querySelectorAll<HTMLElement>('[data-market-page]')] : [];
   const marketViewport = document.querySelector<HTMLElement>('.market-glance-viewport');
-  const marketStatus = document.querySelector<HTMLElement>('[data-market-status]');
 
   if (marketTrack && marketViewport && marketPages.length > 0) {
     let activePage = 0;
@@ -354,13 +352,9 @@ const topics = [
             element.classList.toggle('market-change-flat', quote.change === 0);
           }
         });
-        if (marketStatus?.textContent === '시세 정보를 불러오지 못했습니다') {
-          marketStatus.textContent = '';
-        }
         positionMarketPage();
       } catch (error) {
         console.error('Unable to load market quotes:', error);
-        if (marketStatus) marketStatus.textContent = '시세 정보를 불러오지 못했습니다';
       }
     };
 
@@ -393,13 +387,13 @@ const topics = [
         setValue('[data-weather-humidity]', `${Math.round(current.relative_humidity_2m)}%`);
         setValue('[data-weather-pm25]', `${Math.round(particulateMatter)} µg/m³`);
         setValue('[data-air-quality-status]', getAirQualityStatus(particulateMatter));
-        if (marketStatus?.textContent === '날씨 정보를 불러오지 못했습니다') {
-          marketStatus.textContent = '';
-        }
         positionMarketPage();
       } catch (error) {
         console.error('Unable to load Seoul weather and air quality:', error);
-        if (marketStatus) marketStatus.textContent = '날씨 정보를 불러오지 못했습니다';
+        marketTrack.querySelectorAll<HTMLElement>(
+          '[data-weather-temperature], [data-weather-condition], [data-weather-humidity], [data-weather-pm25], [data-air-quality-status]',
+        ).forEach((element) => { element.textContent = '--'; });
+        positionMarketPage();
       }
     };
 
