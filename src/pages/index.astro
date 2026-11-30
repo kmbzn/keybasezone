@@ -231,7 +231,8 @@ const topics = [
       </section>
 
       <section class="contact" data-scroll-scene="contact">
-        <h2 class="home-heading" data-scroll-pop data-pop-order="0">생각을 나누고 싶다<span class="contact-heading-end">면.<img class="contact-bulb" src={`${base}images/contact-bulb.webp`} width="512" height="524" alt="" loading="lazy" decoding="async" /></span></h2>
+        <img class="contact-bulb" src={`${base}images/contact-bulb.webp`} width="512" height="524" alt="" loading="lazy" decoding="async" />
+        <h2 class="home-heading" data-scroll-pop data-pop-order="0">생각을 나누고 싶다면.</h2>
         <p data-scroll-pop data-pop-order="1">질문과 피드백은 언제든 환영합니다.</p>
         <a class="button button-outline" href="mailto:kmbzn24@gmail.com" data-scroll-pop data-pop-order="2" data-pop-complete-on="view">kmbzn24@gmail.com <span class="link-arrow" aria-hidden="true">↗</span></a>
       </section>
@@ -242,26 +243,6 @@ const topics = [
 
 <script>
   import '../lib/hero-shadow';
-
-  const contact = document.querySelector<HTMLElement>('.contact');
-  const contactHeading = contact?.querySelector<HTMLElement>('h2');
-  const bulbAnchor = contactHeading?.querySelector<HTMLElement>('.contact-heading-end');
-
-  if (contact && contactHeading && bulbAnchor) {
-    const centerBulb = () => {
-      const anchorRight = contactHeading.offsetLeft + bulbAnchor.offsetLeft + bulbAnchor.offsetWidth;
-      const centerX = (contact.clientWidth - anchorRight) / 2;
-      const centerY = contact.clientHeight / 2 - contactHeading.offsetTop - bulbAnchor.offsetTop;
-      bulbAnchor.style.setProperty('--contact-bulb-center-x', `${centerX}px`);
-      bulbAnchor.style.setProperty('--contact-bulb-center-y', `${centerY}px`);
-    };
-
-    const observer = new ResizeObserver(centerBulb);
-    observer.observe(contact);
-    observer.observe(contactHeading);
-    document.fonts.ready.then(centerBulb);
-    centerBulb();
-  }
 
   interface CurrentWeather {
     temperature_2m: number;

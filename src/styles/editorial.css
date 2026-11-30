@@ -205,24 +205,21 @@ a:is(:hover,:focus-visible) .link-arrow{
 
 /* Contact */
 .contact{position:relative;z-index:3;overflow:clip;text-align:center;padding:116px 24px 124px;background:#111;color:#f3f1e9}
-.contact h2{position:relative;isolation:isolate;font-weight:750;letter-spacing:0;margin:0 0 14px}
-.contact-heading-end{position:relative}
+.contact h2{position:relative;font-weight:750;letter-spacing:0;margin:0 0 14px}
 .contact-bulb{
   position:absolute;
   z-index:-1;
-  inset-inline-start:calc(100% + var(--contact-bulb-center-x,0px));
-  inset-block-start:var(--contact-bulb-center-y,50%);
-  width:clamp(155.7px,26.73vw,364.5px);
+  left:75%;
+  top:50%;
+  width:auto;
   max-width:none;
-  height:auto;
-  /* Center the visible bulb inside its asymmetric transparent margins. */
-  transform:translate(-55%,-50%);
+  /* Scale and center the visible artwork within the transparent source image. */
+  height:calc(100% * 2 / 3 * 524 / 472);
+  transform:translate(-54.79%,-50.19%);
+  opacity:.5;
   pointer-events:none;
 }
 .contact>p{color:#c8c7bf;font-size:var(--minimum-text-size);margin:0 0 28px}
-@media(width < 960px){
-  .contact-bulb{width:clamp(155.7px,32.805vw,279.9px)}
-}
 
 /* Footer */
 .site-footer{position:relative;z-index:5;padding:42px max(40px,calc((100% - 1320px)/2)) 28px;border-top:1px solid var(--line);background:var(--paper);font-size:var(--minimum-text-size)}
@@ -508,6 +505,15 @@ html[data-scroll-ready="1"] .brand-color-temper{
   .topic h3{font-size:18px}
   .contact{padding:78px 20px 86px}
   .site-footer{padding:32px 22px 24px}
+  .tech-logos{
+    width:calc(100% + 32px);
+    margin-inline:-16px;
+    flex-wrap:nowrap;
+    justify-content:safe center;
+    gap:clamp(4px,1.6vw,.7rem);
+    overflow-x:auto;
+  }
+  .tech-logos>a{flex:none}
   .contents-hero{padding:48px 22px}
   .contents-hero-description{max-width:34ch;font-size:var(--minimum-text-size)}
   .contents-jump{gap:7px}
