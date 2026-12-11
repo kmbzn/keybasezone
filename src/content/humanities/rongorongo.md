@@ -5,7 +5,7 @@ description: '이스터섬에 남은 롱고롱고 목판 문자는 어떤 기록
 
 # 롱고롱고(Rongorongo)
 
-![롱고롱고 문자가 새겨진 목판](/images/articles/rongorongo-tablet.png)
+![롱고롱고 문자가 새겨진 목판](/images/articles/rongorongo-tablet.webp)
 
 ## 개요
 

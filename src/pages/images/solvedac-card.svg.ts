@@ -25,7 +25,7 @@ export const GET: APIRoute = async () => {
     // Keep the reference snapshot available during upstream outages.
   }
 
-  return new Response(card.replace('</style>', `${darkMode}</style>`), {
+  return new Response(card.replace(/Hangyang/g, 'Hanyang').replace('</style>', `${darkMode}</style>`), {
     headers: { 'Content-Type': 'image/svg+xml; charset=utf-8' },
   });
 };

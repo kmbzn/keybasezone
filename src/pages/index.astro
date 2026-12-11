@@ -10,7 +10,7 @@ import { getArticleCover } from '../lib/article-cover.mjs';
 import { getArticleTitle } from '../lib/article-title.mjs';
 const base = import.meta.env.BASE_URL;
 const solvedacProfile = 'https://solved.ac/profile/kmbzn24';
-const solvedacCard = `${base}images/solvedac-card.svg`;
+const solvedacCard = `${base}images/solvedac-card.svg${import.meta.env.DEV ? '/' : ''}`;
 const articleSections = sidebar.filter((section) => section.label);
 const publicationTimestamps = getContentPublicationTimestamps();
 const documents = import.meta.glob('../content/**/*.md', { eager: true });
