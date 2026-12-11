@@ -1,7 +1,7 @@
 ---
 title: "2026 노벨상 수상자와 부문별 학문적 의의"
 cover: "/images/article-covers/humanities-nobel-prize-2026.webp"
-description: '2026년 노벨상 여섯 부문의 수상자와 업적, 학문적 의의를 정리합니다.'
+description: '2026년 노벨상 여섯 부문의 수상자와 업적, 학문적 의의'
 ---
 
 2026년 노벨상은 총 6개 부문에서 10명이 수상했습니다. 수상자는 10월 5일부터 12일까지 발표되었으며, 시상식은 12월 10일 스웨덴 스톡홀름과 노르웨이 오슬로에서 개최되었습니다. 부문별 상금은 1,200만 스웨덴 크로나입니다. *[AP](https://apnews.com/article/59f410161da668de7e5a9c2bc3ce6204), [Anadolu Agency](https://www.aa.com.tr/en/world/2026-nobel-laureates-receive-awards-in-stockholm-oslo/4154970)*
