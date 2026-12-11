@@ -11,6 +11,7 @@ const sections: SidebarSection[] = [
     label: "Projects",
     collapsible: false,
     entries: [
+      { path: "/projects/vscode-matcha/" },
       { path: "/projects/monoscreen/" },
       { path: "/projects/winemoji/" },
       { path: "/projects/dunggeunmo/" },
