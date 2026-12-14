@@ -77,11 +77,11 @@ const topics = [
   <Header />
   <main class="home-main">
     <div class="home-lead">
-      <section class="hero hero-shadow" id="top">
-        <div class="hero-copy hero-shadow-copy">
-          <h1 class="home-heading"><span class="flame-highlight"><strong>배우고</strong>, <strong>만들고</strong>,</span><br /><span class="temper-highlight"><strong>기록한</strong></span> <span class="hero-highlight-white"><strong>것들.</strong></span></h1>
-          <p class="hero-description">컴퓨터 과학부터 디자인과 일상까지.<br />직접 익히고 써 본 것들을 한곳에 모았습니다.</p>
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <h1 class="home-heading hero-statement"><span class="hero-statement-line">모든 것이 정답으로 주어지는 시대,</span><span class="hero-statement-line">그럼에도 <strong class="flame-highlight">본질을 향해서</strong></span><span class="hero-statement-line"><strong class="temper-highlight">끊임없이 질문하며</strong> 나아가다.</span></h1>
           <div class="hero-actions"><a class="button button-outline" href={`${base}contents/`}>콘텐츠 둘러보기 <span class="link-arrow" aria-hidden="true">↗</span></a></div>
+          <a class="hero-scroll-cue" href="#latest" aria-label="아래 최근 기록으로 스크롤"><span class="hero-scroll-mouse" aria-hidden="true"></span></a>
         </div>
         <picture class="hero-image">
           <source media="(prefers-color-scheme: dark)" srcset={`${base}images/hero-night.webp`} type="image/webp" />
@@ -242,7 +242,12 @@ const topics = [
 </Layout>
 
 <script>
-  import '../lib/hero-shadow';
+  document.querySelector<HTMLAnchorElement>('.hero-scroll-cue')?.addEventListener('click', (event) => {
+    const target = document.getElementById('latest');
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   interface CurrentWeather {
     temperature_2m: number;
