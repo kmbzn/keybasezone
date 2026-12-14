@@ -242,11 +242,32 @@ const topics = [
 </Layout>
 
 <script>
+  let heroScrollFrame = 0;
+  const cancelHeroScroll = () => {
+    cancelAnimationFrame(heroScrollFrame);
+    heroScrollFrame = 0;
+  };
+  for (const eventName of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+    window.addEventListener(eventName, cancelHeroScroll, { passive: true });
+  }
   document.querySelector<HTMLAnchorElement>('.hero-scroll-cue')?.addEventListener('click', (event) => {
     const target = document.getElementById('latest');
     if (!target) return;
     event.preventDefault();
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    cancelHeroScroll();
+    const startY = window.scrollY;
+    const endY = Math.min(
+      startY + target.getBoundingClientRect().top,
+      document.documentElement.scrollHeight - window.innerHeight,
+    );
+    const startedAt = performance.now();
+    const animate = (now: number) => {
+      const progress = Math.min(1, (now - startedAt) / 1000);
+      const eased = progress < .5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
+      window.scrollTo({ top: startY + (endY - startY) * eased, behavior: 'instant' });
+      heroScrollFrame = progress < 1 ? requestAnimationFrame(animate) : 0;
+    };
+    heroScrollFrame = requestAnimationFrame(animate);
   });
 
   interface CurrentWeather {
