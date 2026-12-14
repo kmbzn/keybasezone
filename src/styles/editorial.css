@@ -206,7 +206,7 @@ a:is(:hover,:focus-visible) .link-arrow{
 .brand-color-copy h3+p{max-width:38ch;font-size:clamp(max(var(--minimum-text-size),16px),1.35vw,20px);line-height:1.65}
 
 :is(.home-main,.contents-hero) .home-heading{font-size:clamp(35px,calc(18.4px + 5.45vw),88px);letter-spacing:-.015em;overflow-wrap:anywhere}
-.home-main .hero-statement{position:absolute;top:40%;left:0;width:100%;max-width:none;font-size:min(61.2px,4.76cqi);line-height:1.35;color:#fff;margin:0;transform:translateY(-50%)}
+.home-main .hero-statement{position:absolute;top:40%;left:50%;width:max-content;max-width:none;font-size:min(61.2px,4.76cqi);line-height:1.35;color:#fff;margin:0;transform:translate(-50%,-50%)}
 .hero-statement-line{display:block;white-space:nowrap}
 .home-main .home-heading.home-heading-fit{font-size:min(88px,var(--heading-fit-size,13cqi));white-space:nowrap;overflow-wrap:normal}
 
@@ -358,12 +358,20 @@ a:is(:hover,:focus-visible) .link-arrow{
 /* ==========================================================================
    Scroll-Linked Choreography (Desktop: Sticky Stacking, Pinned Scrollytelling,
    Layered Parallax, Curtain Reveal, Mask Reveal, Scroll Scrubbing)
-   Zero scroll hijacking — 100% native browser scrolling.
+   Scroll effects share the display-synchronized wheel animation loop.
    ========================================================================== */
+/* Pop progress is local to each element; avoid restyling its descendants per frame. */
+@property --pop{
+  syntax:"<number>";
+  inherits:false;
+  initial-value:1;
+}
 html[data-scroll-ready="1"] [data-scroll-pop]{
   opacity:var(--pop,1);
   transform:translate3d(0,calc((1 - var(--pop,1)) * 72px),0) scale(calc(.68 + var(--pop,1) * .32));
   transform-origin:center bottom;
+}
+html[data-scroll-ready="1"] [data-scroll-pop][data-scroll-active]{
   will-change:transform,opacity;
 }
 @media(min-width:960px){

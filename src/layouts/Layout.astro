@@ -49,6 +49,8 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
     const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
     const cache = new WeakMap<HTMLElement, { enter: number; progress: number; through: number; pin: number }>();
     const popCache = new WeakMap<HTMLElement, number>();
+    const active = new Set<HTMLElement>([...scenes, ...pops]);
+    const leaving = new Set<HTMLElement>();
     const isTouchViewport = window.matchMedia('(pointer: coarse)').matches;
     let lastWidth = window.innerWidth;
     const initialViewportHeight = parseFloat(document.documentElement.style.getPropertyValue('--initial-viewport-height'));
@@ -63,6 +65,26 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
       scene: el.dataset.popCompleteOn === 'view' ? el.closest<HTMLElement>('[data-scroll-scene]') : null,
     }));
 
+    // Heights do not change with scroll transforms. Invalidate only on layout changes.
+    const heights = new Map<HTMLElement, number>();
+    const rects = new Map<HTMLElement, DOMRect>();
+    const readRect = (el: HTMLElement) => {
+      let rect = rects.get(el);
+      if (!rect) {
+        rect = el.getBoundingClientRect();
+        rects.set(el, rect);
+      }
+      return rect;
+    };
+    const readHeight = (el: HTMLElement) => {
+      let height = heights.get(el);
+      if (height === undefined) {
+        height = el.offsetHeight;
+        heights.set(el, height);
+      }
+      return height;
+    };
+
     const refreshPopMeta = () => {
       for (const item of popMeta) {
         item.isSticky = Boolean(item.stickyHost && window.getComputedStyle(item.stickyHost).position === 'sticky');
@@ -75,16 +97,18 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
       const scrollBottomGap = document.documentElement.scrollHeight - (window.scrollY + vh);
       const bottomBoost = scrollBottomGap < 180 ? clamp(1 - scrollBottomGap / 180) : 0;
 
-      // Batch all DOM reads before any style writes to avoid layout thrashing during scroll.
-      const brandStageHeight = brandStage?.offsetHeight || vh;
-      const sceneReads = scenes.map((el) => ({ el, rect: el.getBoundingClientRect() }));
-      const popReads = popMeta.map((item) => ({
+      // Share measurements across scenes, pop elements and sticky hosts.
+      // Finish all reads before style writes to avoid forced layout during scroll.
+      rects.clear();
+      const brandStageHeight = brandStage ? readHeight(brandStage) : vh;
+      const sceneReads = scenes.filter((el) => active.has(el)).map((el) => ({ el, rect: readRect(el) }));
+      const popReads = popMeta.filter((item) => active.has(item.el)).map((item) => ({
         item,
         prevPop: popCache.get(item.el) ?? 1,
-        rect: item.el.getBoundingClientRect(),
-        offsetHeight: item.el.offsetHeight,
-        stickyTop: item.isSticky && item.stickyHost ? item.stickyHost.getBoundingClientRect().top : 0,
-        sceneBottom: item.scene ? item.scene.getBoundingClientRect().bottom : 0,
+        rect: readRect(item.el),
+        offsetHeight: readHeight(item.el),
+        stickyTop: item.isSticky && item.stickyHost ? readRect(item.stickyHost).top : 0,
+        sceneBottom: item.scene ? readRect(item.scene).bottom : 0,
       }));
 
       let mindscapePinned = false;
@@ -93,7 +117,7 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
         const isPinned = el === mindscape && Math.abs(rect.top) < 1;
         if (el === mindscape) {
           mindscapePinned = isPinned;
-          el.toggleAttribute('data-pinned', isPinned);
+          if (el.hasAttribute('data-pinned') !== isPinned) el.toggleAttribute('data-pinned', isPinned);
         }
 
         const enter = clamp((vh - rect.top) / (vh * 0.65));
@@ -102,20 +126,18 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
         const pinHeight = el.dataset.scrollScene === 'brand' ? brandStageHeight : vh;
         const pin = height > pinHeight ? clamp(-rect.top / (height - pinHeight)) : progress;
 
+        const next = { enter, progress, through, pin };
         const prev = cache.get(el);
-        if (
-          !prev ||
-          Math.abs(prev.enter - enter) > 0.0005 ||
-          Math.abs(prev.progress - progress) > 0.0005 ||
-          Math.abs(prev.through - through) > 0.0005 ||
-          Math.abs(prev.pin - pin) > 0.0005
-        ) {
-          el.style.setProperty('--enter', enter.toFixed(4));
-          el.style.setProperty('--progress', progress.toFixed(4));
-          el.style.setProperty('--through', through.toFixed(4));
-          el.style.setProperty('--pin', pin.toFixed(4));
-          cache.set(el, { enter, progress, through, pin });
+        // Write only the properties consumed by this scene's effects.
+        const kind = el.dataset.scrollScene;
+        const properties: Array<keyof typeof next> = kind === 'journal' || kind === 'mindscape'
+          ? ['enter', 'through'] : kind === 'brand' ? ['pin'] : kind === 'article-cover' ? ['progress'] : [];
+        for (const key of properties) {
+          if (!prev || next[key].toFixed(5) !== prev[key].toFixed(5)) {
+            el.style.setProperty(`--${key}`, next[key].toFixed(5));
+          }
         }
+        cache.set(el, next);
       }
 
       for (const { item, prevPop, rect, offsetHeight, stickyTop, sceneBottom } of popReads) {
@@ -138,15 +160,19 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
           raw = Math.max(raw, bottomBoost);
         }
         const eased = raw * raw * (3 - 2 * raw);
-        if (Math.abs(prevPop - eased) > 0.0005 || !popCache.has(el)) {
-          el.style.setProperty('--pop', eased.toFixed(4));
+        if (prevPop.toFixed(5) !== eased.toFixed(5) || !popCache.has(el)) {
+          el.style.setProperty('--pop', eased.toFixed(5));
           popCache.set(el, eased);
         }
       }
+      // Apply the final offscreen state once, then stop measuring that element.
+      for (const el of leaving) active.delete(el);
+      leaving.clear();
     };
 
     let isSmoothAnimating = false;
 
+    // requestAnimationFrame follows the display refresh rate without an FPS cap.
     const scheduleScenes = () => {
       if (isSmoothAnimating) return;
       if (!sceneRaf) sceneRaf = window.requestAnimationFrame(updateScenes);
@@ -156,6 +182,7 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
       const nextWidth = window.innerWidth;
       if (isTouchViewport && nextWidth === lastWidth) return;
       lastWidth = nextWidth;
+      heights.clear();
       refreshPopMeta();
       scheduleScenes();
     };
@@ -164,8 +191,29 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
       document.documentElement.dataset.scrollReady = '1';
       refreshPopMeta();
       updateScenes();
+      const visibilityObserver = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          const el = entry.target as HTMLElement;
+          active.add(el);
+          if (entry.isIntersecting) leaving.delete(el);
+          else leaving.add(el);
+          if (el.hasAttribute('data-scroll-pop')) {
+            el.toggleAttribute('data-scroll-active', entry.isIntersecting);
+          }
+        }
+        scheduleScenes();
+      }, { rootMargin: '300px 0px' });
+      for (const el of new Set([...scenes, ...pops])) visibilityObserver.observe(el);
       window.addEventListener('scroll', scheduleScenes, { passive: true });
       window.addEventListener('resize', handleResize, { passive: true });
+      // Images, fonts and responsive content can resize without a window resize.
+      const layoutObserver = new ResizeObserver(() => {
+        heights.clear();
+        scheduleScenes();
+      });
+      layoutObserver.observe(document.body);
+      for (const el of pops) layoutObserver.observe(el);
+      if (brandStage) layoutObserver.observe(brandStage);
     }
 
     // Smooth wheel scrolling for desktop (PC)
@@ -206,9 +254,11 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
     };
 
     const stepSmooth = (now: number) => {
-      const dt = lastTime ? Math.min(1 / 30, Math.max(1 / 240, (now - lastTime) / 1000)) : 1 / 60;
+      const dt = Math.min(1 / 30, Math.max(0, (now - lastTime) / 1000));
       lastTime = now;
-      const factor = 1 - Math.exp(-14 * dt);
+      // Same easing curve, using arithmetic and actual display frame timing.
+      const x = 14 * dt;
+      const factor = x / (1 + x / 2 + x * x / 12);
       currentY += (targetY - currentY) * factor;
 
       if (Math.abs(targetY - currentY) < 0.25) {
@@ -242,8 +292,12 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
         if (!isSmoothAnimating) {
           currentY = window.scrollY;
           targetY = currentY;
-          lastTime = 0;
+          lastTime = performance.now();
           isSmoothAnimating = true;
+          if (sceneRaf) {
+            window.cancelAnimationFrame(sceneRaf);
+            sceneRaf = 0;
+          }
           document.documentElement.style.scrollBehavior = 'auto';
         }
 

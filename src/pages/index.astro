@@ -263,7 +263,10 @@ const topics = [
     const startedAt = performance.now();
     const animate = (now: number) => {
       const progress = Math.min(1, (now - startedAt) / 1000);
-      const eased = progress < .5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
+      const remaining = 1 - progress;
+      const eased = progress < .5
+        ? 4 * progress * progress * progress
+        : 1 - 4 * remaining * remaining * remaining;
       window.scrollTo({ top: startY + (endY - startY) * eased, behavior: 'instant' });
       heroScrollFrame = progress < 1 ? requestAnimationFrame(animate) : 0;
     };
