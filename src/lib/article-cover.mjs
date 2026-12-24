@@ -2,12 +2,8 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const categoryLabels = {
-  a: 'Study notes', ai: 'AI', brands: 'Brands', cs: 'Computer science',
-  db: 'Databases', design: 'Design', ds: 'Data science', finance: 'Finance', humanities: 'Humanities',
-  mp: 'Microprocessors', pl: 'Programming languages', products: 'Products', projects: 'Projects',
-  rc: 'Research', se: 'Software engineering', wellness: 'Wellness',
-};
+// Other categories are the capitalized directory name.
+const categoryLabels = { ai: 'AI' };
 
 function getCoverImage(cover) {
   if (typeof cover !== 'string' || !cover.trim()) return '';
@@ -105,7 +101,7 @@ export async function getCoverColors(coverImage, fallbackHue) {
   }
 }
 
-export function getArticleCover(slug, markdown, frontmatter = {}) {
+export function getArticleCover(slug, frontmatter = {}) {
   const categoryKey = slug.split('/')[0];
   const coverHue = [...slug].reduce((hue, char) => (hue * 31 + char.charCodeAt(0)) % 360, 17);
   const coverPattern = [...slug].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 6;

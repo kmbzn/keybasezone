@@ -4,7 +4,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getSidebarEntryTitle, sidebar } from '../data/sidebar';
 
-const sections = sidebar.filter((section) => section.label);
 const siteUrl = Astro.site ?? new URL('https://kmbzn.com');
 const contentsUrl = new URL('/contents/', siteUrl).href;
 const contentsDescription = '컴퓨터 과학, AI, 웰니스, 인문학, 디자인, 브랜드, 금융, 제품까지 KeyBaseZone의 분야별 전체 글 목록입니다.';
@@ -37,14 +36,14 @@ const contentsStructuredData = {
         <div class="contents-hero-text">
         <h1 class="home-heading">Contents</h1>
         </div>
-        <nav class="contents-jump" aria-label="카테고리 바로가기">{sections.map((section) => <a href={`#${section.label?.toLowerCase()}`}>{section.label}</a>)}</nav>
+        <nav class="contents-jump" aria-label="카테고리 바로가기">{sidebar.map((section) => <a href={`#${section.label.toLowerCase()}`}>{section.label}</a>)}</nav>
       </div>
       <div class="hero-image"><img src={`${import.meta.env.BASE_URL}images/contents-cover.webp`} alt="" aria-hidden="true" fetchpriority="high" /></div>
     </section>
     <section class="contents-grid-layer">
       <div class="contents-grid" aria-label="콘텐츠 카테고리">
-        {sections.map((section, index) => (
-          <article class="content-category" id={section.label?.toLowerCase()} style={`--category-index:${index}`}>
+        {sidebar.map((section, index) => (
+          <article class="content-category" id={section.label.toLowerCase()} style={`--category-index:${index}`}>
             <span>{String(index + 1).padStart(2, '0')}</span>
             <h2>{section.label}</h2>
             <ul>

@@ -1,29 +1,8 @@
 import rss from '@astrojs/rss';
 import type { APIRoute } from 'astro';
-import { readFileSync, statSync } from 'node:fs';
-import path from 'node:path';
-import { getArticleCover } from '../lib/article-cover.mjs';
-import { getArticleTitle } from '../lib/article-title.mjs';
-import {
-  getContentLastModifiedTimestamp,
-  getContentLastModifiedTimestamps,
-  getContentPublicationTimestamp,
-  getContentPublicationTimestamps,
-} from '../lib/content-dates.mjs';
-
-interface MarkdownFrontmatter {
-  title?: string;
-  description?: string;
-  cover?: string;
-  published?: string | Date;
-  pubDate?: string | Date;
-  date?: string | Date;
-  draft?: boolean;
-}
-
-interface MarkdownModule {
-  frontmatter?: MarkdownFrontmatter;
-}
+import { statSync } from 'node:fs';
+import { articles } from '../lib/articles';
+import { getLastModifiedTimestamp, getPublicationTimestamp } from '../lib/content-dates.mjs';
 
 function parseValidDate(value: string | Date | undefined): Date | null {
   if (!value) return null;
@@ -51,30 +30,16 @@ function createExcerpt(markdown: string, fallback: string): string {
 export const GET: APIRoute = (context) => {
   const site = context.site ?? new URL('https://kmbzn.com');
   const rssUrl = new URL('/rss.xml', site).href;
-  const documents = import.meta.glob<MarkdownModule>('../content/**/*.md', { eager: true });
-  const publicationTimestamps = getContentPublicationTimestamps();
-  const lastModifiedTimestamps = getContentLastModifiedTimestamps();
 
-  const items = Object.entries(documents)
-    .filter(([filePath, module]) => {
-      if (filePath.endsWith('/README.md')) return false;
-      if (module.frontmatter?.draft === true) return false;
-      const slug = filePath.split('/content/')[1].replace(/\.md$/, '');
-      return slug.includes('/');
-    })
-    .map(([filePath, module]) => {
-      const slug = filePath.split('/content/')[1].replace(/\.md$/, '');
-      const markdownPath = path.join(process.cwd(), 'src/content', `${slug}.md`);
-      const markdown = readFileSync(markdownPath, 'utf8');
-      const frontmatter = module.frontmatter ?? {};
-      const title = getArticleTitle(slug, markdown, frontmatter.title);
-      const cover = getArticleCover(slug, markdown, frontmatter);
+  const items = articles
+    .filter(({ slug, frontmatter }) => slug.includes('/') && frontmatter.draft !== true)
+    .map(({ slug, title, markdown, frontmatter, cover }) => {
       const description = cover.deck.trim() || createExcerpt(markdown, title);
       const pubDate =
-        parseValidDate(getContentPublicationTimestamp(publicationTimestamps, slug)) ??
+        parseValidDate(getPublicationTimestamp(slug)) ??
         parseValidDate(frontmatter.published ?? frontmatter.pubDate ?? frontmatter.date) ??
-        parseValidDate(getContentLastModifiedTimestamp(lastModifiedTimestamps, slug)) ??
-        statSync(markdownPath).mtime;
+        parseValidDate(getLastModifiedTimestamp(slug)) ??
+        statSync(`src/content/${slug}.md`).mtime;
 
       return {
         slug,

@@ -1,36 +1,35 @@
-import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { execFile } from 'node:child_process';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
 import path from 'node:path';
+import { promisify } from 'node:util';
+
+const execFileAsync = promisify(execFile);
 
 const contentRoot = 'src/content';
 const outputPath = path.join(process.cwd(), 'src/data/content-last-modified.json');
 const publicationOutputPath = path.join(process.cwd(), 'src/data/content-first-published.json');
 
-let snapshot = {};
-try {
-  snapshot = JSON.parse(readFileSync(outputPath, 'utf8'));
-} catch {
-  // A missing snapshot is okay when building an older checkout.
+function readSnapshot(filePath) {
+  try {
+    return JSON.parse(readFileSync(filePath, 'utf8'));
+  } catch {
+    // A missing snapshot is okay when building an older checkout.
+    return {};
+  }
 }
 
-let publicationSnapshot = {};
-try {
-  publicationSnapshot = JSON.parse(readFileSync(publicationOutputPath, 'utf8'));
-} catch {
-  // A missing snapshot is okay when building an older checkout.
-}
+const snapshot = readSnapshot(outputPath);
+const publicationSnapshot = readSnapshot(publicationOutputPath);
 
-function git(args) {
-  return execFileSync('git', args, {
-    cwd: process.cwd(),
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'ignore'],
-  });
+async function git(args) {
+  const { stdout } = await execFileAsync('git', args, { cwd: process.cwd(), encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+  return stdout;
 }
 
 let hasCompleteHistory = false;
 try {
-  hasCompleteHistory = git(['rev-parse', '--is-shallow-repository']).trim() === 'false';
+  hasCompleteHistory = (await git(['rev-parse', '--is-shallow-repository'])).trim() === 'false';
 } catch {
   // Keep the checked-in snapshot when Git history is unavailable.
 }
@@ -39,13 +38,18 @@ const historyTimestamps = new Map();
 const historyPublicationDates = new Map();
 if (hasCompleteHistory) {
   try {
-    const files = git(['ls-files', '-z', '--', contentRoot]).split('\0').filter((file) => file.endsWith('.md'));
-    for (const filePath of files) {
-      const timestamp = git(['log', '--follow', '--diff-filter=AMT', '-1', '--format=%cI', '--', filePath]).trim();
-      if (timestamp) historyTimestamps.set(filePath, timestamp);
-      const publicationDate = git(['log', '--follow', '--diff-filter=A', '-1', '--format=%cI', '--', filePath]).trim();
-      if (publicationDate) historyPublicationDates.set(filePath, publicationDate);
-    }
+    const files = (await git(['ls-files', '-z', '--', contentRoot])).split('\0').filter((file) => file.endsWith('.md'));
+    const lastCommitDate = async (diffFilter, filePath) =>
+      (await git(['log', '--follow', `--diff-filter=${diffFilter}`, '-1', '--format=%cI', '--', filePath])).trim();
+    const readNext = async () => {
+      for (let filePath = files.pop(); filePath; filePath = files.pop()) {
+        const timestamp = await lastCommitDate('AMT', filePath);
+        if (timestamp) historyTimestamps.set(filePath, timestamp);
+        const publicationDate = await lastCommitDate('A', filePath);
+        if (publicationDate) historyPublicationDates.set(filePath, publicationDate);
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(8, availableParallelism()) }, readNext));
   } catch {
     // Preserve the checked-in snapshot if Git history cannot be read.
   }
@@ -90,15 +94,22 @@ if (process.env.WORKERS_CI_COMMIT_SHA) {
   }
 }
 
-const nextSnapshot = Object.fromEntries([...timestamps.entries()].sort(([a], [b]) => a.localeCompare(b)));
-const content = `${JSON.stringify(nextSnapshot, null, 2)}\n`;
-mkdirSync(path.dirname(outputPath), { recursive: true });
-if (!existsSync(outputPath) || readFileSync(outputPath, 'utf8') !== content) {
-  writeFileSync(outputPath, content);
+// Drop deleted articles. A path still in HEAD may be an uncommitted rename whose
+// original dates the next build needs, so keep it until the rename is committed.
+let headFiles = new Set();
+try {
+  headFiles = new Set((await git(['ls-tree', '-r', '-z', '--name-only', 'HEAD', '--', contentRoot])).split('\0'));
+} catch {
+  // Without Git, only the files on disk decide.
 }
 
-const nextPublicationSnapshot = Object.fromEntries([...publicationDates.entries()].sort(([a], [b]) => a.localeCompare(b)));
-const publicationContent = `${JSON.stringify(nextPublicationSnapshot, null, 2)}\n`;
-if (!existsSync(publicationOutputPath) || readFileSync(publicationOutputPath, 'utf8') !== publicationContent) {
-  writeFileSync(publicationOutputPath, publicationContent);
+function writeSnapshot(filePath, entries) {
+  const current = [...entries]
+    .filter(([file]) => existsSync(file) || headFiles.has(file))
+    .sort(([a], [b]) => a.localeCompare(b));
+  const content = `${JSON.stringify(Object.fromEntries(current), null, 2)}\n`;
+  if (!existsSync(filePath) || readFileSync(filePath, 'utf8') !== content) writeFileSync(filePath, content);
 }
+
+writeSnapshot(outputPath, timestamps);
+writeSnapshot(publicationOutputPath, publicationDates);

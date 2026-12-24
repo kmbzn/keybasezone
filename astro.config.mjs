@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
+import { unified } from '@astrojs/markdown-remark';
+import tailwindcss from '@tailwindcss/vite';
 import remarkDirective from 'remark-directive';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
@@ -10,9 +11,13 @@ export default defineConfig({
   site: 'https://kmbzn.com',
   base: '/',
   trailingSlash: 'always',
+  // Keep meaningful whitespace between inline elements (Astro 7 defaults to 'jsx').
+  compressHTML: true,
   markdown: {
-    remarkPlugins: [remarkDirective, remarkMath, remarkBlogMarkdown],
-    rehypePlugins: [rehypeKatex, rehypeSourceAlias],
+    processor: unified({
+      remarkPlugins: [remarkDirective, remarkMath, remarkBlogMarkdown],
+      rehypePlugins: [rehypeKatex, rehypeSourceAlias],
+    }),
   },
-  integrations: [tailwind()]
+  vite: { plugins: [tailwindcss()] },
 });

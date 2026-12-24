@@ -1,15 +1,11 @@
-import { getArticleTitle } from '../lib/article-title.mjs';
+import { getArticle } from '../lib/articles';
 
 export type SidebarEntry = { path: string };
-export type SidebarSection = { label?: string; collapsible?: boolean; entries: SidebarEntry[] };
+export type SidebarSection = { label: string; entries: SidebarEntry[] };
 
-const articleModules = import.meta.glob<{ frontmatter?: { title?: string } }>('../content/**/*.md', { eager: true });
-const articleMarkdown = import.meta.glob<string>('../content/**/*.md', { eager: true, query: '?raw', import: 'default' });
-
-const sections: SidebarSection[] = [
+export const sidebar: SidebarSection[] = [
   {
     label: "Projects",
-    collapsible: false,
     entries: [
       { path: "/projects/vscode-matcha/" },
       { path: "/projects/monoscreen/" },
@@ -106,10 +102,5 @@ const sections: SidebarSection[] = [
   },
 ];
 
-export const sidebar = sections;
-
-export function getSidebarEntryTitle(entry: SidebarEntry) {
-  const slug = entry.path.replace(/^\/|\/$/g, '');
-  const documentPath = `../content/${slug}.md`;
-  return getArticleTitle(slug, articleMarkdown[documentPath] || '', articleModules[documentPath]?.frontmatter?.title);
-}
+export const getEntrySlug = (entry: SidebarEntry) => entry.path.replace(/^\/|\/$/g, '');
+export const getSidebarEntryTitle = (entry: SidebarEntry) => getArticle(getEntrySlug(entry)).title;

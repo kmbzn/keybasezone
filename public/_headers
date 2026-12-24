@@ -1,2 +1,6 @@
-/fonts/pretendard/*
+/fonts/pretendard/pretendardvariable-dynamic-subset.css
   Cache-Control: public, max-age=86400
+/fonts/pretendard/woff2-dynamic-subset/*
+  Cache-Control: public, max-age=31536000, immutable
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

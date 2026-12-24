@@ -2,72 +2,35 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
 import { sidebar, getSidebarEntryTitle } from '../data/sidebar';
-import { getArticleCover, getCoverColors } from '../lib/article-cover.mjs';
-import { getArticleTitle } from '../lib/article-title.mjs';
-import {
-  getContentLastModifiedDate,
-  getContentLastModifiedTimestamp,
-  getContentLastModifiedTimestamps,
-  getContentPublicationDate,
-  getContentPublicationDates,
-  getContentPublicationTimestamp,
-  getContentPublicationTimestamps,
-} from '../lib/content-dates.mjs';
-
-interface RemarkInjectedFrontmatter {
-  title?: string;
-  description?: string;
-  cover?: string;
-  category?: boolean | string;
-  published?: string;
-  hasMath?: boolean;
-  seoKeywords?: string[];
-  seoSections?: string[];
-  wordCount?: number;
-}
+import { articles } from '../lib/articles';
+import { getCoverColors } from '../lib/article-cover.mjs';
+import { getLastModifiedTimestamp, getPublicationTimestamp } from '../lib/content-dates.mjs';
 
 export async function getStaticPaths() {
-  const documents = import.meta.glob<{ default: any; frontmatter?: RemarkInjectedFrontmatter }>('../content/**/*.md', { eager: true });
-  const lastModifiedTimestamps = getContentLastModifiedTimestamps();
-  const publicationTimestamps = getContentPublicationTimestamps();
-  const publicationDates = getContentPublicationDates();
+  return Promise.all(articles.map(async ({ slug, title, frontmatter, cover, Content }) => {
+    const publishedTimestamp = getPublicationTimestamp(slug) || frontmatter.published || '';
+    const updatedTimestamp = getLastModifiedTimestamp(slug);
 
-  return Promise.all(Object.entries(documents)
-    .filter(([filePath]) => !filePath.endsWith('/README.md'))
-    .map(async ([filePath, module]) => {
-      const slug = filePath.split('/content/')[1].replace(/\.md$/, '');
-      const markdown = readFileSync(path.join(process.cwd(), 'src/content', slug + '.md'), 'utf8');
-      const frontmatter = module.frontmatter ?? {};
-      const title = getArticleTitle(slug, markdown, frontmatter.title);
-      const cover = getArticleCover(slug, markdown, frontmatter);
-      const coverColors = await getCoverColors(cover.coverImage, cover.coverHue);
-      const publishedAt = getContentPublicationDate(publicationDates, slug) || frontmatter.published || '';
-      const updatedAt = getContentLastModifiedDate(lastModifiedTimestamps, slug);
-      const publishedTimestamp = getContentPublicationTimestamp(publicationTimestamps, slug) || publishedAt;
-      const updatedTimestamp = getContentLastModifiedTimestamp(lastModifiedTimestamps, slug) || updatedAt;
-
-      return {
-        params: { slug },
-        props: {
-          Content: module.default,
-          slug,
-          title,
-          publishedAt,
-          updatedAt,
-          publishedTimestamp,
-          updatedTimestamp,
-          hasMath: Boolean(frontmatter.hasMath),
-          seoKeywords: frontmatter.seoKeywords ?? [],
-          seoSections: frontmatter.seoSections ?? [],
-          wordCount: frontmatter.wordCount ?? 0,
-          ...cover,
-          ...coverColors,
-        },
-      };
-    }));
+    return {
+      params: { slug },
+      props: {
+        Content,
+        slug,
+        title,
+        publishedAt: publishedTimestamp.slice(0, 10),
+        updatedAt: updatedTimestamp.slice(0, 10),
+        publishedTimestamp,
+        updatedTimestamp,
+        hasMath: Boolean(frontmatter.hasMath),
+        seoKeywords: frontmatter.seoKeywords ?? [],
+        seoSections: frontmatter.seoSections ?? [],
+        wordCount: frontmatter.wordCount ?? 0,
+        ...cover,
+        ...await getCoverColors(cover.coverImage, cover.coverHue),
+      },
+    };
+  }));
 }
 
 const {
@@ -99,7 +62,7 @@ const articleDescription = deck || title;
 const absoluteImage = new URL(coverImage || '/images/hero-day.webp', siteUrl).href;
 
 const categorySection = categorySlug
-  ? sidebar.find((section) => section.label?.toLowerCase() === categorySlug)
+  ? sidebar.find((section) => section.label.toLowerCase() === categorySlug)
   : undefined;
 const relatedEntries = categorySection
   ? categorySection.entries

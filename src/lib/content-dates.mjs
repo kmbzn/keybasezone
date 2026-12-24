@@ -1,36 +1,13 @@
-import contentLastModifiedSnapshot from '../data/content-last-modified.json';
-import contentFirstPublishedSnapshot from '../data/content-first-published.json';
+import lastModified from '../data/content-last-modified.json';
+import firstPublished from '../data/content-first-published.json';
 
-const contentRoot = 'src/content';
+const contentPath = (slug) => `src/content/${slug}.md`;
 
-export function getContentLastModifiedTimestamps() {
-  return new Map(Object.entries(contentLastModifiedSnapshot));
-}
+// Full ISO timestamps, or '' when the article is not in the snapshot yet.
+export const getLastModifiedTimestamp = (slug) => lastModified[contentPath(slug)] ?? '';
+export const getPublicationTimestamp = (slug) => firstPublished[contentPath(slug)] ?? '';
 
-export function getContentLastModifiedTimestamp(timestamps, slug) {
-  const filePath = `${contentRoot}/${slug}.md`;
-  const timestamp = timestamps.get(filePath);
-  return timestamp || '';
-}
-
-export function getContentLastModifiedDate(timestamps, slug) {
-  return getContentLastModifiedTimestamp(timestamps, slug).slice(0, 10);
-}
-
-export function getContentPublicationTimestamps() {
-  return new Map(Object.entries(contentFirstPublishedSnapshot));
-}
-
-export function getContentPublicationDates() {
-  return new Map([...getContentPublicationTimestamps()].map(([filePath, timestamp]) => [filePath, timestamp.slice(0, 10)]));
-}
-
-export function getContentPublicationDate(dates, slug) {
-  const filePath = `${contentRoot}/${slug}.md`;
-  return dates.get(filePath)?.slice(0, 10) || '';
-}
-
-export function getContentPublicationTimestamp(timestamps, slug) {
-  const filePath = `${contentRoot}/${slug}.md`;
-  return timestamps.get(filePath) || '';
-}
+export const latestContentDate = [...Object.values(lastModified), ...Object.values(firstPublished)]
+  .map((timestamp) => timestamp.slice(0, 10))
+  .sort()
+  .at(-1) ?? '';

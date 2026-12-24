@@ -2,36 +2,24 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-import { sidebar } from '../data/sidebar';
-import { getContentPublicationTimestamp, getContentPublicationTimestamps } from '../lib/content-dates.mjs';
-import { getArticleCover } from '../lib/article-cover.mjs';
-import { getArticleTitle } from '../lib/article-title.mjs';
+import { getEntrySlug, sidebar } from '../data/sidebar';
+import { getArticle } from '../lib/articles';
+import { getPublicationTimestamp } from '../lib/content-dates.mjs';
 const base = import.meta.env.BASE_URL;
 const solvedacProfile = 'https://solved.ac/profile/kmbzn24';
 const solvedacCard = `${base}images/solvedac-card.svg${import.meta.env.DEV ? '/' : ''}`;
-const articleSections = sidebar.filter((section) => section.label);
-const publicationTimestamps = getContentPublicationTimestamps();
-const documents = import.meta.glob('../content/**/*.md', { eager: true });
-const getSortTimestamp = (timestamp) => {
-  const value = Date.parse(timestamp);
-  return Number.isFinite(value) ? value : 0;
-};
-const featuredStories = articleSections.flatMap((section) => section.entries.map((entry) => {
-  const slug = entry.path.replace(/^\/|\/$/g, '');
-  const markdownPath = path.join(process.cwd(), 'src/content', `${slug}.md`);
-  const markdown = readFileSync(markdownPath, 'utf8');
-  const module = documents[`../content/${slug}.md`];
-  const cover = getArticleCover(slug, markdown, module?.frontmatter);
-  const publicationTimestamp = getContentPublicationTimestamp(publicationTimestamps, slug)
-    || (module?.frontmatter?.published ? `${module.frontmatter.published}T00:00:00` : '');
+const getSortTimestamp = (timestamp) => Date.parse(timestamp) || 0;
+const featuredStories = sidebar.flatMap((section) => section.entries.map((entry) => {
+  const slug = getEntrySlug(entry);
+  const { cover, frontmatter, title } = getArticle(slug);
+  const publicationTimestamp = getPublicationTimestamp(slug)
+    || (frontmatter.published ? `${frontmatter.published}T00:00:00` : '');
   return {
     category: section.label,
     entry,
-    image: module?.frontmatter?.listCover ?? cover.coverImage,
+    image: frontmatter.listCover ?? cover.coverImage,
     deck: cover.deck,
-    title: getArticleTitle(slug, markdown, module?.frontmatter?.title),
+    title,
     publishedAt: publicationTimestamp.slice(0, 10),
     publicationTimestamp,
   };
@@ -140,7 +128,7 @@ const topics = [
     </div>
 
     <section class="intro" id="about" data-scroll-scene="intro">
-      <div class="intro-visual"><img src={`${base}images/profile.jpg`} width="1920" height="2560" alt="KeyBaseZone 프로필" loading="lazy" /></div>
+      <div class="intro-visual"><img src={`${base}images/profile.webp`} width="1440" height="1920" alt="KeyBaseZone 프로필" loading="lazy" /></div>
       <div class="intro-details">
         <div class="intro-profile">
           <p data-scroll-pop data-pop-order="0">서울에서 컴퓨터 과학을 전공하고 있습니다.<br />기술을 파고드는 일에서 시작해 디자인과 일상, 인문학까지 관심의 폭을 넓히고 있습니다.</p>
@@ -190,7 +178,7 @@ const topics = [
     <div class="brand-story-stack">
       <div class="mindscape-runway">
         <section class="mindscape-preview" data-scroll-scene="mindscape">
-          <div class="mindscape-art"><img src={`${base}images/android-chrome-512x512.png`} alt="KeyBaseZone 불꽃 아이콘" /></div>
+          <div class="mindscape-art"><img src={`${base}images/android-chrome-512x512.png`} alt="KeyBaseZone 불꽃 아이콘" width="512" height="512" loading="lazy" /></div>
           <div class="mindscape-copy"><h2 class="home-heading home-heading-fit" data-scroll-pop data-pop-order="0" data-pop-complete-on="view">Key<strong>BaseZone</strong></h2><p data-scroll-pop data-pop-order="1" data-pop-complete-on="view">본질을 여는 열쇠, 생각을 쌓는 토대, 기록과 작업이 모이는 공간. KeyBaseZone이라는 이름의 뜻과 방향을 담아보았습니다.</p><a class="button button-outline" href={`${base}mindscape/`} data-scroll-pop data-pop-order="2" data-pop-complete-on="view">Mindscape 보기 <span class="link-arrow" aria-hidden="true">↗</span></a></div>
         </section>
       </div>
