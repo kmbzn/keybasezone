@@ -8,9 +8,17 @@ published: "2026-12-26"
 
 2026년 12월 14일부터 ChatGPT의 Chat과 Work 탭이 하나로 통합되었다. OpenAI 측에서는 이번 통합을 통해 사용자 경험을 단순하고 편리하게 개편했다는 입장이다.
 
+![Chat과 Work의 통합을 알리는 ChatGPT 공식 계정의 게시물](/images/articles/chatgpt-work.webp)
+
+*출처: X @ChatGPT*
+
 하지만 그건 명분일 뿐이고, 실상은 채팅 세션과 Codex의 이용 한도 또한 통합되어 같이 차감되는 방식으로 업데이트되었다. 그동안 유저들이 ChatGPT Plus 요금제를 이용해 왔던 주된 이유는 채팅 세션에서 사실상 무제한으로 작업할 수 있어서 구독 요금제의 가성비가 엄청나다고 평가받았기 때문이다. 그 장점이 이번 업데이트에서 없어진 셈이니 불만이 클 수밖에 없다. 이전에는 Codex 한도를 다 써도 웹 챗봇에서 작업은 별도로 가능했었지만, 지금은 예를 들어 Codex 토큰을 다 쓰면 채팅 세션에서 이미지조차도 생성할 수 없게 된다.
 
 커뮤니티 유저들의 반발이 거세지자 OpenAI의 Tibo Sottiaux는 [Instant는 무제한](https://community.openai.com/t/congratulations-on-solving-2-240-complaints-by-locking-the-door-a-masterclass-in-mocking-paying-customers/1435511)이라고 답해 사람들을 어이없게 했다. Instant 쓰자고 매월 구독료를 지불하는 사람이 얼마나 될까.
+
+![Instant는 무제한이라고 답한 Tibo Sottiaux의 게시물](/images/articles/instant-unlimited.webp)
+
+*출처: X @thsottiaux*
 
 물론 OpenAI 측에서도 억울한 부분은 있겠다. Claude는 이전부터 통합 한도로 운영해 왔고, 이제 Astra 6.3과 같은 Claude를 뛰어넘는 모델도 제공할 수 있게 된 상황에서 수익성 악화를 타파하기 위한 불가피한 개편이라는 내부적 논의가 있었을 수도 있다. 하지만 기존에 제공했던 혜택을 빼앗는 것에 대한 사람들의 심리적 저항은 클 수밖에 없다. 또한 Astra 6.3에 대한 한도 3배 혜택은 일시적인 프로모션이 아니라 앞으로도 지속적으로 제공할 것이라고 발표하며 민심 달래기에 나선 모양이다.
 
