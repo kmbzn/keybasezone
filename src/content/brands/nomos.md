@@ -1,8 +1,9 @@
 ---
-title: "NOMOS Glashütte"
 cover: "/images/article-covers/brands-nomos-tangente.webp"
 description: '당근에서 데려온 Ludwig 35mm를 계기로 NOMOS의 디자인과 자체 무브먼트, 가격대를 살펴본다.'
 ---
+
+# NOMOS Glashütte
 
 <img src="/images/articles/nomos-logo.png" alt="NOMOS Glashütte 로고" width="360" />
 

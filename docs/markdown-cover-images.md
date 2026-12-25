@@ -4,9 +4,10 @@ Markdown 문서의 맨 위 YAML frontmatter에서 `cover` 값으로 페이지 �
 
 ```yaml
 ---
-title: 문서 제목
 cover: "/images/article-covers/example.jpg"
 ---
+
+# 문서 제목
 ```
 
 - 사이트의 `public/` 폴더 안에 있는 이미지는 사이트 루트 기준 경로로 씁니다. 예를 들어 `public/images/example.jpg`는 `cover: "/images/example.jpg"`로 지정합니다.

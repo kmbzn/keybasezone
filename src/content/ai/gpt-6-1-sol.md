@@ -1,5 +1,4 @@
 ---
-title: "GPT-6.1 Sol 출시, Astra급 성능을 더 낮은 비용으로"
 cover: "/images/article-covers/ai-gpt-6-1-sol.webp"
 description: 'OpenAI GPT-6.1 Sol의 코딩·컴퓨터 사용 개선점과 가격, 출시 당시 이용 범위를 정리합니다.'
 ---

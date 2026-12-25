@@ -1,8 +1,9 @@
 ---
-title: "한동안 외면받던 Gemini의 반격, Gemini 4 Neon"
 cover: "/images/article-covers/ai-gemini-4-neon.webp"
 description: "Carbon, Neon, Hydrogen의 출시로 Gemini 4의 경쟁력이 높아졌다."
 ---
+
+# 한동안 외면받던 Gemini의 반격, Gemini 4 Neon
 
 얼마 전까지만 해도 개발자들 사이에서는 Claude와 ChatGPT를 주로 썼고 Gemini를 쓰는 사람은 드물었습니다. Claude가 Fable을, ChatGPT가 Astra 같은 프론티어 모델을 내놓는 동안 구글은 Gemini 3.1 Pro 이후 상위 모델 업데이트 없이 Flash만 출시했었죠. 요금 플랜도 매력적이지 않아 굳이 Gemini를 쓸 이유가 없다는 반응이 대다수였습니다.
 

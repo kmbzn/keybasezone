@@ -1,8 +1,9 @@
 ---
-title: "일정 관리가 귀찮은 개발자의 Tweek 사용기"
 cover: "/images/article-covers/products-tweek.webp"
 description: "PC 버전 유료화로 todo mate 사용을 접고, 주간 플래너 앱 Tweek으로 넘어온 경험을 정리한다."
 ---
+
+# 일정 관리가 귀찮은 개발자의 Tweek 사용기
 
 저는 todo mate라는 할 일 관리 앱을 꽤 오래 써왔습니다. 그런데 최근 PC 버전에다 데스크톱 웹조차 유료화되면서 계속 쓸 의지가 확 떨어졌습니다. 컴퓨터공학과 학생이라 하루 대부분을 PC 앞에서 보내고 있는데요. 데스크톱에서 쓰기 불편해지니 이제는 굳이 계속 쓸 이유가 없었습니다. 다른 앱을 찾아보다가 정착한 게 Tweek입니다.
 

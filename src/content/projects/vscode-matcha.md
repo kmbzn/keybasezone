@@ -1,9 +1,10 @@
 ---
-title: 'vscode 아이콘을 말차색으로 바꿔보기'
 cover: '/images/article-covers/vscode-matcha.webp'
 description: '매일 보는 VS Code의 파란 아이콘이 지겨워서 말차색으로 바꿔봤습니다.'
 published: '2026-12-12'
 ---
+
+# vscode 아이콘을 말차색으로 바꿔보기
 
 VS Code는 거의 매일 쓰는 프로그램인데요. 매일 보는 파란색 아이콘이 조금 질려서 색을 바꿔보기로 했습니다. 기존 아이콘의 모양은 그대로 두고 색만 차분한 말차색으로 바꿔보기로 했습니다.
 

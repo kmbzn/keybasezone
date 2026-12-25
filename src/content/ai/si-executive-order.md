@@ -1,5 +1,4 @@
 ---
-title: "트럼프 행정부, AI 대신 SI 쓰도록 행정명령"
 cover: "/images/article-covers/ai-si-executive-order.webp"
 description: '트럼프 행정부가 행정 문서에서 AI 대신 Super Intelligence(SI)라는 용어를 쓰도록 한 행정명령을 살펴봅니다.'
 ---

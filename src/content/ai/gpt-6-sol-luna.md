@@ -1,5 +1,4 @@
 ---
-title: "GPT-6 Sol·Luna 출시, 더 넓어진 모델 선택지"
 cover: "/images/article-covers/ai-gpt-6-sol-luna.webp"
 description: 'GPT-6 Sol과 Luna의 성격은 어떻게 다를까요? 두 모델의 특징과 API 가격, 제공 범위를 정리합니다.'
 ---

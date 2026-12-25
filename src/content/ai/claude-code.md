@@ -1,5 +1,4 @@
 ---
-title: "Claude Code, 넌 누구니?"
 cover: "/images/article-covers/ai-claude-code.webp"
 description: '코드를 복사해 채팅창에 붙여 넣던 방식에서, AI가 프로젝트 안으로 들어와 직접 탐색하고 수정하는 방식으로.'
 ---

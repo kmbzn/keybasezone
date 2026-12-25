@@ -1,8 +1,9 @@
 ---
-title: "AI 엔지니어가 Simplenote에 정착한 이유"
 cover: "/images/article-covers/products-simplenote.webp"
 description: "기본 메모 앱이 아쉬워 찾게 된 Simplenote. PC와 모바일에서 함께 쓰기 좋은 메모 앱"
 ---
+
+# AI 엔지니어가 Simplenote에 정착한 이유
 
 스마트폰을 바꾸면 의외로 기본 메모 앱에서 불편함을 느낄 때가 있습니다. 특히나 저는 모토로라 폰을 쓰고 있어서 삼성 노트나 애플 메모 앱처럼 완성도 높은 메모 앱을 쓸 수 없었는데요. Play Store에서 다른 앱을 찾아봐도 조금 쓸 만하다 싶으면 광고가 나오거나 유료 구독을 해야 하는 경우가 대부분입니다. 그렇게 광고 없는 메모 앱을 찾다가 정착한 게 바로 Simplenote입니다.
 

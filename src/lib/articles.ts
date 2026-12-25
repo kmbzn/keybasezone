@@ -2,7 +2,6 @@ import { getArticleCover } from './article-cover.mjs';
 import { getArticleTitle } from './article-title.mjs';
 
 export interface ArticleFrontmatter {
-  title?: string;
   description?: string;
   cover?: string | false;
   listCover?: string;
@@ -37,7 +36,7 @@ export const articles = Object.entries(modules).map(([filePath, module]) => {
     markdown,
     frontmatter,
     Content: module.default,
-    title: getArticleTitle(slug, markdown, frontmatter.title),
+    title: getArticleTitle(slug, markdown),
     cover: getArticleCover(slug, frontmatter),
   };
 });

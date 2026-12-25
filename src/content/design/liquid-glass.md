@@ -1,9 +1,10 @@
 ---
-title: 'Liquid Glass 열풍, 획일화된 앱 디자인'
 description: 'Apple이 선보인 새 디자인 언어를 개발자들이 적극 도입하면서 달라진 앱 생태계의 모습을 알아본다.'
 cover: '/images/article-covers/liquidglass.webp'
 listCover: '/images/article-covers/liquidglasswide.webp'
 ---
+
+# Liquid Glass 열풍, 획일화된 앱 디자인
 
 Apple이 운영체제 전반에 Liquid Glass를 도입한 뒤로 모바일과 데스크톱 앱의 인상이 크게 바뀌었습니다. 반투명한 유리 질감과 깊이감을 살린 스타일인데요, 요즘은 개발자들이 너도나도 이를 적용하면서 어떤 앱을 열어도 화면 구성이 비슷해 보이는 상황입니다.
 
