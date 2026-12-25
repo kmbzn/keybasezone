@@ -20,6 +20,7 @@ export const sidebar: SidebarSection[] = [
   {
     label: "AI",
     entries: [
+      { path: "/ai/chatgpt-integration/" },
       { path: "/ai/riemann/" },
       { path: "/ai/php2shell/" },
       { path: "/ai/gemini-4/" },

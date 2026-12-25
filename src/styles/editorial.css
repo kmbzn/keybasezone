@@ -266,6 +266,7 @@ a:is(:hover,:focus-visible) .link-arrow{
 .markdown-content a:hover{text-decoration-color:currentColor}
 .markdown-content img{display:block;margin:2rem auto;border-radius:var(--radius)}
 .markdown-content figure{margin:2rem 0}
+.markdown-content em{font-style:italic;font-synthesis:style}
 .markdown-content blockquote{margin:2rem 0;padding:1px 0 1px 20px;border-left:2px solid var(--accent);color:#6b6c64}
 .markdown-content pre{margin:1.6rem 0;padding:22px 24px;border-radius:var(--radius);background:#22241f;font-size:var(--minimum-text-size)}
 .markdown-content table{border-collapse:collapse}
