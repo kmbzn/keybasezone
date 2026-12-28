@@ -66,10 +66,13 @@ export default function remarkBlogMarkdown() {
         } else if (node.type === 'delete') {
           node.data ??= {};
           node.data.hName = 'span';
+          // GFM also parses single tildes (ranges like 1~9), so restore what was written.
+          const start = node.position?.start.offset;
+          const marker = String(file.value).startsWith('~~', start) ? '~~' : '~';
           node.children = [
-            { type: 'text', value: '~~' },
+            { type: 'text', value: marker },
             ...node.children,
-            { type: 'text', value: '~~' },
+            { type: 'text', value: marker },
           ];
         } else if (node.type === 'heading' && node.depth === 1 && !hasArticleTitle) {
           hasArticleTitle = true;
