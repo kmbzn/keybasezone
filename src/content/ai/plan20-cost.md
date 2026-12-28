@@ -8,9 +8,9 @@ published: "2026-12-28"
 
 [지난 게시글](/ai/chatgpt-integration/)에서 ChatGPT의 한도 개악을 열심히 비판하고 Claude Pro 플랜으로 갈아탔던 적이 있다. 그러고 난 시점에서 궁금해진 부분이 있다. 대체 얼마를 쓰길래 줬던 혜택까지 뺏어 가야만 하는 걸까. 정말 회사가 감당이 안 되는 것인지, 아니면 그냥 더 남기려고 하는 것일지.
 
-![Claude의 Free, Pro 요금제 안내](/images/articles/claude-pricing.webp)
+![ChatGPT Plus 요금제 안내](/images/articles/chatgpt-plus-pricing.webp)
 
-*출처: [Claude 공식 요금 안내](https://claude.com/pricing)*
+*출처: [ChatGPT 공식 요금 안내](https://chatgpt.com/pricing)*
 
 흔히 AI 3사라고 부르는 Claude, ChatGPT, Gemini의 20달러 플랜을 기준으로 삼고, 5시간/주간 한도를 매번 꽉꽉 채워서 쓴다고 가정하고, 거기에 대해 실제로 기업이 지출하게 되는 비용을 조사해 보겠다.
 
@@ -27,6 +27,10 @@ published: "2026-12-28"
 *출처: [Wokey, Claude Pro 한도 실측](https://wokey.ai/claude-pro-limits), [Wokey, Codex 한도 실측](https://wokey.ai/codex-usage-limits), Wokey, Antigravity 한도 실측*
 
 ChatGPT Plus의 한도는 최근 한 주 사이 $137에서 $82로 줄어들었다. 추측컨대 이전 게시글에서 언급했었던 수익성 악화에 따른 한도 개악과 관련이 있을 것이라고 본다.
+
+![ChatGPT Plus(Codex) 주간 한도 추이](/images/articles/codex-plus-weekly-trend.webp)
+
+*출처: [Wokey, Codex 한도 실측](https://wokey.ai/codex-usage-limits)*
 
 ## 그래도 정가는 정가일 뿐이다
 
